@@ -1,0 +1,32 @@
+<h2>Exponential transformation (inverse of log transformation)</h2>
+<h3>Description</h3>
+
+<p>Exponential transformation (inverse of log transformation)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>transform_exp(base = exp(1))
+
+exp_trans(base = exp(1))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>base</code></td>
+<td>
+<p>Base of logarithm</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>plot(transform_exp(0.5), xlim = c(-2, 2))
+plot(transform_exp(1), xlim = c(-2, 2))
+plot(transform_exp(2), xlim = c(-2, 2))
+plot(transform_exp(), xlim = c(-2, 2))
+</code></pre>

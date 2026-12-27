@@ -1,0 +1,28 @@
+<h2>Superseded selection helpers</h2>
+<h3>Description</h3>
+
+<p><code>one_of()</code> is superseded in favour of the more precise <code>any_of()</code> and
+<code>all_of()</code> selectors.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>one_of(..., .vars = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>One or more character vectors.</p>
+</td></tr>
+<tr><td><code>.vars</code></td>
+<td>
+<p>A character vector of variable names. When called
+from inside selecting functions like <code>dplyr::select()</code> these are
+automatically set to the names of the table.</p>
+</td></tr>
+</table>

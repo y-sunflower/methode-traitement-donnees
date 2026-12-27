@@ -1,0 +1,70 @@
+<h2>Determine if two strings are equivalent</h2>
+<h3>Description</h3>
+
+<p>This uses Unicode canonicalisation rules, and optionally ignores case.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_equal(x, y, locale = "en", ignore_case = FALSE, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>y</code></td>
+<td>
+<p>A pair of character vectors.</p>
+</td></tr>
+<tr><td><code>locale</code></td>
+<td>
+<p>Locale to use for comparisons. See
+<code>stringi::stri_locale_list()</code> for all possible options.
+Defaults to &quot;en&quot; (English) to ensure that default behaviour is
+consistent across platforms.</p>
+</td></tr>
+<tr><td><code>ignore_case</code></td>
+<td>
+<p>Ignore case when comparing strings?</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Other options used to control collation. Passed on to
+<code>stringi::stri_opts_collator()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An logical vector the same length as <code>x</code>/<code>y</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>stringi::stri_cmp_equiv()</code> for the underlying implementation.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># These two strings encode "a" with an accent in two different ways
+a1 &lt;- "\u00e1"
+a2 &lt;- "a\u0301"
+c(a1, a2)
+
+a1 == a2
+str_equal(a1, a2)
+
+# ohm and omega use different code points but should always be treated
+# as equal
+ohm &lt;- "\u2126"
+omega &lt;- "\u03A9"
+c(ohm, omega)
+
+ohm == omega
+str_equal(ohm, omega)
+</code></pre>

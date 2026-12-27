@@ -1,0 +1,198 @@
+<h2>Classical (Metric) Multidimensional Scaling</h2>
+<h3>Description</h3>
+
+<p>Classical multidimensional scaling (<abbr>MDS</abbr>) of a data matrix.
+Also known as <em>principal coordinates analysis</em>
+(Gower 1966).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>cmdscale(d, k = 2, eig = FALSE, add = FALSE, x.ret = FALSE,
+         list. = eig || add || x.ret)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>d</code></td>
+<td>
+<p>a distance structure such as that returned by <code>dist</code>
+or a full symmetric matrix containing the dissimilarities.</p>
+</td></tr>
+<tr><td><code>k</code></td>
+<td>
+<p>the maximum dimension of the space which the data are to be
+represented in; must be in <code class="reqn">\{1, 2, \ldots, n-1\}</code>.</p>
+</td></tr>
+<tr><td><code>eig</code></td>
+<td>
+<p>indicates whether eigenvalues should be returned.</p>
+</td></tr>
+<tr><td><code>add</code></td>
+<td>
+<p>logical indicating if an additive constant <code class="reqn">c*</code> should
+be computed, and added to the non-diagonal dissimilarities such that
+the modified dissimilarities are Euclidean.</p>
+</td></tr>
+<tr><td><code>x.ret</code></td>
+<td>
+<p>indicates whether the doubly centred symmetric distance
+matrix should be returned.</p>
+</td></tr>
+<tr><td><code>list.</code></td>
+<td>
+<p>logical indicating if a <code>list</code> should be
+returned or just the <code class="reqn">n \times k</code> matrix, see &lsquo;Value:&rsquo;.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Multidimensional scaling takes a set of dissimilarities and returns a
+set of points such that the distances between the points are
+approximately equal to the dissimilarities.  (It is a major part of
+what ecologists call &lsquo;ordination&rsquo;.)
+</p>
+<p>A set of Euclidean distances on <code class="reqn">n</code> points can be represented
+exactly in at most <code class="reqn">n - 1</code> dimensions.  <code>cmdscale</code> follows
+the analysis of Mardia (1978), and returns the best-fitting
+<code class="reqn">k</code>-dimensional representation, where <code class="reqn">k</code> may be less than the
+argument <code>k</code>.
+</p>
+<p>The representation is only determined up to location (<code>cmdscale</code>
+takes the column means of the configuration to be at the origin),
+rotations and reflections.  The configuration returned is given in
+principal-component axes, so the reflection chosen may differ between
+<span class="rlang"><b>R</b></span> platforms (see <code>prcomp</code>).
+</p>
+<p>When <code>add = TRUE</code>, a minimal additive constant <code class="reqn">c*</code> is
+computed such that the dissimilarities <code class="reqn">d_{ij} + c*</code> are Euclidean and hence can be represented in <code>n - 1</code>
+dimensions.  Whereas S (Becker <abbr>et al.</abbr>, 1988) computes this
+constant using an approximation suggested by Torgerson, <span class="rlang"><b>R</b></span> uses the
+analytical solution of Cailliez (1983), see also
+Cox and Cox (2001).
+Note that because of numerical errors the computed eigenvalues need
+not all be non-negative, and even theoretically the representation
+could be in fewer than <code>n - 1</code> dimensions.
+</p>
+
+
+<h3>Value</h3>
+
+<p>If <code>list.</code> is false (as per default), a matrix with <code>k</code>
+columns whose rows give the coordinates of the points chosen to
+represent the dissimilarities.
+</p>
+<p>Otherwise, a <code>list</code> containing the following components.
+</p>
+<table role = "presentation">
+<tr><td><code>points</code></td>
+<td>
+<p>a matrix with up to <code>k</code> columns whose rows give the
+coordinates of the points chosen to represent the dissimilarities.</p>
+</td></tr>
+<tr><td><code>eig</code></td>
+<td>
+<p>the <code class="reqn">n</code> eigenvalues computed during the scaling process if
+<code>eig</code> is true.  <strong>NB</strong>: versions of <span class="rlang"><b>R</b></span> before 2.12.1
+returned only <code>k</code> but were documented to return <code class="reqn">n - 1</code>.</p>
+</td></tr>
+<tr><td><code>x</code></td>
+<td>
+<p>the doubly centered distance matrix if <code>x.ret</code> is true.</p>
+</td></tr>
+<tr><td><code>ac</code></td>
+<td>
+<p>the additive constant <code class="reqn">c*</code>, <code>0</code> if <code>add = FALSE</code>.</p>
+</td></tr>
+<tr><td><code>GOF</code></td>
+<td>
+<p>a numeric vector of length 2, equal to say
+<code class="reqn">(g_1,g_2)</code>, where
+<code class="reqn">g_i = (\sum_{j=1}^k \lambda_j)/ (\sum_{j=1}^n T_i(\lambda_j))</code>,
+where <code class="reqn">\lambda_j</code> are the eigenvalues (sorted in
+decreasing order),
+<code class="reqn">T_1(v) = \left| v \right|</code>, and
+<code class="reqn">T_2(v) = max( v, 0 )</code>.
+</p>
+</td></tr>
+</table>
+
+
+<h3>References</h3>
+
+
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Cailliez F (1983).
+&ldquo;The Analytical Solution of the Additive Constant Problem.&rdquo;
+<em>Psychometrika</em>, <b>48</b>(2), 305&ndash;308.
+<a href="https://doi.org/10.1007/BF02294026" target="_blank" rel="noreferrer">doi:10.1007/BF02294026</a>.
+</p><p>
+<span></span>Cox TF, Cox MAA (2001).
+<em>Multidimensional Scaling</em>, Second edition.
+Chapman &amp; Hall, Boca Raton, FL.
+ISBN 1584880945.
+</p><p>
+<span></span>Gower JC (1966).
+&ldquo;Some Distance Properties of Latent Root and Vector Methods Used in Multivariate Analysis.&rdquo;
+<em>Biometrika</em>, <b>53</b>(3/4), 325.
+<a href="https://doi.org/10.2307/2333639" target="_blank" rel="noreferrer">doi:10.2307/2333639</a>.
+</p><p>
+<span></span>Krzanowski WJ, Marriott FHC (1994).
+<em>Multivariate Analysis Part I: Distributions, Ordination and Inference.</em>.
+Hodder Arnold.
+ISBN 978-0340593264.<br> (Especially pages 108&ndash;111.)
+</p><p>
+<span></span>Mardia KV (1978).
+&ldquo;Some Properties of Classical Multi-dimensional Scaling.&rdquo;
+<em>Communications in Statistics - Theory and Methods</em>, <b>7</b>(13), 1233&ndash;1241.
+<a href="https://doi.org/10.1080/03610927808827707" target="_blank" rel="noreferrer">doi:10.1080/03610927808827707</a>.
+</p><p>
+<span></span>Mardia KV, Kent JT, Bibby JM (1979).
+<em>Multivariate Analysis</em>.
+Academic Press, London.
+ISBN 9780124712508.<br> Chapter 14
+</p><p>
+<span></span>Seber GAF (1984).
+<em>Multivariate Observations</em>.
+Wiley, New York.
+<a href="https://doi.org/10.1002/9780470316641" target="_blank" rel="noreferrer">doi:10.1002/9780470316641</a>.
+</p><p>
+<span></span>Torgerson WS (1958).
+<em>Theory and Methods of Scaling</em>.
+Wiley, New York, NY.
+ISBN 0471879452.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>dist</code>.
+</p>
+<p><code>isoMDS</code> and <code>sammon</code>
+in package <a href="https://CRAN.R-project.org/package=MASS" target="_blank" rel="noreferrer"><span class="pkg">MASS</span></a> provide alternative methods of
+multidimensional scaling.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(graphics)
+
+loc &lt;- cmdscale(eurodist)
+x &lt;- loc[, 1]
+y &lt;- -loc[, 2] # reflect so North is at the top
+## note asp = 1, to ensure Euclidean distances are represented correctly
+plot(x, y, type = "n", xlab = "", ylab = "", asp = 1, axes = FALSE,
+     main = "cmdscale(eurodist)")
+text(x, y, rownames(loc), cex = 0.6)
+</code></pre>

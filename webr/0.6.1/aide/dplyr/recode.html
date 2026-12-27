@@ -1,0 +1,211 @@
+<h2>Recode values</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p><code>recode()</code> is superseded in favor of <code>recode_values()</code> and
+<code>replace_values()</code>, which are more general and have a much better interface.
+<code>recode_factor()</code> is also superseded, however, its direct replacement is not
+currently available but will eventually live in
+<a href="https://forcats.tidyverse.org/" target="_blank" rel="noreferrer">forcats</a>. For creating new variables based
+on logical vectors, use <code>if_else()</code>. For even more complicated criteria, use
+<code>case_when()</code>.
+</p>
+<p><code>recode()</code> is a vectorised version of <code>switch()</code>: you can replace numeric
+values based on their position or their name, and character or factor values
+only by their name. This is an S3 generic: dplyr provides methods for
+numeric, character, and factors. You can use <code>recode()</code> directly with
+factors; it will preserve the existing order of levels while changing the
+values. Alternatively, you can use <code>recode_factor()</code>, which will change the
+order of levels to match the order of replacements.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>recode(.x, ..., .default = NULL, .missing = NULL)
+
+recode_factor(.x, ..., .default = NULL, .missing = NULL, .ordered = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code></td>
+<td>
+<p>A vector to modify</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>dynamic-dots</code>&gt; Replacements. For character and factor <code>.x</code>, these should be named
+and replacement is based only on their name. For numeric <code>.x</code>, these can be
+named or not. If not named, the replacement is done based on position i.e.
+<code>.x</code> represents positions to look for in replacements. See examples.
+</p>
+<p>When named, the argument names should be the current values to be replaced, and the
+argument values should be the new (replacement) values.
+</p>
+<p>All replacements must be the same type, and must have either
+length one or the same length as <code>.x</code>.</p>
+</td></tr>
+<tr><td><code>.default</code></td>
+<td>
+<p>If supplied, all values not otherwise matched will
+be given this value. If not supplied and if the replacements are
+the same type as the original values in <code>.x</code>, unmatched
+values are not changed. If not supplied and if the replacements
+are not compatible, unmatched values are replaced with <code>NA</code>.
+</p>
+<p><code>.default</code> must be either length 1 or the same length as
+<code>.x</code>.</p>
+</td></tr>
+<tr><td><code>.missing</code></td>
+<td>
+<p>If supplied, any missing values in <code>.x</code> will be
+replaced by this value. Must be either length 1 or the same length as
+<code>.x</code>.</p>
+</td></tr>
+<tr><td><code>.ordered</code></td>
+<td>
+<p>If <code>TRUE</code>, <code>recode_factor()</code> creates an
+ordered factor.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A vector the same length as <code>.x</code>, and the same type as
+the first of <code>...</code>, <code>.default</code>, or <code>.missing</code>.
+<code>recode_factor()</code> returns a factor whose levels are in the same order as
+in <code>...</code>. The levels in <code>.default</code> and <code>.missing</code> come last.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>recode_values()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>set.seed(1234)
+
+x &lt;- sample(c("a", "b", "c"), 10, replace = TRUE)
+
+# `recode()` is superseded by `recode_values()` and `replace_values()`
+
+# If you are fully recoding a vector use `recode_values()`
+recode(x, a = "Apple", b = "Banana", .default = NA_character_)
+recode_values(x, "a" ~ "Apple", "b" ~ "Banana")
+
+# With a default
+recode(x, a = "Apple", b = "Banana", .default = "unknown")
+recode_values(x, "a" ~ "Apple", "b" ~ "Banana", default = "unknown")
+
+# If you are partially updating a vector and want to retain the original
+# vector's values in locations you don't make a replacement, use
+# `replace_values()`
+recode(x, a = "Apple", b = "Banana")
+replace_values(x, "a" ~ "Apple", "b" ~ "Banana")
+
+# `replace_values()` is easier to use with numeric vectors, because you don't
+# need to turn the numeric values into names
+y &lt;- c(1:4, NA)
+recode(y, `2` = 20L, `4` = 40L)
+replace_values(y, 2 ~ 20L, 4 ~ 40L)
+
+# `recode()` is particularly confusing because it tries to handle both
+# full recodings to new vector types and partial updating of an existing
+# vector. With the above example, using doubles (20) rather than integers
+# (20L) results in a warning from `recode()`, because it thinks you are
+# doing a full recode and missed a case. `replace_values()` is type stable
+# on `y` and will instead coerce the double values to integer.
+recode(y, `2` = 20, `4` = 40)
+replace_values(y, 2 ~ 20, 4 ~ 40)
+
+# This also makes `replace_values()` much safer. If you provide
+# incompatible types, it will error.
+recode(y, `2` = "20", `4` = "40")
+try(replace_values(y, 2 ~ "20", 4 ~ "40"))
+
+# If you were trying to fully recode the vector and want a different output
+# type, use `recode_values()`
+recode_values(y, 2 ~ "20", 4 ~ "40")
+
+# And if you want to ensure you don't miss a case, use `unmatched`, which
+# errors rather than warns
+try(recode_values(y, 2 ~ "20", 4 ~ "40", unmatched = "error"))
+
+# ---------------------------------------------------------------------------
+# Lookup tables
+
+# If you were splicing an external lookup vector into `recode()`, you can
+# instead use the `from` and `to` arguments of `recode_values()`
+x &lt;- c("a", "b", "a", "c", "d", "c")
+
+lookup &lt;- c(
+  "a" = "A",
+  "b" = "B",
+  "c" = "C",
+  "d" = "D"
+)
+
+recode(x, !!!lookup)
+recode_values(x, from = names(lookup), to = unname(lookup))
+
+# `recode_values()` is much more flexible here because the lookup table
+# isn't restricted to just character values. We recommend using `tribble()`
+# to build your lookup tables.
+lookup &lt;- tribble(
+  ~from, ~to,
+  "a", 1,
+  "b", 2,
+  "c", 3,
+  "d", 4
+)
+
+recode_values(x, from = lookup$from, to = lookup$to)
+
+# ---------------------------------------------------------------------------
+# Factors
+
+# The factor method of `recode()` can generally be replaced with
+# `forcats::fct_recode()`
+x &lt;- factor(c("a", "b", "c"))
+recode(x, a = "Apple")
+# forcats::fct_recode(x, "Apple" = "a")
+
+# `recode_factor()` does not currently have a direct replacement, but we
+# plan to add one to forcats. In the meantime, use a lookup table that
+# recodes every case, and then convert the `to` column to a factor. If you
+# define your lookup table in your preferred level order, then the conversion
+# to factor is straightforward!
+y &lt;- c(3, 4, 1, 2, 4, NA)
+
+recode_factor(
+  y,
+  `1` = "a",
+  `2` = "b",
+  `3` = "c",
+  `4` = "d",
+  .missing = "M"
+)
+
+lookup &lt;- tribble(
+  ~from, ~to,
+  1, "a",
+  2, "b",
+  3, "c",
+  4, "d",
+  NA, "M"
+)
+# `factor()` generates levels by sorting the unique values of `to`, which we
+# don't want, so we supply `levels = to` directly. Alternatively, use
+# `forcats::fct(to)`, which generates levels in order of appearance.
+lookup &lt;- mutate(lookup, to = factor(to, levels = to))
+
+recode_values(y, from = lookup$from, to = lookup$to)
+</code></pre>

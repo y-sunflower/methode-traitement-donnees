@@ -1,0 +1,273 @@
+<h2>Subset rows using their positions</h2>
+<h3>Description</h3>
+
+<p><code>slice()</code> lets you index rows by their (integer) locations. It allows you
+to select, remove, and duplicate rows. It is accompanied by a number of
+helpers for common use cases:
+</p>
+
+<ul>
+<li> <p><code>slice_head()</code> and <code>slice_tail()</code> select the first or last rows.
+</p>
+</li>
+<li> <p><code>slice_sample()</code> randomly selects rows.
+</p>
+</li>
+<li> <p><code>slice_min()</code> and <code>slice_max()</code> select rows with the smallest or largest
+values of a variable.
+</p>
+</li></ul>
+
+<p>If <code>.data</code> is a grouped_df, the operation will be performed on each group,
+so that (e.g.) <code>slice_head(df, n = 5)</code> will select the first five rows in
+each group.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>slice(.data, ..., .by = NULL, .preserve = FALSE)
+
+slice_head(.data, ..., n, prop, by = NULL)
+
+slice_tail(.data, ..., n, prop, by = NULL)
+
+slice_min(
+  .data,
+  order_by,
+  ...,
+  n,
+  prop,
+  by = NULL,
+  with_ties = TRUE,
+  na_rm = FALSE
+)
+
+slice_max(
+  .data,
+  order_by,
+  ...,
+  n,
+  prop,
+  by = NULL,
+  with_ties = TRUE,
+  na_rm = FALSE
+)
+
+slice_sample(.data, ..., n, prop, by = NULL, weight_by = NULL, replace = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.data</code></td>
+<td>
+<p>A data frame, data frame extension (e.g. a tibble), or a
+lazy data frame (e.g. from dbplyr or dtplyr). See <em>Methods</em>, below, for
+more details.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>For <code>slice()</code>: &lt;<code>data-masking</code>&gt;
+Integer row values.
+</p>
+<p>Provide either positive values to keep, or negative values to drop.
+The values provided must be either all positive or all negative.
+Indices beyond the number of rows in the input are silently ignored.
+</p>
+<p>For <code style="white-space: pre;">slice_*()</code>, these arguments are passed on to methods.</p>
+</td></tr>
+<tr><td><code>.by</code>, <code>by</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Optionally, a selection of columns to
+group by for just this operation, functioning as an alternative to <code>group_by()</code>. For
+details and examples, see ?dplyr_by.</p>
+</td></tr>
+<tr><td><code>.preserve</code></td>
+<td>
+<p>Relevant when the <code>.data</code> input is grouped. If <code>.preserve = FALSE</code> (the default), the grouping structure is recalculated based on the
+resulting data, otherwise the grouping is kept as is.</p>
+</td></tr>
+<tr><td><code>n</code>, <code>prop</code></td>
+<td>
+<p>Provide either <code>n</code>, the number of rows, or <code>prop</code>, the
+proportion of rows to select. If neither are supplied, <code>n = 1</code> will be
+used. If <code>n</code> is greater than the number of rows in the group
+(or <code>prop &gt; 1</code>), the result will be silently truncated to the group size.
+<code>prop</code> will be rounded towards zero to generate an integer number of
+rows.
+</p>
+<p>A negative value of <code>n</code> or <code>prop</code> will be subtracted from the group
+size. For example, <code>n = -2</code> with a group of 5 rows will select 5 - 2 = 3
+rows; <code>prop = -0.25</code> with 8 rows will select 8 * (1 - 0.25) = 6 rows.</p>
+</td></tr>
+<tr><td><code>order_by</code></td>
+<td>
+<p>&lt;<code>data-masking</code>&gt; Variable or
+function of variables to order by. To order by multiple variables, wrap
+them in a data frame or tibble.</p>
+</td></tr>
+<tr><td><code>with_ties</code></td>
+<td>
+<p>Should ties be kept together? The default, <code>TRUE</code>,
+may return more rows than you request. Use <code>FALSE</code> to ignore ties,
+and return the first <code>n</code> rows.</p>
+</td></tr>
+<tr><td><code>na_rm</code></td>
+<td>
+<p>Should missing values in <code>order_by</code> be removed from the result?
+If <code>FALSE</code>, <code>NA</code> values are sorted to the end (like in <code>arrange()</code>), so
+they will only be included if there are insufficient non-missing values to
+reach <code>n</code>/<code>prop</code>.</p>
+</td></tr>
+<tr><td><code>weight_by</code></td>
+<td>
+<p>&lt;<code>data-masking</code>&gt; Sampling
+weights. This must evaluate to a vector of non-negative numbers the same
+length as the input. Weights are automatically standardised to sum to 1.
+See the <code>Details</code> section for more technical details regarding these
+weights.</p>
+</td></tr>
+<tr><td><code>replace</code></td>
+<td>
+<p>Should sampling be performed with (<code>TRUE</code>) or without
+(<code>FALSE</code>, the default) replacement.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Slice does not work with relational databases because they have no
+intrinsic notion of row order. If you want to perform the equivalent
+operation, use <code>filter()</code> and <code>row_number()</code>.
+</p>
+<p>For <code>slice_sample()</code>, note that the weights provided in <code>weight_by</code> are
+passed through to the <code>prob</code> argument of <code>base::sample.int()</code>. This means
+they cannot be used to reconstruct summary statistics from the underlying
+population. See <a href="https://stats.stackexchange.com/q/639211/" target="_blank" rel="noreferrer">this discussion</a>
+for more details.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of the same type as <code>.data</code>. The output has the following
+properties:
+</p>
+
+<ul>
+<li><p> Each row may appear 0, 1, or many times in the output.
+</p>
+</li>
+<li><p> Columns are not modified.
+</p>
+</li>
+<li><p> Groups are not modified.
+</p>
+</li>
+<li><p> Data frame attributes are preserved.
+</p>
+</li></ul>
+
+
+
+<h3>Methods</h3>
+
+<p>These function are <strong>generic</strong>s, which means that packages can provide
+implementations (methods) for other classes. See the documentation of
+individual methods for extra arguments and differences in behaviour.
+</p>
+<p>Methods available in currently loaded packages:
+</p>
+
+<ul>
+<li> 
+</li>
+<li> 
+</li>
+<li> 
+</li>
+<li> 
+</li>
+<li> 
+</li>
+<li> 
+</li></ul>
+
+
+
+<h3>See Also</h3>
+
+<p>Other single table verbs: 
+<code>arrange()</code>,
+<code>filter()</code>,
+<code>mutate()</code>,
+<code>reframe()</code>,
+<code>rename()</code>,
+<code>select()</code>,
+<code>summarise()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Similar to head(mtcars, 1):
+mtcars |&gt; slice(1L)
+# Similar to tail(mtcars, 1):
+mtcars |&gt; slice(n())
+mtcars |&gt; slice(5:n())
+# Rows can be dropped with negative indices:
+slice(mtcars, -(1:4))
+
+# First and last rows based on existing order
+mtcars |&gt; slice_head(n = 5)
+mtcars |&gt; slice_tail(n = 5)
+
+# Rows with minimum and maximum values of a variable
+mtcars |&gt; slice_min(mpg, n = 5)
+mtcars |&gt; slice_max(mpg, n = 5)
+
+# slice_min() and slice_max() may return more rows than requested
+# in the presence of ties.
+mtcars |&gt; slice_min(cyl, n = 1)
+# Use with_ties = FALSE to return exactly n matches
+mtcars |&gt; slice_min(cyl, n = 1, with_ties = FALSE)
+# Or use additional variables to break the tie:
+mtcars |&gt; slice_min(tibble(cyl, mpg), n = 1)
+
+# slice_sample() allows you to random select with or without replacement
+mtcars |&gt; slice_sample(n = 5)
+mtcars |&gt; slice_sample(n = 5, replace = TRUE)
+
+# slice_sample() can be used to shuffle rows with `prop = 1`
+mtcars |&gt; slice_sample(prop = 1)
+
+# You can optionally weight by a variable - this code weights by the
+# physical weight of the cars, so heavy cars are more likely to get
+# selected.
+mtcars |&gt; slice_sample(weight_by = wt, n = 5)
+
+# Group wise operation ----------------------------------------
+df &lt;- tibble(
+  group = rep(c("a", "b", "c"), c(1, 2, 4)),
+  x = runif(7)
+)
+
+# All slice helpers operate per group, silently truncating to the group
+# size, so the following code works without error
+df |&gt; group_by(group) |&gt; slice_head(n = 2)
+
+# When specifying the proportion of rows to include non-integer sizes
+# are rounded down, so group a gets 0 rows
+df |&gt; group_by(group) |&gt; slice_head(prop = 0.5)
+
+# Filter equivalents --------------------------------------------
+# slice() expressions can often be written to use `filter()` and
+# `row_number()`, which can also be translated to SQL. For many databases,
+# you'll need to supply an explicit variable to use to compute the row number.
+filter(mtcars, row_number() == 1L)
+filter(mtcars, row_number() == n())
+filter(mtcars, between(row_number(), 5, n()))
+</code></pre>

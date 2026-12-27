@@ -1,0 +1,53 @@
+<h2>Extract alt text from a plot</h2>
+<h3>Description</h3>
+
+<p>This function returns a text that can be used as alt-text in webpages etc.
+Currently it will use the <code>alt</code> label, added with <code style="white-space: pre;">+ labs(alt = &lt;...&gt;)</code>, or
+a return an empty string, but in the future it might try to generate an alt
+text from the information stored in the plot.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_alt_text(p, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>p</code></td>
+<td>
+<p>a ggplot object</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Arguments passed to methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A text string
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- ggplot(mpg, aes(displ, hwy)) +
+  geom_point()
+
+# Returns an empty string
+get_alt_text(p)
+
+# A user provided alt text
+p &lt;- p + labs(
+  alt = paste("A scatterplot showing the negative correlation between engine",
+              "displacement as a function of highway miles per gallon")
+)
+
+get_alt_text(p)
+
+</code></pre>

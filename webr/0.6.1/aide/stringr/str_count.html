@@ -1,0 +1,67 @@
+<h2>Count number of matches</h2>
+<h3>Description</h3>
+
+<p>Counts the number of times <code>pattern</code> is found within each element
+of <code>string.</code>
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_count(string, pattern = "")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>Match character, word, line and sentence boundaries with
+<code>boundary()</code>. The empty string, <code style="white-space: pre;">""``, is equivalent to </code>boundary(&quot;character&quot;)'.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An integer vector the same length as <code>string</code>/<code>pattern</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>stringi::stri_count()</code> which this function wraps.
+</p>
+<p><code>str_locate()</code>/<code>str_locate_all()</code> to locate position
+of matches
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruit &lt;- c("apple", "banana", "pear", "pineapple")
+str_count(fruit, "a")
+str_count(fruit, "p")
+str_count(fruit, "e")
+str_count(fruit, c("a", "b", "p", "p"))
+
+str_count(c("a.", "...", ".a.a"), ".")
+str_count(c("a.", "...", ".a.a"), fixed("."))
+</code></pre>

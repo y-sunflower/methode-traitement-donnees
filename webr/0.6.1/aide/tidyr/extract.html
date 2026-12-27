@@ -1,0 +1,94 @@
+<h2>Extract a character column into multiple columns using regular
+expression groups</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p><code>extract()</code> has been superseded in favour of <code>separate_wider_regex()</code>
+because it has a more polished API and better handling of problems.
+Superseded functions will not go away, but will only receive critical bug
+fixes.
+</p>
+<p>Given a regular expression with capturing groups, <code>extract()</code> turns
+each group into a new column. If the groups don't match, or the input
+is NA, the output will be NA.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>extract(
+  data,
+  col,
+  into,
+  regex = "([[:alnum:]]+)",
+  remove = TRUE,
+  convert = FALSE,
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>data</code></td>
+<td>
+<p>A data frame.</p>
+</td></tr>
+<tr><td><code>col</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Column to expand.</p>
+</td></tr>
+<tr><td><code>into</code></td>
+<td>
+<p>Names of new variables to create as character vector.
+Use <code>NA</code> to omit the variable in the output.</p>
+</td></tr>
+<tr><td><code>regex</code></td>
+<td>
+<p>A string representing a regular expression used to extract the
+desired values. There should be one group (defined by <code style="white-space: pre;">()</code>) for each
+element of <code>into</code>.</p>
+</td></tr>
+<tr><td><code>remove</code></td>
+<td>
+<p>If <code>TRUE</code>, remove input column from output data frame.</p>
+</td></tr>
+<tr><td><code>convert</code></td>
+<td>
+<p>If <code>TRUE</code>, will run <code>type.convert()</code> with
+<code>as.is = TRUE</code> on new columns. This is useful if the component
+columns are integer, numeric or logical.
+</p>
+<p>NB: this will cause string <code>"NA"</code>s to be converted to <code>NA</code>s.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional arguments passed on to methods.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>separate()</code> to split up by a separator.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>df &lt;- tibble(x = c(NA, "a-b", "a-d", "b-c", "d-e"))
+df |&gt; extract(x, "A")
+df |&gt; extract(x, c("A", "B"), "([[:alnum:]]+)-([[:alnum:]]+)")
+
+# Now recommended
+df |&gt;
+  separate_wider_regex(
+    x,
+    patterns = c(A = "[[:alnum:]]+", "-", B = "[[:alnum:]]+")
+  )
+
+# If no match, NA:
+df |&gt; extract(x, c("A", "B"), "([a-d]+)-([a-d]+)")
+</code></pre>

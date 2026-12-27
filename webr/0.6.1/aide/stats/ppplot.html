@@ -1,0 +1,155 @@
+<h2>Probability-probability Plots
+</h2>
+<h3>Description</h3>
+
+<p><code>ppplot</code> produces a probability-probability (P-P) plot of two numerical
+variables. If <code>conf.level</code> is given, an estimate and corresponding 
+confidence band for the P-P curve under a 
+distribution-free semiparametric model is plotted.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ppplot(x, y, plot.it = TRUE, 
+       xlab = paste("Cumulative probabilities for", deparse1(substitute(x))),
+       ylab = paste("Cumulative probabilities for", deparse1(substitute(y))), 
+       main = "P-P plot", ..., conf.level = NULL, 
+       conf.args = list(link = "logit", type = "Wald", col = NA, border = NULL))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>the first sample for <code>ppplot</code>, a numerical variable.
+</p>
+</td></tr>
+<tr><td><code>y</code></td>
+<td>
+<p>the second sample for <code>ppplot</code>, a numerical variable.
+</p>
+</td></tr>
+<tr><td><code>plot.it</code></td>
+<td>
+<p>logical. Should the result be plotted?
+</p>
+</td></tr>
+<tr><td><code>xlab</code>, <code>ylab</code></td>
+<td>
+<p>the <code>xlab</code> and <code>ylab</code> refer to the y
+and x axes respectively.
+</p>
+</td></tr>
+<tr><td><code>main</code></td>
+<td>
+<p>a main title for the plot.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>graphical parameters.
+</p>
+</td></tr>
+<tr><td><code>conf.level</code></td>
+<td>
+<p>confidence level of the band. The default, <code>NULL</code>, does not
+lead to the computation of a confidence band.
+</p>
+</td></tr>
+<tr><td><code>conf.args</code></td>
+<td>
+<p>list of arguments defining confidence band computation and
+visualisation: <code>link</code> defines the link function of a
+distribution-free semiparametric model, <code>type</code> specifies the
+statistical concept the confidence band is derived from; see
+<code>free1way</code> for other options. The remaining
+elements govern how the band is plotted.
+</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>For independent two samples, denoted <code class="reqn">x</code> and <code class="reqn">y</code>, 
+the function produces a probability-probability plot (Wilk and Gnanadesikan 1968) of pairs
+<code class="reqn">(\hat{F}_{x}(z), \hat{F}_{y}(z))</code> for observed data <code class="reqn">z = (x, y)</code>.
+</p>
+<p>If the data generating process follows a model where the two distribution
+functions, after appropriate transformation, are horizontally shifted
+versions of each other, the probability-probability curve is a simple function of this shift and
+confidence bands can be obtained from a confidence interval for this shift
+parameter, see <code>free1way</code> for the model and
+Sewak and Hothorn (2023) for the connection to ROC curves.
+</p>
+<p>Substantial deviations of the empirical (step function) from the theoretical
+(smooth) curve indicates lack of fit of the semiparametric model.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>stepfun</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Sewak A, Hothorn T (2023).
+&ldquo;Estimating Transformations for Evaluating Diagnostic Tests with Covariate Adjustment.&rdquo;
+<em>Statistical Methods in Medical Research</em>, <b>32</b>(7), 1403&ndash;1419.
+<a href="https://doi.org/10.1177/09622802231176030" target="_blank" rel="noreferrer">doi:10.1177/09622802231176030</a>.
+</p><p>
+<span></span>Wilk MB, Gnanadesikan R (1968).
+&ldquo;Probability Plotting Methods for the Analysis of Data.&rdquo;
+<em>Biometrika</em>, <b>55</b>(1), 1&ndash;17.
+<a href="https://doi.org/10.1093/biomet/55.1.1" target="_blank" rel="noreferrer">doi:10.1093/biomet/55.1.1</a>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+
+## make example reproducible
+set.seed(29)
+
+## well-fitting logistic model
+nd &lt;- data.frame(groups = gl(2, 50, labels = paste0("G", 1:2)))
+nd$y &lt;- rlogis(nrow(nd), location = c(0, 2)[nd$groups])
+with(with(nd, split(y, groups)),
+     ppplot(G1, G2, conf.level = .95,
+            conf.args = list(link = "logit", type = "Wald", col = 2)))
+# with appropriate Wilcoxon test and log-odds ratio
+coef(ft &lt;- free1way(y ~ groups, data = nd))
+# the model-based probability-probability curve
+prb &lt;- 1:99 / 100
+points(prb,  plogis(qlogis(prb) - coef(ft)), pch = 3)
+
+## the corresponding model-based receiver operating characteristic (ROC)
+## curve, see Sewak and Hothorn (2023)
+plot(prb,  plogis(qlogis(1 - prb) - coef(ft), lower.tail = FALSE),
+     xlab = "1 - Specificity", ylab = "Sensitivity", type = "l", 
+     main = "ROC Curve")
+abline(a = 0, b = 1, col = "lightgrey")
+# with confidence band
+lines(prb, plogis(qlogis(1 - prb) - confint(ft, test = "Rao")[1], 
+      lower.tail = FALSE), lty = 3)
+lines(prb, plogis(qlogis(1 - prb) - confint(ft, test = "Rao")[2], 
+      lower.tail = FALSE), lty = 3)
+# and corresponding area under the ROC curve (AUC)
+# with score confidence interval
+coef(ft, what = "AUC")
+confint(ft, test = "Rao", what = "AUC")
+
+## ill-fitting normal model
+nd$y &lt;- rnorm(nrow(nd), mean = c(0, .5)[nd$groups], sd = c(1, 1.5)[nd$groups])
+with(with(nd, split(y, groups)),
+     ppplot(G1, G2, conf.level = .95,
+            conf.args = list(link = "probit", type = "Wald", col = 2)))
+# inappropriate probit model
+coef(free1way(y ~ groups, data = nd, link = "probit"))
+
+</code></pre>

@@ -1,0 +1,44 @@
+<h2>Test if a Model's Formula is Empty</h2>
+<h3>Description</h3>
+
+<p><span class="rlang"><b>R</b></span>'s formula notation allows models with no intercept and no
+predictors. These require special handling internally.
+<code>is.empty.model()</code> checks whether an object describes an empty
+model.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is.empty.model(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A <code>terms</code> object or an object with a <code>terms</code> method.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>TRUE</code> if the model is empty
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>lm</code>, <code>glm</code></p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>y &lt;- rnorm(20)
+is.empty.model(y ~ 0)
+is.empty.model(y ~ -1)
+is.empty.model(lm(y ~ 0))
+</code></pre>

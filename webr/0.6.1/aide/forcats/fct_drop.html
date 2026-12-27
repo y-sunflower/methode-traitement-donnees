@@ -1,0 +1,45 @@
+<h2>Drop unused levels</h2>
+<h3>Description</h3>
+
+<p>Compared to <code>base::droplevels()</code>, does not drop <code>NA</code> levels that have values.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fct_drop(f, only = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>f</code></td>
+<td>
+<p>A factor (or character vector).</p>
+</td></tr>
+<tr><td><code>only</code></td>
+<td>
+<p>A character vector restricting the set of levels to be dropped.
+If supplied, only levels that have no entries and appear in this vector
+will be removed.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>fct_expand()</code> to add additional levels to a factor.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>f &lt;- factor(c("a", "b"), levels = c("a", "b", "c"))
+f
+fct_drop(f)
+
+# Set only to restrict which levels to drop
+fct_drop(f, only = "a")
+fct_drop(f, only = "c")
+</code></pre>

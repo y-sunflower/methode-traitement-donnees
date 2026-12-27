@@ -1,0 +1,39 @@
+<h2>Format labels after transformation</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>trans_format(trans, format = scientific_format())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>trans</code></td>
+<td>
+<p>transformation to apply</p>
+</td></tr>
+<tr><td><code>format</code></td>
+<td>
+<p>additional formatter to apply after transformation</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>a function with single parameter x, a numeric vector, that
+returns a character vector of list of expressions
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>tf &lt;- trans_format("log10", scientific_format())
+tf(10^1:6)
+</code></pre>

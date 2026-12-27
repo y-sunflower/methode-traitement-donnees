@@ -1,0 +1,46 @@
+<h2>Breaks for exponentially transformed data</h2>
+<h3>Description</h3>
+
+<p>This breaks function typically labels zero and the last <code>n - 1</code> integers of a
+range if that range is large enough (currently: 3). For smaller ranges, it
+uses <code>breaks_extended()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>breaks_exp(n = 5, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>n</code></td>
+<td>
+<p>Desired number of breaks. You may get slightly more or fewer
+breaks that requested.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>other arguments passed on to <code>labeling::extended()</code></p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>All <code>breaks_()</code> functions return a function for generating breaks. These
+functions takes, as their first argument a vector of values that represent
+the data range to provide breaks for. Some will optionally take a second
+argument that allows you to specify the number of breaks to recieve.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Small range
+demo_continuous(c(100, 102), transform = "exp", breaks = breaks_exp())
+# Large range
+demo_continuous(c(0, 100), transform = "exp", breaks = breaks_exp(n = 4))
+</code></pre>

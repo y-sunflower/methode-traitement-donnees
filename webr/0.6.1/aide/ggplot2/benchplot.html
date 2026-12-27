@@ -1,0 +1,34 @@
+<h2>Benchmark plot creation time.
+Broken down into construct, build, render and draw times.</h2>
+<h3>Description</h3>
+
+<p>Benchmark plot creation time.
+Broken down into construct, build, render and draw times.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>benchplot(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>code to create ggplot2 plot</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>benchplot(ggplot(mtcars, aes(mpg, wt)) + geom_point())
+benchplot(ggplot(mtcars, aes(mpg, wt)) + geom_point() + facet_grid(. ~ cyl))
+
+# With tidy eval:
+p &lt;- expr(ggplot(mtcars, aes(mpg, wt)) + geom_point())
+benchplot(!!p)
+</code></pre>

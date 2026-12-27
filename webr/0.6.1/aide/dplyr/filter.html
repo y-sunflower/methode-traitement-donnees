@@ -1,0 +1,315 @@
+<h2>Keep or drop rows that match a condition</h2>
+<h3>Description</h3>
+
+<p>These functions are used to subset a data frame, applying the expressions in
+<code>...</code> to determine which rows should be kept (for <code>filter()</code>) or dropped (
+for <code>filter_out()</code>).
+</p>
+<p>Multiple conditions can be supplied separated by a comma. These will be
+combined with the <code>&amp;</code> operator. To combine comma separated conditions using
+<code>|</code> instead, wrap them in <code>when_any()</code>.
+</p>
+<p>Both <code>filter()</code> and <code>filter_out()</code> treat <code>NA</code> like <code>FALSE</code>. This subtle
+behavior can impact how you write your conditions when missing values are
+involved. See the section on <code style="white-space: pre;">Missing values</code> for important details and
+examples.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>filter(.data, ..., .by = NULL, .preserve = FALSE)
+
+filter_out(.data, ..., .by = NULL, .preserve = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.data</code></td>
+<td>
+<p>A data frame, data frame extension (e.g. a tibble), or a
+lazy data frame (e.g. from dbplyr or dtplyr). See <em>Methods</em>, below, for
+more details.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>data-masking</code>&gt; Expressions that
+return a logical vector, defined in terms of the variables in <code>.data</code>. If
+multiple expressions are included, they are combined with the <code>&amp;</code> operator.
+To combine expressions using <code>|</code> instead, wrap them in <code>when_any()</code>. Only
+rows for which all expressions evaluate to <code>TRUE</code> are kept (for <code>filter()</code>)
+or dropped (for <code>filter_out()</code>).</p>
+</td></tr>
+<tr><td><code>.by</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Optionally, a selection of columns to
+group by for just this operation, functioning as an alternative to <code>group_by()</code>. For
+details and examples, see ?dplyr_by.</p>
+</td></tr>
+<tr><td><code>.preserve</code></td>
+<td>
+<p>Relevant when the <code>.data</code> input is grouped. If <code>.preserve = FALSE</code> (the default), the grouping structure is recalculated based on the
+resulting data, otherwise the grouping is kept as is.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An object of the same type as <code>.data</code>. The output has the following
+properties:
+</p>
+
+<ul>
+<li><p> Rows are a subset of the input, but appear in the same order.
+</p>
+</li>
+<li><p> Columns are not modified.
+</p>
+</li>
+<li><p> The number of groups may be reduced (if <code>.preserve</code> is not <code>TRUE</code>).
+</p>
+</li>
+<li><p> Data frame attributes are preserved.
+</p>
+</li></ul>
+
+
+
+<h3>Missing values</h3>
+
+<p>Both <code>filter()</code> and <code>filter_out()</code> treat <code>NA</code> like <code>FALSE</code>. This results in
+the following behavior:
+</p>
+
+<ul>
+<li> <p><code>filter()</code> <em>drops</em> both <code>NA</code> and <code>FALSE</code>.
+</p>
+</li>
+<li> <p><code>filter_out()</code> <em>keeps</em> both <code>NA</code> and <code>FALSE</code>.
+</p>
+</li></ul>
+
+<p>This means that <code style="white-space: pre;">filter(data, &lt;conditions&gt;) + filter_out(data, &lt;conditions&gt;)</code>
+captures every row within <code>data</code> exactly once.
+</p>
+<p>The <code>NA</code> handling of these functions has been designed to match your
+<em>intent</em>. When your intent is to keep rows, use <code>filter()</code>. When your intent
+is to drop rows, use <code>filter_out()</code>.
+</p>
+<p>For example, if your goal with this <code>cars</code> data is to &quot;drop rows where the
+<code>class</code> is suv&quot;, then you might write this in one of two ways:
+</p>
+<div class="sourceCode r"><pre>cars &lt;- tibble(class = c("suv", NA, "coupe"))
+cars
+#&gt; # A tibble: 3 x 1
+#&gt;   class
+#&gt;   &lt;chr&gt;
+#&gt; 1 suv  
+#&gt; 2 &lt;NA&gt; 
+#&gt; 3 coupe
+</pre></div>
+<div class="sourceCode r"><pre>cars |&gt; filter(class != "suv")
+#&gt; # A tibble: 1 x 1
+#&gt;   class
+#&gt;   &lt;chr&gt;
+#&gt; 1 coupe
+</pre></div>
+<div class="sourceCode r"><pre>cars |&gt; filter_out(class == "suv")
+#&gt; # A tibble: 2 x 1
+#&gt;   class
+#&gt;   &lt;chr&gt;
+#&gt; 1 &lt;NA&gt; 
+#&gt; 2 coupe
+</pre></div>
+<p>Note how <code>filter()</code> drops the <code>NA</code> rows even though our goal was only to drop
+<code>"suv"</code> rows, but <code>filter_out()</code> matches our intuition.
+</p>
+<p>To generate the correct result with <code>filter()</code>, you'd need to use:
+</p>
+<div class="sourceCode r"><pre>cars |&gt; filter(class != "suv" | is.na(class))
+#&gt; # A tibble: 2 x 1
+#&gt;   class
+#&gt;   &lt;chr&gt;
+#&gt; 1 &lt;NA&gt; 
+#&gt; 2 coupe
+</pre></div>
+<p>This quickly gets unwieldy when multiple conditions are involved.
+</p>
+<p>In general, if you find yourself:
+</p>
+
+<ul>
+<li><p> Using &quot;negative&quot; operators like <code>!=</code> or <code>!</code>
+</p>
+</li>
+<li><p> Adding in <code>NA</code> handling like <code style="white-space: pre;">| is.na(col)</code> or <code style="white-space: pre;">&amp; !is.na(col)</code>
+</p>
+</li></ul>
+
+<p>then you should consider if swapping to the other filtering variant would
+make your conditions simpler.
+</p>
+
+
+<h4>Comparison to base subsetting</h4>
+
+<p>Base subsetting with <code>[</code> doesn't treat <code>NA</code> like <code>TRUE</code> or <code>FALSE</code>. Instead,
+it generates a fully missing row, which is different from how both <code>filter()</code>
+and <code>filter_out()</code> work.
+</p>
+<div class="sourceCode r"><pre>cars &lt;- tibble(class = c("suv", NA, "coupe"), mpg = c(10, 12, 14))
+cars
+#&gt; # A tibble: 3 x 2
+#&gt;   class   mpg
+#&gt;   &lt;chr&gt; &lt;dbl&gt;
+#&gt; 1 suv      10
+#&gt; 2 &lt;NA&gt;     12
+#&gt; 3 coupe    14
+</pre></div>
+<div class="sourceCode r"><pre>cars[cars$class == "suv",]
+#&gt; # A tibble: 2 x 2
+#&gt;   class   mpg
+#&gt;   &lt;chr&gt; &lt;dbl&gt;
+#&gt; 1 suv      10
+#&gt; 2 &lt;NA&gt;     NA
+
+cars |&gt; filter(class == "suv")
+#&gt; # A tibble: 1 x 2
+#&gt;   class   mpg
+#&gt;   &lt;chr&gt; &lt;dbl&gt;
+#&gt; 1 suv      10
+</pre></div>
+
+
+
+<h3>Useful filter functions</h3>
+
+<p>There are many functions and operators that are useful when constructing the
+expressions used to filter the data:
+</p>
+
+<ul>
+<li> <p><code>==</code>, <code>&gt;</code>, <code>&gt;=</code> etc
+</p>
+</li>
+<li> <p><code>&amp;</code>, <code>|</code>, <code>!</code>, <code>xor()</code>
+</p>
+</li>
+<li> <p><code>is.na()</code>
+</p>
+</li>
+<li> <p><code>between()</code>, <code>near()</code>
+</p>
+</li>
+<li> <p><code>when_any()</code>, <code>when_all()</code>
+</p>
+</li></ul>
+
+
+
+<h3>Grouped tibbles</h3>
+
+<p>Because filtering expressions are computed within groups, they may yield
+different results on grouped tibbles. This will be the case as soon as an
+aggregating, lagging, or ranking function is involved. Compare this ungrouped
+filtering:
+</p>
+<div class="sourceCode"><pre>starwars |&gt; filter(mass &gt; mean(mass, na.rm = TRUE))
+</pre></div>
+<p>With the grouped equivalent:
+</p>
+<div class="sourceCode"><pre>starwars |&gt; filter(mass &gt; mean(mass, na.rm = TRUE), .by = gender)
+</pre></div>
+<p>In the ungrouped version, <code>filter()</code> compares the value of <code>mass</code> in each row
+to the global average (taken over the whole data set), keeping only the rows
+with <code>mass</code> greater than this global average. In contrast, the grouped
+version calculates the average mass separately for each <code>gender</code> group, and
+keeps rows with <code>mass</code> greater than the relevant within-gender average.
+</p>
+
+
+<h3>Methods</h3>
+
+<p>This function is a <strong>generic</strong>, which means that packages can provide
+implementations (methods) for other classes. See the documentation of
+individual methods for extra arguments and differences in behaviour.
+</p>
+
+
+
+<h3>See Also</h3>
+
+<p>Other single table verbs: 
+<code>arrange()</code>,
+<code>mutate()</code>,
+<code>reframe()</code>,
+<code>rename()</code>,
+<code>select()</code>,
+<code>slice()</code>,
+<code>summarise()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Filtering for one criterion
+filter(starwars, species == "Human")
+
+# Filtering for multiple criteria within a single logical expression
+filter(starwars, hair_color == "none" &amp; eye_color == "black")
+filter(starwars, hair_color == "none" | eye_color == "black")
+
+# Multiple comma separated expressions are combined using `&amp;`
+starwars |&gt; filter(hair_color == "none", eye_color == "black")
+
+# To combine comma separated expressions using `|` instead, use `when_any()`
+starwars |&gt; filter(when_any(hair_color == "none", eye_color == "black"))
+
+# Filtering out to drop rows
+filter_out(starwars, hair_color == "none")
+
+# When filtering out, it can be useful to first interactively filter for the
+# rows you want to drop, just to double check that you've written the
+# conditions correctly. Then, just change `filter()` to `filter_out()`.
+filter(starwars, mass &gt; 1000, eye_color == "orange")
+filter_out(starwars, mass &gt; 1000, eye_color == "orange")
+
+# The filtering operation may yield different results on grouped
+# tibbles because the expressions are computed within groups.
+#
+# The following keeps rows where `mass` is greater than the
+# global average:
+starwars |&gt; filter(mass &gt; mean(mass, na.rm = TRUE))
+
+# Whereas this keeps rows with `mass` greater than the per `gender`
+# average:
+starwars |&gt; filter(mass &gt; mean(mass, na.rm = TRUE), .by = gender)
+
+# If you find yourself trying to use a `filter()` to drop rows, then
+# you should consider if switching to `filter_out()` can simplify your
+# conditions. For example, to drop blond individuals, you might try:
+starwars |&gt; filter(hair_color != "blond")
+
+# But this also drops rows with an `NA` hair color! To retain those:
+starwars |&gt; filter(hair_color != "blond" | is.na(hair_color))
+
+# But explicit `NA` handling like this can quickly get unwieldy, especially
+# with multiple conditions. Since your intent was to specify rows to drop
+# rather than rows to keep, use `filter_out()`. This also removes the need
+# for any explicit `NA` handling.
+starwars |&gt; filter_out(hair_color == "blond")
+
+# To refer to column names that are stored as strings, use the `.data`
+# pronoun:
+vars &lt;- c("mass", "height")
+cond &lt;- c(80, 150)
+starwars |&gt;
+  filter(
+    .data[[vars[[1]]]] &gt; cond[[1]],
+    .data[[vars[[2]]]] &gt; cond[[2]]
+  )
+# Learn more in ?rlang::args_data_masking
+</code></pre>

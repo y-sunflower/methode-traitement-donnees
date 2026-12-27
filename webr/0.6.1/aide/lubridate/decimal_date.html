@@ -1,0 +1,34 @@
+<h2>Converts a date to a decimal of its year</h2>
+<h3>Description</h3>
+
+<p>Converts a date to a decimal of its year
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>decimal_date(date)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>date</code></td>
+<td>
+<p>a POSIXt or Date object</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>a numeric object where the date is expressed as a fraction of its year
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>date &lt;- ymd("2009-02-10")
+decimal_date(date) # 2009.11
+</code></pre>

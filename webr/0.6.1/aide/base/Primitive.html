@@ -1,0 +1,59 @@
+<h2>Look Up a Primitive Function</h2>
+<h3>Description</h3>
+
+<p><code>.Primitive</code> looks up by name a &lsquo;primitive&rsquo;
+(internally implemented) function.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>.Primitive(name)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>name</code></td>
+<td>
+<p>name of the <span class="rlang"><b>R</b></span> function.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The advantage of <code>.Primitive</code> over <code>.Internal</code>
+functions is the potential efficiency of argument passing, and that
+positional matching can be used where desirable, e.g. in
+<code>switch</code>. For more details, see the Chapter
+<a href="https://cloud.R-project.org/doc/manuals/R-ints.html#g_t_002eInternal-vs-_002ePrimitive" target="_blank" rel="noreferrer">&ldquo;.Internal vs .Primitive&rdquo;</a> in <cite>R Internals</cite>.
+</p>
+<p>All primitive functions are in the base namespace.
+</p>
+<p>You cannot set <code>attributes</code> on primitive functions.
+</p>
+<p>This function is almost never used: <code>`name`</code> or, more carefully,
+<code>get(name, envir = baseenv())</code> work equally well and do
+not depend on knowing which functions are primitive (which does change
+as <span class="rlang"><b>R</b></span> evolves).
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>is.primitive</code> showing that primitive functions come in
+two types (<code>typeof</code>),
+<code>.Internal</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>mysqrt &lt;- .Primitive("sqrt")
+try(structure(mysqrt, comment = "primitive function")) # no more possible
+c
+.Internal # this one *must* be primitive!
+`if` # need backticks
+</code></pre>

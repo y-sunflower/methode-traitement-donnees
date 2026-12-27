@@ -1,0 +1,38 @@
+<h2>Facet specification: a single panel.</h2>
+<h3>Description</h3>
+
+<p>Facet specification: a single panel.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>facet_null(shrink = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>shrink</code></td>
+<td>
+<p>If <code>TRUE</code>, will shrink scales to fit output of
+statistics, not raw data. If <code>FALSE</code>, will be range of raw data
+before statistical summary.</p>
+</td></tr>
+</table>
+
+
+<h3>Layer layout</h3>
+
+<p>The <code>layer(layout)</code> argument in context of <code>facet_null()</code> is
+completely ignored.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># facet_null is the default faceting specification if you
+# don't override it with facet_grid or facet_wrap
+ggplot(mtcars, aes(mpg, wt)) + geom_point()
+</code></pre>

@@ -1,0 +1,41 @@
+<h2>Is x a difftime object?</h2>
+<h3>Description</h3>
+
+<p>Is x a difftime object?
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is.difftime(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an R object</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>TRUE if x is a difftime object, FALSE otherwise.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>is.instant()</code>, <code>is.timespan()</code>, <code>is.interval()</code>,
+<code>is.period()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>is.difftime(as.Date("2009-08-03")) # FALSE
+is.difftime(make_difftime(days = 12.4)) # TRUE
+</code></pre>

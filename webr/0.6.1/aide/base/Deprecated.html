@@ -1,0 +1,66 @@
+<h2>Marking Objects as Deprecated</h2>
+<h3>Description</h3>
+
+<p>When an object is about to be removed from <span class="rlang"><b>R</b></span> it is first deprecated and
+should include a call to <code>.Deprecated</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>.Deprecated(new, package = NULL, msg,
+            old = as.character(sys.call(sys.parent()))[1L])
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>new</code></td>
+<td>
+
+<p>character string: A suggestion for a replacement function.
+</p>
+</td></tr>
+<tr><td><code>package</code></td>
+<td>
+
+<p>character string: The package to be used when suggesting where the
+deprecated function might be listed.
+</p>
+</td></tr>
+<tr><td><code>msg</code></td>
+<td>
+
+<p>character string: A message to be printed, if missing a default
+message is used.
+</p>
+</td></tr>
+<tr><td><code>old</code></td>
+<td>
+<p>character string specifying the function (default) or usage
+which is being deprecated.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>.Deprecated("<var>new name</var>")</code> is called from deprecated functions.
+These should be listed in <code>help("<var>pkg</var>-deprecated")</code>
+for an appropriate <var>pkg</var>, including <span class="pkg">base</span>.
+The original help page for a deprecated function is sometimes
+available at <code>help("<var>old</var>-deprecated")</code> (note the quotes).
+</p>
+<p><code>.Deprecated</code> signals a warning of class <code>"deprecatedWarning"</code>
+with fields <code>old</code>, <code>new</code>, and <code>package</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>Defunct</code>
+</p>
+<p><code>help("base-deprecated")</code> and so on which list the
+deprecated functions in the packages.
+</p>

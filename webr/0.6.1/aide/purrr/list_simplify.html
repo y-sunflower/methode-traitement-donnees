@@ -1,0 +1,60 @@
+<h2>Simplify a list to an atomic or S3 vector</h2>
+<h3>Description</h3>
+
+<p>Simplification maintains a one-to-one correspondence between the input
+and output, implying that each element of <code>x</code> must contain a one element
+vector or a one-row data frame. If you don't want to maintain this
+correspondence, then you probably want either <code>list_c()</code>/<code>list_rbind()</code> or
+<code>list_flatten()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>list_simplify(x, ..., strict = TRUE, ptype = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A list.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>These dots are for future extensions and must be empty.</p>
+</td></tr>
+<tr><td><code>strict</code></td>
+<td>
+<p>What should happen if simplification fails? If <code>TRUE</code>
+(the default) it will error. If <code>FALSE</code> and <code>ptype</code> is not supplied,
+it will return <code>x</code> unchanged.</p>
+</td></tr>
+<tr><td><code>ptype</code></td>
+<td>
+<p>An optional prototype to ensure that the output type is always
+the same.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A vector the same length as <code>x</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>list_simplify(list(1, 2, 3))
+
+# Only works when vectors are length one and have compatible types:
+try(list_simplify(list(1, 2, 1:3)))
+try(list_simplify(list(1, 2, "x")))
+
+# Unless you strict = FALSE, in which case you get the input back:
+list_simplify(list(1, 2, 1:3), strict = FALSE)
+list_simplify(list(1, 2, "x"), strict = FALSE)
+</code></pre>

@@ -1,0 +1,116 @@
+<h2>Box-Pierce and Ljung-Box Tests</h2>
+<h3>Description</h3>
+
+<p>Compute the Box&ndash;Pierce or Ljung&ndash;Box test statistic for examining the
+null hypothesis of independence in a given time series.  These are
+sometimes known as &lsquo;portmanteau&rsquo; tests.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>Box.test(x, lag = 1, type = c("Box-Pierce", "Ljung-Box"), fitdf = 0)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a numeric vector or univariate time series.</p>
+</td></tr>
+<tr><td><code>lag</code></td>
+<td>
+<p>the statistic will be based on <code>lag</code> autocorrelation
+coefficients.</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p>test to be performed: partial matching is used.</p>
+</td></tr>
+<tr><td><code>fitdf</code></td>
+<td>
+<p>number of degrees of freedom to be subtracted if <code>x</code>
+is a series of residuals.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>These tests are sometimes applied to the residuals from an
+<code>ARMA(p, q)</code> fit, in which case the references suggest a better
+approximation to the null-hypothesis distribution is obtained by
+setting <code>fitdf = p+q</code>, provided of course that <code>lag &gt; fitdf</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A list with class <code>"htest"</code> containing the following components:
+</p>
+<table role = "presentation">
+<tr><td><code>statistic</code></td>
+<td>
+<p>the value of the test statistic.</p>
+</td></tr>
+<tr><td><code>parameter</code></td>
+<td>
+<p>the degrees of freedom of the approximate chi-squared
+distribution of the test statistic (taking <code>fitdf</code> into account).</p>
+</td></tr>
+<tr><td><code>p.value</code></td>
+<td>
+<p>the p-value of the test.</p>
+</td></tr>
+<tr><td><code>method</code></td>
+<td>
+<p>a character string indicating which type of test was
+performed.</p>
+</td></tr>
+<tr><td><code>data.name</code></td>
+<td>
+<p>a character string giving the name of the data.</p>
+</td></tr>
+</table>
+
+
+<h3>Note</h3>
+
+<p>Missing values are not handled.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>A. Trapletti</p>
+
+
+<h3>References</h3>
+
+
+<span></span><p>Box GEP, Pierce DA (1970).
+&ldquo;Distribution of Residual Autocorrelations in Autoregressive-Integrated Moving Average Time Series Models.&rdquo;
+<em>Journal of the American Statistical Association</em>, <b>65</b>(332), 1509&ndash;1526.
+<a href="https://doi.org/10.1080/01621459.1970.10481180" target="_blank" rel="noreferrer">doi:10.1080/01621459.1970.10481180</a>.
+</p><p>
+<span></span>Harvey AC (1993).
+<em>Time Series Models</em>, Second edition.
+Harvester Wheatsheaf.
+ISBN 9780585133973.
+Pages 44&ndash;45.
+</p><p>
+<span></span>Ljung GM, Box GEP (1978).
+&ldquo;On a Measure of Lack of Fit in Time Series Models.&rdquo;
+<em>Biometrika</em>, <b>65</b>(2), 297&ndash;303.
+<a href="https://doi.org/10.1093/biomet/65.2.297" target="_blank" rel="noreferrer">doi:10.1093/biomet/65.2.297</a>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- rnorm (100)
+Box.test (x, lag = 1)
+Box.test (x, lag = 1, type = "Ljung")
+</code></pre>

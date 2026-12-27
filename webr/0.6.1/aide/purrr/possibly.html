@@ -1,0 +1,85 @@
+<h2>Wrap a function to return a value instead of an error</h2>
+<h3>Description</h3>
+
+<p>Create a modified version of <code>.f</code> that return a default value (<code>otherwise</code>)
+whenever an error occurs.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>possibly(.f, otherwise = NULL, quiet = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.f</code></td>
+<td>
+<p>A function to modify, specified in one of the following ways:
+</p>
+
+<ul>
+<li><p> A named function, e.g. <code>mean</code>.
+</p>
+</li>
+<li><p> An anonymous function, e.g. <code style="white-space: pre;">\(x) x + 1</code> or <code>function(x) x + 1</code>.
+</p>
+</li>
+<li><p> A formula, e.g. <code>~ .x + 1</code>. No longer recommended.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>otherwise</code></td>
+<td>
+<p>Default value to use when an error occurs.</p>
+</td></tr>
+<tr><td><code>quiet</code></td>
+<td>
+<p>Hide errors (<code>TRUE</code>, the default), or display them
+as they occur?</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A function that takes the same arguments as <code>.f</code>, but returns
+a different value, as described above.
+</p>
+
+
+<h3>Adverbs</h3>
+
+<p>This function is called an adverb because it modifies the effect of a
+function (a verb). If you'd like to include a function created an adverb
+in a package, be sure to read faq-adverbs-export.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other adverbs: 
+<code>auto_browse()</code>,
+<code>compose()</code>,
+<code>insistently()</code>,
+<code>negate()</code>,
+<code>partial()</code>,
+<code>quietly()</code>,
+<code>safely()</code>,
+<code>slowly()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># To replace errors with a default value, use possibly().
+list("a", 10, 100) |&gt;
+  map_dbl(possibly(log, NA_real_))
+
+# The default, NULL, will be discarded with `list_c()`
+list("a", 10, 100) |&gt;
+  map(possibly(log)) |&gt;
+  list_c()
+</code></pre>

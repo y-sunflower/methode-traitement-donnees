@@ -1,0 +1,47 @@
+<h2>Peek at variables in the selection context</h2>
+<h3>Description</h3>
+
+
+<ul>
+<li> <p><code>peek_vars()</code> returns the vector of names of the variables
+currently available for selection.
+</p>
+</li>
+<li> <p><code>peek_data()</code> returns the whole input vector (only available with
+<code>eval_select()</code>).
+</p>
+</li></ul>
+
+<p>Read the <a href="https://tidyselect.r-lib.org/articles/tidyselect.html" target="_blank" rel="noreferrer">Get started</a> for
+examples of how to create selection helpers with <code>peek_vars()</code>.
+</p>
+<p>The variable names in a selection context are registered
+automatically by <code>eval_select()</code> and <code>eval_rename()</code> for the
+duration of the evaluation. <code>peek_vars()</code> is the glue that connects
+selection helpers to the current selection
+context.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>peek_vars(..., fn = NULL)
+
+peek_data(..., fn = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>These dots are for future extensions and must be empty.</p>
+</td></tr>
+<tr><td><code>fn</code></td>
+<td>
+<p>The name of the function to use in error messages when
+the helper is used in the wrong context. If not supplied, a
+generic error message is used instead.</p>
+</td></tr>
+</table>

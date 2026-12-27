@@ -1,0 +1,32 @@
+<h2>Deprecated functions</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>Use <code>tibble()</code> instead of <code>data_frame()</code>.
+</p>
+<p>Use rlang::quasiquotation instead of <code>tibble_()</code>, <code>data_frame_()</code>, and <code>lst_()</code>.
+</p>
+<p>Use <code>as_tibble()</code> instead of <code>as_data_frame()</code> or <code>as.tibble()</code>, but mind the
+new signature and semantics.
+</p>
+<p>Use <code>tribble()</code> instead of <code>frame_data()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>data_frame(...)
+
+tibble_(xs)
+
+data_frame_(xs)
+
+lst_(xs)
+
+as_data_frame(x, ...)
+
+as.tibble(x, ...)
+
+frame_data(...)
+</code></pre>

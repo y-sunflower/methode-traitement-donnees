@@ -1,0 +1,73 @@
+<h2>Copy a local data frame to a remote src</h2>
+<h3>Description</h3>
+
+<p>This function uploads a local data frame into a remote data source, creating
+the table definition as needed. Wherever possible, the new object will be
+temporary, limited to the current connection to the source.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>copy_to(dest, df, name = deparse(substitute(df)), overwrite = FALSE, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>dest</code></td>
+<td>
+<p>remote data source</p>
+</td></tr>
+<tr><td><code>df</code></td>
+<td>
+<p>local data frame</p>
+</td></tr>
+<tr><td><code>name</code></td>
+<td>
+<p>name for new remote table.</p>
+</td></tr>
+<tr><td><code>overwrite</code></td>
+<td>
+<p>If <code>TRUE</code>, will overwrite an existing table with
+name <code>name</code>. If <code>FALSE</code>, will throw an error if <code>name</code> already
+exists.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>other parameters passed to methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>a <code>tbl</code> object in the remote source
+</p>
+
+
+<h3>Methods</h3>
+
+<p>This function is a <strong>generic</strong>, which means that packages can provide
+implementations (methods) for other classes. See the documentation of
+individual methods for extra arguments and differences in behaviour.
+</p>
+
+
+
+<h3>See Also</h3>
+
+<p><code>collect()</code> for the opposite action; downloading remote data into
+a local dbl.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Not run: 
+iris2 &lt;- dbplyr::src_memdb() |&gt; copy_to(iris, overwrite = TRUE)
+iris2
+
+## End(Not run)
+</code></pre>

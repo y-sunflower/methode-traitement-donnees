@@ -1,0 +1,107 @@
+<h2>View strings and matches</h2>
+<h3>Description</h3>
+
+<p><code>str_view()</code> is used to print the underlying representation of a string and
+to see how a <code>pattern</code> matches.
+</p>
+<p>Matches are surrounded by <code style="white-space: pre;">&lt;&gt;</code> and unusual whitespace (i.e. all whitespace
+apart from <code>" "</code> and <code>"\n"</code>) are surrounded by <code>{}</code> and escaped. Where
+possible, matches and unusual whitespace are coloured blue and <code>NA</code>s red.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_view(
+  string,
+  pattern = NULL,
+  match = TRUE,
+  html = FALSE,
+  use_escapes = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+<tr><td><code>match</code></td>
+<td>
+<p>If <code>pattern</code> is supplied, which elements should be shown?
+</p>
+
+<ul>
+<li> <p><code>TRUE</code>, the default, shows only elements that match the pattern.
+</p>
+</li>
+<li> <p><code>NA</code> shows all elements.
+</p>
+</li>
+<li> <p><code>FALSE</code> shows only elements that don't match the pattern.
+</p>
+</li></ul>
+
+<p>If <code>pattern</code> is not supplied, all elements are always shown.</p>
+</td></tr>
+<tr><td><code>html</code></td>
+<td>
+<p>Use HTML output? If <code>TRUE</code> will create an HTML widget; if <code>FALSE</code>
+will style using ANSI escapes.</p>
+</td></tr>
+<tr><td><code>use_escapes</code></td>
+<td>
+<p>If <code>TRUE</code>, all non-ASCII characters will be rendered
+with unicode escapes. This is useful to see exactly what underlying
+values are stored in the string.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Show special characters
+str_view(c("\"\\", "\\\\\\", "fgh", NA, "NA"))
+
+# A non-breaking space looks like a regular space:
+nbsp &lt;- "Hi\u00A0you"
+nbsp
+# But it doesn't behave like one:
+str_detect(nbsp, " ")
+# So str_view() brings it to your attention with a blue background
+str_view(nbsp)
+
+# You can also use escapes to see all non-ASCII characters
+str_view(nbsp, use_escapes = TRUE)
+
+# Supply a pattern to see where it matches
+str_view(c("abc", "def", "fghi"), "[aeiou]")
+str_view(c("abc", "def", "fghi"), "^")
+str_view(c("abc", "def", "fghi"), "..")
+
+# By default, only matching strings will be shown
+str_view(c("abc", "def", "fghi"), "e")
+# but you can show all:
+str_view(c("abc", "def", "fghi"), "e", match = NA)
+# or just those that don't match:
+str_view(c("abc", "def", "fghi"), "e", match = FALSE)
+</code></pre>

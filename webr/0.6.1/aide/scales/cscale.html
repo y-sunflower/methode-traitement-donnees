@@ -1,0 +1,55 @@
+<h2>Continuous scale</h2>
+<h3>Description</h3>
+
+<p>Continuous scale
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>cscale(x, palette, na.value = NA_real_, trans = transform_identity())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>vector of continuous values to scale</p>
+</td></tr>
+<tr><td><code>palette</code></td>
+<td>
+<p>palette to use.
+</p>
+<p>Built in palettes:
+<code>pal_area</code>, <code>pal_brewer</code>, <code>pal_dichromat</code>, <code>pal_div_gradient</code>, <code>pal_gradient_n</code>, <code>pal_grey</code>, <code>pal_hue</code>, <code>pal_identity</code>, <code>pal_linetype</code>, <code>pal_manual</code>, <code>pal_rescale</code>, <code>pal_seq_gradient</code>, <code>pal_shape</code>, <code>pal_viridis</code></p>
+</td></tr>
+<tr><td><code>na.value</code></td>
+<td>
+<p>value to use for missing values</p>
+</td></tr>
+<tr><td><code>trans</code></td>
+<td>
+<p>transformation object describing the how to transform the
+raw data prior to scaling.  Defaults to the identity transformation which
+leaves the data unchanged.
+</p>
+<p>Built in transformations:
+<code>transform_asinh</code>, <code>transform_asn</code>, <code>transform_atanh</code>, <code>transform_boxcox</code>, <code>transform_compose</code>, <code>transform_date</code>, <code>transform_exp</code>, <code>transform_hms</code>, <code>transform_identity</code>, <code>transform_log</code>, <code>transform_log10</code>, <code>transform_log1p</code>, <code>transform_log2</code>, <code>transform_logit</code>, <code>transform_modulus</code>, <code>transform_probability</code>, <code>transform_probit</code>, <code>transform_pseudo_log</code>, <code>transform_reciprocal</code>, <code>transform_reverse</code>, <code>transform_sqrt</code>, <code>transform_time</code>, <code>transform_timespan</code>, <code>transform_yj</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>with(mtcars, plot(disp, mpg, cex = cscale(hp, pal_rescale())))
+with(mtcars, plot(disp, mpg, cex = cscale(hp, pal_rescale(),
+  trans = transform_sqrt()
+)))
+with(mtcars, plot(disp, mpg, cex = cscale(hp, pal_area())))
+with(mtcars, plot(disp, mpg,
+  pch = 20, cex = 5,
+  col = cscale(hp, pal_seq_gradient("grey80", "black"))
+))
+</code></pre>

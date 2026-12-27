@@ -1,0 +1,46 @@
+<h2>Lower and Upper Triangular Part of a Matrix</h2>
+<h3>Description</h3>
+
+<p>Returns a matrix of logicals the same size of a given matrix with
+entries <code>TRUE</code> in the lower or upper triangle.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>lower.tri(x, diag = FALSE)
+upper.tri(x, diag = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a matrix or other <span class="rlang"><b>R</b></span> object with <code>length(dim(x)) == 2</code>.
+For back compatibility reasons, when the above is not fulfilled,
+<code>as.matrix(x)</code> is called first.</p>
+</td></tr>
+<tr><td><code>diag</code></td>
+<td>
+<p>logical.  Should the diagonal be included?</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>diag</code>, <code>matrix</code>; further <code>row</code>
+and <code>col</code> on which <code>lower.tri()</code> and
+<code>upper.tri()</code> are built.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>(m2 &lt;- matrix(1:20, 4, 5))
+lower.tri(m2)
+m2[lower.tri(m2)] &lt;- NA
+m2
+</code></pre>

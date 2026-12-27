@@ -1,0 +1,50 @@
+<h2>Create or retrieve date names</h2>
+<h3>Description</h3>
+
+<p>When parsing dates, you often need to know how weekdays of the week and
+months are represented as text. This pair of functions allows you to either
+create your own, or retrieve from a standard list. The standard list is
+derived from ICU (<code style="white-space: pre;">http://site.icu-project.org</code>) via the stringi package.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>date_names(mon, mon_ab = mon, day, day_ab = day, am_pm = c("AM", "PM"))
+
+date_names_lang(language)
+
+date_names_langs()
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>mon</code>, <code>mon_ab</code></td>
+<td>
+<p>Full and abbreviated month names.</p>
+</td></tr>
+<tr><td><code>day</code>, <code>day_ab</code></td>
+<td>
+<p>Full and abbreviated week day names. Starts with Sunday.</p>
+</td></tr>
+<tr><td><code>am_pm</code></td>
+<td>
+<p>Names used for AM and PM.</p>
+</td></tr>
+<tr><td><code>language</code></td>
+<td>
+<p>A BCP 47 locale, made up of a language and a region,
+e.g. <code>"en"</code> for American English. See <code>date_names_langs()</code>
+for a complete list of available locales.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>date_names_lang("en")
+date_names_lang("ko")
+date_names_lang("fr")
+</code></pre>

@@ -1,0 +1,163 @@
+<h2>Power Calculations in Distribution-free Stratified One-Way Layouts
+</h2>
+<h3>Description</h3>
+
+<p>Compute power of tests via simulation and approximation or determine
+parameters to obtain target power.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>rfree1way(n, prob = NULL, alloc_ratio = 1, 
+          blocks = ifelse(is.null(prob), 1, NCOL(prob)), 
+          strata_ratio = 1, delta = 0, offset = 0, 
+          link = c("logit", "probit", "cloglog", "loglog"))
+power.free1way.test(n = NULL, 
+                    prob = if (is.null(n)) NULL else rep.int(1/n, n), 
+                    alloc_ratio = 1, 
+                    blocks = if (is.null(prob)) 1 else NCOL(prob), 
+                    strata_ratio = 1, delta = NULL, mu = 0, sig.level = 0.05, 
+                    power = NULL, 
+                    link = c("logit", "probit", "cloglog", "loglog"),
+                    alternative = c("two.sided", "less", "greater"), nsim = 100, 
+                    seed = NULL, tol = .Machine$double.eps^0.25)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>n</code></td>
+<td>
+<p>number of observations in the control group of the first block.
+</p>
+</td></tr>
+<tr><td><code>prob</code></td>
+<td>
+<p>an optional matrix defining the density of discrete controls for each
+block (in columns).
+</p>
+</td></tr>
+<tr><td><code>alloc_ratio</code></td>
+<td>
+<p>allocation ratio, a factor defining the number of
+observations in each but the first group for the first block relative to
+<code>n</code>.
+</p>
+</td></tr>
+<tr><td><code>blocks</code></td>
+<td>
+<p>number of blocks.
+</p>
+</td></tr>
+<tr><td><code>strata_ratio</code></td>
+<td>
+<p>stratification ratio, a factor defining the number 
+of observations in each block relative to the first block.
+</p>
+</td></tr>
+<tr><td><code>delta</code></td>
+<td>
+<p>true effects comparing each group to the
+control group.
+</p>
+</td></tr>
+<tr><td><code>offset</code></td>
+<td>
+<p>a group-specific offset term, its length is recycled to
+the number of groups if necessary.
+</p>
+</td></tr>
+<tr><td><code>link</code></td>
+<td>
+<p>a character defining a link function and thus the model and
+parameter interpretation. See <code>free1way</code>. 
+</p>
+</td></tr>
+<tr><td><code>alternative</code></td>
+<td>
+<p>a character string specifying the alternative
+hypothesis, must be one of <code>"two.sided"</code> (default),
+<code>"greater"</code> or <code>"less"</code>.  
+</p>
+</td></tr>
+<tr><td><code>mu</code></td>
+<td>
+<p>a vector specifying optional parameters used to form the
+null hypothesis.  See <code>free1way</code>.
+</p>
+</td></tr>
+<tr><td><code>sig.level</code></td>
+<td>
+<p>significance level (Type I error probability).
+</p>
+</td></tr>
+<tr><td><code>power</code></td>
+<td>
+<p>power of test (1 minus Type II error probability).
+</p>
+</td></tr>
+<tr><td><code>nsim</code></td>
+<td>
+<p>number of simulations used to approximate the Hessian
+evaluated at the true effects <code>delta</code>.
+</p>
+</td></tr>
+<tr><td><code>seed</code></td>
+<td>
+<p>an object specifying if and how the random number generator
+should be initialized, see <code>simulate</code>.
+</p>
+</td></tr>
+<tr><td><code>tol</code></td>
+<td>
+<p>numerical tolerance used in root finding, the default
+providing (at least) four significant digits.
+</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The two functions use the same interface to sample from a specific
+distribution-free semiparametric model (<code>rfree1way</code>) or to evaluate the
+power of such a design (<code>power.free1way.test</code>). The latter function can
+also be used to solve the power function for sample size or 
+effect. The power function relies on an simulation-based approximation of the
+Hessian. This is much faster than simulations for estimating the power
+directly, but less accurate.
+</p>
+
+
+<h3>Value</h3>
+
+<p>For <code>power.free1way.test</code>, an object of class <code>power.htest</code>, a list of the arguments
+(including the computed one). A data
+frame with simulated outcome values (<code>y</code>) for <code>rfree1way</code> with
+variables <code>groups</code> and (optionally) <code>blocks</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+
+## make example reproducible
+set.seed(29)
+
+## sample from proportional odds model with 1:2 allocation
+## based on odds ratio of 3, with sample sizes (15, 30)
+x &lt;- rfree1way(n = 15, delta = log(3), alloc_ratio = 2)
+
+# Wilcoxon-Mann-Whitney rank sum test via classical stats interface
+wilcox.test(y ~ groups, data = x, exact = FALSE, correct = FALSE)$p.value
+
+# Identical p-value obtained from a proportional-odds model 
+summary(free1way(y ~ groups, data = x), test = "Permutation")$p.value
+
+# approximate power for this test
+power.free1way.test(n = 15, delta = log(3), alloc_ratio = 2)
+
+</code></pre>

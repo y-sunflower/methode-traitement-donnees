@@ -1,0 +1,44 @@
+<h2>Automatically call <code>unnest_wider()</code> or <code>unnest_longer()</code></h2>
+<h3>Description</h3>
+
+<p><code>unnest_auto()</code> picks between <code>unnest_wider()</code> or <code>unnest_longer()</code>
+by inspecting the inner names of the list-col:
+</p>
+
+<ul>
+<li><p> If all elements are unnamed, it uses
+<code>unnest_longer(indices_include = FALSE)</code>.
+</p>
+</li>
+<li><p> If all elements are named, and there's at least one name in
+common across all components, it uses <code>unnest_wider()</code>.
+</p>
+</li>
+<li><p> Otherwise, it falls back to <code>unnest_longer(indices_include = TRUE)</code>.
+</p>
+</li></ul>
+
+<p>It's handy for very rapid interactive exploration but I don't recommend
+using it in scripts, because it will succeed even if the underlying data
+radically changes.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>unnest_auto(data, col)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>data</code></td>
+<td>
+<p>A data frame.</p>
+</td></tr>
+<tr><td><code>col</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; List-column to unnest.</p>
+</td></tr>
+</table>

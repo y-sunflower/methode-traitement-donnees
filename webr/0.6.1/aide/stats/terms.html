@@ -1,0 +1,65 @@
+<h2>Model Terms</h2>
+<h3>Description</h3>
+
+<p>The function <code>terms</code> is a generic function
+which can be used to extract <em>terms</em> objects
+from various kinds of <span class="rlang"><b>R</b></span> data objects.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>terms(x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>object used to select a method to dispatch.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>further arguments passed to or from other methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>There are methods for classes <code>"aovlist"</code>, <code>"terms"</code>, and
+<code>"formula"</code> (see <code>terms.formula</code>):
+the default method just extracts the <code>terms</code> component of the
+object, or failing that a <code>"terms"</code> attribute (as used by
+<code>model.frame</code>).
+</p>
+<p>There are <code>print</code> and <code>labels</code> methods for
+class <code>"terms"</code>: the latter extracts the term labels (see
+<code>?terms.object</code>).
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>c("terms", "formula")</code> which contains the
+<em>terms</em> representation of a symbolic model.  See
+<code>?terms.object</code> for its structure.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Chambers JM, Hastie TJ (1992).
+&ldquo;Statistical Models.&rdquo;
+In Chambers JM, Hastie TJ (eds.), <em>Statistical Models in S</em>, chapter 2.
+Wadsworth &amp; Brooks/Cole.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>terms.object</code>, <code>terms.formula</code>,
+<code>lm</code>, <code>glm</code>, <code>formula</code>.
+</p>

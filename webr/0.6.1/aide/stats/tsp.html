@@ -1,0 +1,69 @@
+<h2><code>tsp</code> Attribute of Time-Series-Like Objects</h2>
+<h3>Description</h3>
+
+<p><code>tsp</code> returns the <code>tsp</code> attribute (or <code>NULL</code>).
+It is included for compatibility with S version 2. <code>tsp&lt;-</code>
+sets the <code>tsp</code> attribute. <code>hasTsp</code> ensures <code>x</code> has a
+<code>tsp</code> attribute, by adding one if needed.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>tsp(x)
+tsp(x) &lt;- value
+hasTsp(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a vector or matrix or univariate or multivariate time-series.</p>
+</td></tr>
+<tr><td><code>value</code></td>
+<td>
+<p>a numeric vector of length 3 or <code>NULL</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The <code>tsp</code> attribute gives the start time <em>in time units</em>,
+the end time and the frequency (the number of observations per unit of
+time, e.g. 12 for a monthly series).
+The frequency may be fractional, see <code>ts</code>.
+</p>
+<p>Assignments are checked for consistency.
+</p>
+<p>Assigning <code>NULL</code> which removes the <code>tsp</code> attribute
+<em>and</em> any <code>"ts"</code> (or <code>"mts"</code>) class of <code>x</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object which differs from <code>x</code> only in the <code>tsp</code> attribute
+(unless <code>NULL</code> is assigned).
+</p>
+<p><code>hasTsp</code> adds, if needed, an attribute with a start time and
+frequency of 1 and end time <code>NROW(x)</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>ts</code>, <code>time</code>, <code>start</code>.
+</p>

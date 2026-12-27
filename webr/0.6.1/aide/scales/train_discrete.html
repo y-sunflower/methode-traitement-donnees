@@ -1,0 +1,48 @@
+<h2>Train (update) a discrete scale</h2>
+<h3>Description</h3>
+
+<p>Train (update) a discrete scale
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>train_discrete(
+  new,
+  existing = NULL,
+  drop = FALSE,
+  na.rm = FALSE,
+  fct = NA,
+  call = caller_env()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>new</code></td>
+<td>
+<p>New data to add to scale</p>
+</td></tr>
+<tr><td><code>existing</code></td>
+<td>
+<p>Optional existing scale to update</p>
+</td></tr>
+<tr><td><code>drop</code></td>
+<td>
+<p><code>TRUE</code>, will drop factor levels not associated with data</p>
+</td></tr>
+<tr><td><code>na.rm</code></td>
+<td>
+<p>If <code>TRUE</code>, will remove missing values</p>
+</td></tr>
+<tr><td><code>fct</code></td>
+<td>
+<p>Treat <code>existing</code> as if it came from a factor (ie. don't sort the range)</p>
+</td></tr>
+<tr><td><code>call</code></td>
+<td>
+<p>A call to display in error messages</p>
+</td></tr>
+</table>

@@ -1,0 +1,105 @@
+<h2>Create A Vector of Sequences</h2>
+<h3>Description</h3>
+
+<p>The default method for <code>sequence</code> generates the sequence
+<code>seq(from[i], by = by[i], length.out = nvec[i])</code> for each
+element <code>i</code> in the parallel (and recycled) vectors <code>from</code>,
+<code>by</code> and <code>nvec</code>.
+Note that <code>nvec</code> is <em>not</em> recycled unless <code>recycle</code>
+is true, see &lsquo;Details&rsquo;.
+It then returns the result of concatenating those sequences.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sequence(nvec, ...)
+## Default S3 method:
+sequence(nvec, from = 1L, by = 1L,
+    recycle = Sys.getenv("R_sequence_recycle", "false"), ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>nvec</code></td>
+<td>
+<p>coerced to a non-negative integer vector each element of which
+specifies the length of a sequence.</p>
+</td></tr>
+<tr><td><code>from</code></td>
+<td>
+<p>coerced to an integer vector each element of which
+specifies the first element of a sequence.</p>
+</td></tr>
+<tr><td><code>by</code></td>
+<td>
+<p>coerced to an integer vector each element of which
+specifies the step size between elements of a sequence.</p>
+</td></tr>
+<tr><td><code>recycle</code></td>
+<td>
+<p><code>logical</code> or coercible to it, indicating if
+<code>nvec</code> is recycled, as it has always been documented to.
+We recommend to set this to <code>TRUE</code> explicitly, as that will become
+default, see &lsquo;Details&rsquo;.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>additional arguments passed to methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Negative values are supported for <code>from</code> and
+<code>by</code>. <code>sequence(nvec, from, by=0L)</code> is equivalent to
+<code>rep(from, each=nvec)</code>.
+</p>
+<p>This function was originally implemented in <span class="rlang"><b>R</b></span> with fewer features, but
+it has since become more flexible, and the default method is
+implemented in C for speed.
+</p>
+<p>Argument <code>recycle</code> is new since <span class="rlang"><b>R</b></span> 4.6.0;
+currently, the default is <code>FALSE</code> unless the environment variable
+<span class="env">R_sequence_recycle</span> is set to a true value.  <br>
+This provides back compatibility with <span class="rlang"><b>R</b></span> &lt;= 4.5.z, where <code>from</code> and
+<code>by</code> are recycled or shortened to length <code>length(nvec)</code> in case
+that is shorter than the maximal length.  <br>
+The plan is to replace the environment variable with an option
+(<code>getOption</code>) defaulting to <code>TRUE</code> and later to
+<code>TRUE</code> without a global option, to use <span class="rlang"><b>R</b></span>'s usual recycling semantic
+for all three arguments <code>nvec, from, by</code>.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Of the current version, Michael Lawrence based on code from the
+<span class="pkg">S4Vectors</span> Bioconductor package</p>
+
+
+<h3>See Also</h3>
+
+<p><code>gl</code>, <code>seq</code>, <code>rep</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>sequence(c(3, 2)) # the concatenated sequences 1:3 and 1:2.
+#&gt; [1] 1 2 3 ' 1 2  (using ' to visualize the sub-sequences)
+sequence(c(3, 2), from=2L)         #&gt; [1] 2 3 4 ' 2 3
+sequence(c(3, 2), from=2L, by=2L)  #&gt; [1] 2 4 6 ' 2 4
+sequence(c(3, 2), by=c(-1L, 1L))   #&gt; [1] 1 0 -1 ' 1 2
+
+## Cases where  'recycle'  makes a difference:
+sequence(3, 1:3) #&gt;  1 2 3  (_currently_ -- will change in future!)
+sequence(3, 1:3, recycle = FALSE)# back compatible: 1 2 3
+sequence(3, 1:3, recycle = TRUE) # future default -- use in new code!
+                                    # --&gt; 1 2 3 ' 2 3 4 ' 3 4 5
+try(sequence(3, 1:3, 1[0], recycle = FALSE)) # an Error; default will be "empty":
+    sequence(3, 1:3, 1[0], recycle = TRUE) # |--&gt; integer(0)
+</code></pre>

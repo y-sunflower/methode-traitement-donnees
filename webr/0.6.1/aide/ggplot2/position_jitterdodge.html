@@ -1,0 +1,76 @@
+<h2>Simultaneously dodge and jitter</h2>
+<h3>Description</h3>
+
+<p>This is primarily used for aligning points generated through
+<code>geom_point()</code> with dodged boxplots (e.g., a <code>geom_boxplot()</code> with
+a fill aesthetic supplied).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>position_jitterdodge(
+  jitter.width = NULL,
+  jitter.height = 0,
+  dodge.width = 0.75,
+  reverse = FALSE,
+  seed = NA
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>jitter.width</code></td>
+<td>
+<p>degree of jitter in x direction. Defaults to 40% of the
+resolution of the data.</p>
+</td></tr>
+<tr><td><code>jitter.height</code></td>
+<td>
+<p>degree of jitter in y direction. Defaults to 0.</p>
+</td></tr>
+<tr><td><code>dodge.width</code></td>
+<td>
+<p>the amount to dodge in the x direction. Defaults to 0.75,
+the default <code>position_dodge()</code> width.</p>
+</td></tr>
+<tr><td><code>reverse</code></td>
+<td>
+<p>If <code>TRUE</code>, will reverse the default stacking order.
+This is useful if you're rotating both the plot and legend.</p>
+</td></tr>
+<tr><td><code>seed</code></td>
+<td>
+<p>A random seed to make the jitter reproducible.
+Useful if you need to apply the same jitter twice, e.g., for a point and
+a corresponding label.
+The random seed is reset after jittering.
+If <code>NA</code> (the default value), the seed is initialised with a random value;
+this makes sure that two subsequent calls start with a different seed.
+Use <code>NULL</code> to use the current random seed and also avoid resetting
+(the behaviour of <span class="pkg">ggplot</span> 2.2.1 and earlier).</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>Other position adjustments: 
+<code>position_dodge()</code>,
+<code>position_identity()</code>,
+<code>position_jitter()</code>,
+<code>position_nudge()</code>,
+<code>position_stack()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>set.seed(596)
+dsub &lt;- diamonds[sample(nrow(diamonds), 1000), ]
+ggplot(dsub, aes(x = cut, y = carat, fill = clarity)) +
+  geom_boxplot(outlier.size = 0) +
+  geom_point(pch = 21, position = position_jitterdodge())
+</code></pre>

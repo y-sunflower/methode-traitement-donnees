@@ -1,0 +1,78 @@
+<h2>File Processed by Sweave or Stangle</h2>
+<h3>Description</h3>
+
+<p>Extract the name of the file currently processed by
+<code>Sweave</code> or <code>Stangle</code> in a
+non-interactive session.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>SweaveGetSourceName()
+</code></pre>
+
+
+<h3>Details</h3>
+
+<p>The function returns the name of the source file being processed by
+<code>Sweave</code> or <code>Stangle</code> when the tool is invoked from the
+command line through either:
+</p>
+
+<ol>
+<li><p> an expression passed to <code>R -e</code> or <code>Rscript -e</code>;
+</p>
+</li>
+<li> <p><code>R CMD Sweave</code> or <code>R CMD Stangle</code>.
+</p>
+</li></ol>
+
+<p>In the first scenario, the filename must be the first, unnamed
+argument to <code>Sweave</code> or <code>Stangle</code>.
+</p>
+<p>This function cannot be used from an interactive R session.
+</p>
+
+
+<h3>Value</h3>
+
+<p>Filename as a character string.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Vincent Goulet
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>nmRnw &lt;- "example-4.Rnw"
+exfile &lt;- system.file("Sweave", nmRnw, package = "utils")
+
+## Check the contents of the file
+if (interactive()) file.show(exfile)
+
+## Sweave the file in a separate process
+expr &lt;- paste0("Sweave('", exfile, "', ",
+               "encoding = 'utf-8')")
+system2("R", c("-e", paste0("\"", expr, "\"")))
+
+## View the LaTeX file
+nmtex &lt;- sub("Rnw$", "tex", nmRnw)
+if (interactive()) file.show(nmtex)
+
+## Stangle was called from within Sweave in the file
+nmR &lt;- sub("Rnw$", "R", nmRnw) # default R output file name
+if (interactive()) file.show(nmR)
+
+## Repeat using 'R CMD Sweave'
+system2("R", c("CMD", "Sweave", exfile, "--encoding=utf-8"))
+if (interactive()) file.show(nmtex)
+if (interactive()) file.show(nmR)
+
+## Do not use the function interactively
+## Not run: SweaveGetSourceName()
+</code></pre>

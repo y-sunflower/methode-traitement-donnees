@@ -1,0 +1,27 @@
+<h2>A waiver object.</h2>
+<h3>Description</h3>
+
+<p>A waiver is a &quot;flag&quot; object, similar to <code>NULL</code>, that indicates the
+calling function should just use the default value.  It is used in certain
+functions to distinguish between displaying nothing (<code>NULL</code>) and
+displaying a default value calculated elsewhere (<code>waiver()</code>).
+<code>is_waiver()</code> reports whether an object is a waiver.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>waiver()
+
+is_waiver(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>An object to test</p>
+</td></tr>
+</table>

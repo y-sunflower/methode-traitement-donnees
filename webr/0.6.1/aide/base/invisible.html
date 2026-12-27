@@ -1,0 +1,57 @@
+<h2>Change the Print Mode to Invisible</h2>
+<h3>Description</h3>
+
+<p>Return a (temporarily) invisible copy of an object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>invisible(x = NULL)</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an arbitrary <span class="rlang"><b>R</b></span> object, by default <code>NULL</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This function can be useful when it is desired to have functions
+return values which can be assigned, but which do not print when they
+are not assigned.
+</p>
+<p>This is a primitive function.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>withVisible</code>,
+<code>return</code>,
+<code>function</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># These functions both return their argument
+f1 &lt;- function(x) x
+f2 &lt;- function(x) invisible(x)
+f1(1)  # prints
+f2(1)  # does not
+</code></pre>

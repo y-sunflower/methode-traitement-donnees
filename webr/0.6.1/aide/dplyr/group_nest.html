@@ -1,0 +1,96 @@
+<h2>Nest a tibble using a grouping specification</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" target="_blank" rel="noreferrer"><strong>[Experimental]</strong></a>
+</p>
+<p>Nest a tibble using a grouping specification
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>group_nest(.tbl, ..., .key = "data", keep = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.tbl</code></td>
+<td>
+<p>A tbl</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Grouping specification, forwarded to <code>group_by()</code></p>
+</td></tr>
+<tr><td><code>.key</code></td>
+<td>
+<p>the name of the list column</p>
+</td></tr>
+<tr><td><code>keep</code></td>
+<td>
+<p>Should the grouping columns be kept in the list column.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A tbl with one row per unique combination of the grouping variables.
+The first columns are the grouping variables, followed by a list column of tibbles
+with matching rows of the remaining columns.
+</p>
+
+
+<h3>Lifecycle</h3>
+
+<p><code>group_nest()</code> is not stable because <code>tidyr::nest(.by =)</code>
+provides very similar behavior. It may be deprecated in the future.
+</p>
+
+
+<h3>Grouped data frames</h3>
+
+<p>The primary use case for <code>group_nest()</code> is with already grouped data frames,
+typically a result of <code>group_by()</code>. In this case <code>group_nest()</code> only uses
+the first argument, the grouped tibble, and warns when <code>...</code> is used.
+</p>
+
+
+<h3>Ungrouped data frames</h3>
+
+<p>When used on ungrouped data frames, <code>group_nest()</code> forwards the <code>...</code> to
+<code>group_by()</code> before nesting, therefore the <code>...</code> are subject to the data mask.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other grouping functions: 
+<code>group_by()</code>,
+<code>group_map()</code>,
+<code>group_split()</code>,
+<code>group_trim()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+#----- use case 1: a grouped data frame
+iris |&gt;
+  group_by(Species) |&gt;
+  group_nest()
+
+# this can be useful if the grouped data has been altered before nesting
+iris |&gt;
+  group_by(Species) |&gt;
+  filter(Sepal.Length &gt; mean(Sepal.Length)) |&gt;
+  group_nest()
+
+#----- use case 2: using group_nest() on a ungrouped data frame with
+#                  a grouping specification that uses the data mask
+starwars |&gt;
+  group_nest(species, homeworld)
+</code></pre>

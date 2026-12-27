@@ -1,0 +1,46 @@
+<h2>Select grouping variables</h2>
+<h3>Description</h3>
+
+<p>This selection helpers matches grouping variables. It can be used
+in <code>select()</code> or <code>vars()</code> selections.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>group_cols(vars = NULL, data = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>vars</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#defunct" target="_blank" rel="noreferrer"><strong>[Defunct]</strong></a></p>
+</td></tr>
+<tr><td><code>data</code></td>
+<td>
+<p>For advanced use only. The default <code>NULL</code> automatically
+finds the &quot;current&quot; data frames.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>groups()</code> and <code>group_vars()</code> for retrieving the grouping
+variables outside selection contexts.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>gdf &lt;- iris |&gt; group_by(Species)
+gdf |&gt; select(group_cols())
+
+# Remove the grouping variables from mutate selections:
+gdf |&gt; mutate_at(vars(-group_cols()), `/`, 100)
+# -&gt; No longer necessary with across()
+gdf |&gt; mutate(across(everything(), ~ . / 100))
+</code></pre>

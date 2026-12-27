@@ -1,0 +1,49 @@
+<h2>Calculate mean and standard error of the mean</h2>
+<h3>Description</h3>
+
+<p>For use with <code>stat_summary()</code>
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>mean_se(x, mult = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>numeric vector.</p>
+</td></tr>
+<tr><td><code>mult</code></td>
+<td>
+<p>number of multiples of standard error.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with three columns:
+</p>
+
+<dl>
+<dt><code>y</code></dt><dd><p> The mean.</p>
+</dd>
+<dt><code>ymin</code></dt><dd><p> The mean minus the multiples of the standard error.</p>
+</dd>
+<dt><code>ymax</code></dt><dd><p> The mean plus the multiples of the standard error.</p>
+</dd>
+</dl>
+
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>set.seed(1)
+x &lt;- rnorm(100)
+mean_se(x)
+</code></pre>

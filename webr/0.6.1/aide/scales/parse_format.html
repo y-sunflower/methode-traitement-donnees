@@ -1,0 +1,32 @@
+<h2>Superseded interface to <code>label_parse()</code>/<code>label_math()</code></h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p>These functions are kept for backward compatibility; you should switch
+to <code>label_parse()</code>/<code>label_math()</code> for new code.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>parse_format()
+
+math_format(expr = 10^.x, format = force)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>expr</code></td>
+<td>
+<p>expression to use</p>
+</td></tr>
+<tr><td><code>format</code></td>
+<td>
+<p>another format function to apply prior to mathematical
+transformation - this makes it easier to use floating point numbers in
+mathematical expressions.</p>
+</td></tr>
+</table>

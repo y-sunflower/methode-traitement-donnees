@@ -1,0 +1,50 @@
+<h2>Various date utilities</h2>
+<h3>Description</h3>
+
+<p><code>Date()</code> mirrors primitive constructors in base R (<code>double()</code>, <code>character()</code>
+etc.)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is.Date(x)
+
+Date(length = 0L)
+
+NA_Date_
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an R object</p>
+</td></tr>
+<tr><td><code>length</code></td>
+<td>
+<p>A non-negative number specifying the desired length. Supplying
+an argument of length other than one is an error.</p>
+</td></tr>
+</table>
+
+
+<h3>Format</h3>
+
+<p>An object of class <code>Date</code> of length 1.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>is.instant()</code>, <code>is.timespan()</code>, <code>is.POSIXt()</code>, <code>POSIXct()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>is.Date(as.Date("2009-08-03")) # TRUE
+is.Date(difftime(now() + 5, now())) # FALSE
+</code></pre>

@@ -1,0 +1,57 @@
+<h2>Manually replace levels with &quot;other&quot;</h2>
+<h3>Description</h3>
+
+<p>Manually replace levels with &quot;other&quot;
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fct_other(f, keep, drop, other_level = "Other")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>f</code></td>
+<td>
+<p>A factor (or character vector).</p>
+</td></tr>
+<tr><td><code>keep</code>, <code>drop</code></td>
+<td>
+<p>Pick one of <code>keep</code> and <code>drop</code>:
+</p>
+
+<ul>
+<li> <p><code>keep</code> will preserve listed levels, replacing all others with
+<code>other_level</code>.
+</p>
+</li>
+<li> <p><code>drop</code> will replace listed levels with <code>other_level</code>, keeping all
+as is.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>other_level</code></td>
+<td>
+<p>Value of level used for &quot;other&quot; values. Always
+placed at end of levels.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>fct_lump()</code> to automatically convert the rarest (or most
+common) levels to &quot;other&quot;.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- factor(rep(LETTERS[1:9], times = c(40, 10, 5, 27, 1, 1, 1, 1, 1)))
+
+fct_other(x, keep = c("A", "B"))
+fct_other(x, drop = c("A", "B"))
+</code></pre>

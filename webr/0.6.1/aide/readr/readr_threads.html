@@ -1,0 +1,23 @@
+<h2>Determine how many threads readr should use when processing</h2>
+<h3>Description</h3>
+
+<p>The number of threads returned can be set by
+</p>
+
+<ul>
+<li><p> The global option <code>readr.num_threads</code>
+</p>
+</li>
+<li><p> The environment variable <code>VROOM_THREADS</code>
+</p>
+</li>
+<li><p> The value of <code>parallel::detectCores()</code>
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>readr_threads()
+</code></pre>

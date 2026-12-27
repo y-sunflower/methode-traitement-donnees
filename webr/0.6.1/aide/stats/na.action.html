@@ -1,0 +1,66 @@
+<h2>NA Action</h2>
+<h3>Description</h3>
+
+<p>Extract information on the NA action used to create an object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>na.action(object, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>object</code></td>
+<td>
+<p>any object whose <code>NA</code> action is given.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>further arguments special methods could require.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>na.action</code> is a generic function, and <code>na.action.default</code> its
+default method.  The latter extracts the <code>"na.action"</code> component
+of a list if present, otherwise the <code>"na.action"</code> attribute.
+</p>
+<p>When <code>model.frame</code> is called, it records any information
+on <code>NA</code> handling in a <code>"na.action"</code> attribute.  Most
+model-fitting functions return this as a component of their result.
+</p>
+
+
+<h3>Value</h3>
+
+<p>Information from the action which was applied to <code>object</code> if
+<code>NA</code>s were handled specially, or <code>NULL</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Chambers JM, Hastie TJ (1992).
+<em>Statistical Models in S</em>.
+Chapman &amp; Hall, London.
+ISBN 9780412830402.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>options("na.action")</code>, <code>na.omit</code>,
+<code>na.fail</code>, also for <code>na.exclude</code>, <code>na.pass</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>na.action(na.omit(c(1, NA)))
+</code></pre>

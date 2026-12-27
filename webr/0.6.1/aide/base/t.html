@@ -1,0 +1,72 @@
+<h2>Matrix Transpose</h2>
+<h3>Description</h3>
+
+<p>Given a matrix or <code>data.frame</code> <code>x</code>,
+<code>t</code> returns the transpose of <code>x</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>t(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a matrix or data frame, typically.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This is a generic function for which methods can be written.  The
+description here applies to the default and <code>"data.frame"</code> methods.
+</p>
+<p>A data frame is first coerced to a matrix: see <code>as.matrix</code>.
+When <code>x</code> is a vector, it is treated as a column, i.e., the
+result is a 1-row matrix.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A matrix, with <code>dim</code> and <code>dimnames</code> constructed
+appropriately from those of <code>x</code>, and other attributes except
+names copied across.
+</p>
+
+
+<h3>Note</h3>
+
+<p>The <em>conjugate</em> transpose of a complex matrix <code class="reqn">A</code>, denoted
+<code class="reqn">A^H</code> or <code class="reqn">A^*</code>, is computed as <code>Conj(t(A))</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>aperm</code> for permuting the dimensions of arrays.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- matrix(1:30, 5, 6)
+ta &lt;- t(a) ##-- i.e.,  a[i, j] == ta[j, i] for all i,j :
+for(j in seq(ncol(a)))
+  if(! all(a[, j] == ta[j, ])) stop("wrong transpose")
+</code></pre>

@@ -1,0 +1,100 @@
+<h2>Evaluate Derivatives Numerically</h2>
+<h3>Description</h3>
+
+<p><code>numericDeriv</code> numerically evaluates the gradient of an expression.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>numericDeriv(expr, theta, rho = parent.frame(), dir = 1,
+             eps = .Machine$double.eps ^ (1/if(central) 3 else 2), central = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>expr</code></td>
+<td>
+<p><code>expression</code> or <code>call</code> to be
+differentiated.  Should evaluate to a <code>numeric</code> vector.</p>
+</td></tr>
+<tr><td><code>theta</code></td>
+<td>
+<p><code>character</code> vector of names of numeric variables
+used in <code>expr</code>.</p>
+</td></tr>
+<tr><td><code>rho</code></td>
+<td>
+<p><code>environment</code> containing all the variables needed to
+evaluate <code>expr</code>.</p>
+</td></tr>
+<tr><td><code>dir</code></td>
+<td>
+<p>numeric vector of directions, typically with values in
+<code>-1, 1</code> to use for the finite differences;
+will be recycled to the length of <code>theta</code>.</p>
+</td></tr>
+<tr><td><code>eps</code></td>
+<td>
+<p>a positive number, to be used as unit step size <code class="reqn">h</code> for
+the approximate numerical derivative <code class="reqn"> (f(x+h)-f(x))/h </code> or the
+central version, see <code>central</code>.</p>
+</td></tr>
+<tr><td><code>central</code></td>
+<td>
+<p>logical indicating if <em>central</em> divided differences
+should be computed, i.e., <code class="reqn"> (f(x+h) - f(x-h)) / 2h </code>.  These are
+typically more accurate but need more evaluations of <code class="reqn">f()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This is a front end to the C function <code>numeric_deriv</code>, which is
+described in Section <a href="https://cloud.R-project.org/doc/manuals/R-exts.html#Calculating-numerical-derivatives" target="_blank" rel="noreferrer">&ldquo;Calculating numerical derivatives&rdquo;</a> in <cite>Writing R Extensions</cite>.
+</p>
+<p>The numeric variables must be of type <code>double</code> and not <code>integer</code>.
+
+</p>
+
+
+<h3>Value</h3>
+
+<p>The value of <code>eval(expr, envir = rho)</code> plus a matrix
+attribute <code>"gradient"</code>.  The columns of this matrix are
+the derivatives of the value with respect to the variables listed in
+<code>theta</code>.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Saikat DebRoy saikat@stat.wisc.edu;
+tweaks and <code>eps</code>, <code>central</code> options by R Core Team.</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>myenv &lt;- new.env()
+myenv$mean &lt;- 0.
+myenv$sd   &lt;- 1.
+myenv$x    &lt;- seq(-3., 3., length.out = 31)
+nD &lt;- numericDeriv(quote(pnorm(x, mean, sd)), c("mean", "sd"), myenv)
+str(nD)
+
+## Visualize :
+require(graphics)
+matplot(myenv$x, cbind(c(nD), attr(nD, "gradient")), type="l")
+abline(h=0, lty=3)
+## "gradient" is close to the true derivatives, you don't see any diff.:
+curve( - dnorm(x), col=2, lty=3, lwd=2, add=TRUE)
+curve(-x*dnorm(x), col=3, lty=3, lwd=2, add=TRUE)
+##
+# shows 1.609e-8 on most platforms
+all.equal(attr(nD,"gradient"),
+          with(myenv, cbind(-dnorm(x), -x*dnorm(x))))
+
+</code></pre>

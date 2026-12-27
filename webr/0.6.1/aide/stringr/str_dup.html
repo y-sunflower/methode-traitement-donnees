@@ -1,0 +1,47 @@
+<h2>Duplicate a string</h2>
+<h3>Description</h3>
+
+<p><code>str_dup()</code> duplicates the characters within a string, e.g.
+<code>str_dup("xy", 3)</code> returns <code>"xyxyxy"</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_dup(string, times, sep = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>times</code></td>
+<td>
+<p>Number of times to duplicate each string.</p>
+</td></tr>
+<tr><td><code>sep</code></td>
+<td>
+<p>String to insert between each duplicate.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector the same length as <code>string</code>/<code>times</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruit &lt;- c("apple", "pear", "banana")
+str_dup(fruit, 2)
+str_dup(fruit, 2, sep = " ")
+str_dup(fruit, 1:3)
+str_c("ba", str_dup("na", 0:5))
+</code></pre>

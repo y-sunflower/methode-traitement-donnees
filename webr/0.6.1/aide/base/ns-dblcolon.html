@@ -1,0 +1,74 @@
+<h2>Double Colon and Triple Colon Operators</h2>
+<h3>Description</h3>
+
+<p>Accessing exported and internal variables, i.e. <span class="rlang"><b>R</b></span> objects
+(including lazy loaded data sets) in a namespace.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>pkg::name
+pkg:::name
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>pkg</code></td>
+<td>
+<p>package name: symbol or literal character string.</p>
+</td></tr>
+<tr><td><code>name</code></td>
+<td>
+<p>variable name: symbol or literal character string.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>For a package <span class="pkg">pkg</span>, <code>pkg::name</code> returns the value of the
+exported variable <code>name</code> in namespace <code>pkg</code>, whereas
+<code>pkg:::name</code> returns the value of the internal variable
+<code>name</code>.  The package namespace will be loaded if it was not
+loaded before the call, but the package will not be attached to the
+search path.
+</p>
+<p>Specifying a variable or package that does not exist is an error.
+</p>
+<p>Note that <code>pkg::name</code> does <strong>not</strong> access the objects in the
+environment <code>package:pkg</code> (which does not exist until the
+package's namespace is attached): the latter may contain objects not
+exported from the namespace.  It can access datasets made available by
+lazy-loading.
+</p>
+
+
+<h3>Note</h3>
+
+<p>It is typically a design mistake to use <code>:::</code>
+in your code since the corresponding object has probably been kept
+internal for a good reason.  Consider contacting the package
+<code>maintainer</code> if you feel the need to access the object for
+anything but mere inspection.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>get</code> to access an object masked by another of the same name.
+<code>loadNamespace</code>, <code>asNamespace</code> for more about
+namespaces.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>base::log
+base::"+"
+
+## Beware --  use ':::' at your own risk! (see "Details")
+stats:::coef.default
+</code></pre>

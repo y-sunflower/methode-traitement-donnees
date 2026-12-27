@@ -1,0 +1,73 @@
+<h2>Negate a predicate function so it selects what it previously rejected</h2>
+<h3>Description</h3>
+
+<p>Negating a function changes <code>TRUE</code> to <code>FALSE</code> and <code>FALSE</code> to <code>TRUE</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>negate(.p)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.p</code></td>
+<td>
+<p>A predicate function (i.e. a function that returns either <code>TRUE</code>
+or <code>FALSE</code>) specified in one of the following ways:
+</p>
+
+<ul>
+<li><p> A named function, e.g. <code>is.character</code>.
+</p>
+</li>
+<li><p> An anonymous function, e.g. <code style="white-space: pre;">\(x) all(x &lt; 0)</code> or <code>function(x) all(x &lt; 0)</code>.
+</p>
+</li>
+<li><p> A formula, e.g. <code>~ all(.x &lt; 0)</code>. Use <code>.x</code> to refer to the first argument.
+No longer recommended.
+</p>
+</li></ul>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A new predicate function.
+</p>
+
+
+<h3>Adverbs</h3>
+
+<p>This function is called an adverb because it modifies the effect of a
+function (a verb). If you'd like to include a function created an adverb
+in a package, be sure to read faq-adverbs-export.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other adverbs: 
+<code>auto_browse()</code>,
+<code>compose()</code>,
+<code>insistently()</code>,
+<code>partial()</code>,
+<code>possibly()</code>,
+<code>quietly()</code>,
+<code>safely()</code>,
+<code>slowly()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- list(x = 1:10, y = rbernoulli(10), z = letters)
+x |&gt; keep(is.numeric) |&gt; names()
+x |&gt; keep(negate(is.numeric)) |&gt; names()
+# Same as
+x |&gt; discard(is.numeric)
+</code></pre>

@@ -1,0 +1,67 @@
+<h2>Yeo-Johnson transformation</h2>
+<h3>Description</h3>
+
+<p>The Yeo-Johnson transformation is a flexible transformation that is similar
+to Box-Cox, <code>transform_boxcox()</code>, but does not require input values to be
+greater than zero.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>transform_yj(p)
+
+yj_trans(p)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>p</code></td>
+<td>
+<p>Transformation exponent, <code class="reqn">\lambda</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The transformation takes one of four forms depending on the values of <code>y</code> and <code class="reqn">\lambda</code>.
+</p>
+
+<ul>
+<li> <p><code class="reqn">y \ge 0</code> and <code class="reqn">\lambda \neq 0</code> :
+<code class="reqn">y^{(\lambda)} = \frac{(y + 1)^\lambda - 1}{\lambda}</code>
+</p>
+</li>
+<li> <p><code class="reqn">y \ge 0</code> and <code class="reqn">\lambda = 0</code>:
+<code class="reqn">y^{(\lambda)} = \ln(y + 1)</code>
+</p>
+</li>
+<li> <p><code class="reqn">y &lt; 0</code> and <code class="reqn">\lambda \neq 2</code>:
+<code class="reqn">y^{(\lambda)} = -\frac{(-y + 1)^{(2 - \lambda)} - 1}{2 - \lambda}</code>
+</p>
+</li>
+<li> <p><code class="reqn">y &lt; 0</code> and <code class="reqn">\lambda = 2</code>:
+<code class="reqn">y^{(\lambda)} = -\ln(-y + 1)</code>
+</p>
+</li></ul>
+
+
+
+<h3>References</h3>
+
+<p>Yeo, I., &amp; Johnson, R. (2000).
+A New Family of Power Transformations to Improve Normality or Symmetry. Biometrika, 87(4), 954-959.
+<a href="https://www.jstor.org/stable/2673623" target="_blank" rel="noreferrer">https://www.jstor.org/stable/2673623</a>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>plot(transform_yj(-1), xlim = c(-10, 10))
+plot(transform_yj(0), xlim = c(-10, 10))
+plot(transform_yj(1), xlim = c(-10, 10))
+plot(transform_yj(2), xlim = c(-10, 10))
+</code></pre>

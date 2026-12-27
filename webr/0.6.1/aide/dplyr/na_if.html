@@ -1,0 +1,104 @@
+<h2>Convert values to <code>NA</code></h2>
+<h3>Description</h3>
+
+<p>This is a translation of the SQL command <code>NULLIF</code>. It is useful if you want
+to convert an annoying value to <code>NA</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>na_if(x, y)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>Vector to modify</p>
+</td></tr>
+<tr><td><code>y</code></td>
+<td>
+<p>Value or vector to compare against. When <code>x</code> and <code>y</code> are equal, the
+value in <code>x</code> will be replaced with <code>NA</code>.
+</p>
+<p><code>y</code> is cast to the type of <code>x</code> before
+comparison.
+</p>
+<p><code>y</code> is recycled to the size of <code>x</code> before
+comparison. This means that <code>y</code> can be a vector with the same size as <code>x</code>,
+but most of the time this will be a single value.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A modified version of <code>x</code> that replaces any values that
+are equal to <code>y</code> with <code>NA</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+
+<ul>
+<li> <p><code>coalesce()</code> to replace <code>NA</code>s with the first non-missing value.
+</p>
+</li>
+<li> <p><code>replace_values()</code> for making arbitrary replacements by value.
+</p>
+</li>
+<li> <p><code>replace_when()</code> for making arbitrary replacements using logical
+conditions.
+</p>
+</li></ul>
+
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># `na_if()` is useful for replacing a single problematic value with `NA`
+na_if(c(-99, 1, 4, 3, -99, 5), -99)
+na_if(c("abc", "def", "", "ghi"), "")
+
+# You can use it to standardize `NaN`s to `NA`
+na_if(c(1, NaN, NA, 2, NaN), NaN)
+
+# Because `na_if()` is an R translation of SQL's `NULLIF` command,
+# it compares `x` and `y` element by element. Where `x` and `y` are
+# equal, the value in `x` is replaced with an `NA`.
+na_if(
+  x = c(1, 2, 5, 5, 6),
+  y = c(0, 2, 3, 5, 4)
+)
+
+# If you have multiple problematic values that you'd like to replace with
+# `NA`, then `replace_values()` is a better choice than `na_if()`
+x &lt;- c(-99, 1, 4, 0, -99, 5, -1, 0, 5)
+replace_values(x, c(0, -1, -99) ~ NA)
+
+# You'd have to nest `na_if()`s to achieve this
+try(na_if(x, c(0, -1, -99)))
+na_if(na_if(na_if(x, 0), -1), -99)
+
+# If you'd like to replace values that match a logical condition with `NA`,
+# use `replace_when()`
+replace_when(x, x &lt; 0 ~ NA)
+
+# If you'd like to replace `NA` with some other value, use `replace_values()`
+x &lt;- c(NA, 5, 2, NA, 0, 3)
+replace_values(x, NA ~ 0)
+
+# `na_if()` is particularly useful inside `mutate()`
+starwars |&gt;
+  select(name, eye_color) |&gt;
+  mutate(eye_color = na_if(eye_color, "unknown"))
+
+# `na_if()` can also be used with `mutate()` and `across()`
+# to alter multiple columns
+starwars |&gt;
+   mutate(across(where(is.character), ~na_if(., "unknown")))
+</code></pre>

@@ -1,0 +1,66 @@
+<h2>Case and Variable Names of Fitted Models</h2>
+<h3>Description</h3>
+
+<p>Simple utilities returning (non-missing) case names, and
+(non-eliminated) variable names.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>case.names(object, ...)
+## S3 method for class 'lm'
+case.names(object, full = FALSE, ...)
+
+variable.names(object, ...)
+## S3 method for class 'lm'
+variable.names(object, full = FALSE, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>object</code></td>
+<td>
+<p>an <span class="rlang"><b>R</b></span> object, typically a fitted model.</p>
+</td></tr>
+<tr><td><code>full</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, all names (including zero weights,
+...) are returned.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>further arguments passed to or from other methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>lm</code>; further, <code>all.names</code>,
+<code>all.vars</code> for functions with a similar name but only slightly
+related purpose.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- 1:20
+y &lt;-  setNames(x + (x/4 - 2)^3 + rnorm(20, sd = 3),
+               paste("O", x, sep = "."))
+ww &lt;- rep(1, 20); ww[13] &lt;- 0
+summary(lmxy &lt;- lm(y ~ x + I(x^2)+I(x^3) + I((x-10)^2), weights = ww),
+        correlation = TRUE)
+variable.names(lmxy)
+variable.names(lmxy, full = TRUE)  # includes the last
+case.names(lmxy)
+case.names(lmxy, full = TRUE)      # includes the 0-weight case
+</code></pre>

@@ -1,0 +1,121 @@
+<h2>The Studentized Range Distribution</h2>
+<h3>Description</h3>
+
+<p>Distribution function of the studentized range, <code class="reqn">R/s</code>,
+where <code class="reqn">R</code> is the range of a standard normal sample and
+<code class="reqn">df \times s^2</code> is independently distributed as
+chi-squared with <code class="reqn">df</code> degrees of freedom, see <code>pchisq</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ptukey(q, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)
+qtukey(p, nmeans, df, nranges = 1, lower.tail = TRUE, log.p = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>nmeans</code></td>
+<td>
+<p>sample size for range (same for each group).</p>
+</td></tr>
+<tr><td><code>df</code></td>
+<td>
+<p>degrees of freedom for <code class="reqn">s</code> (see below).</p>
+</td></tr>
+<tr><td><code>nranges</code></td>
+<td>
+<p>number of <em>groups</em> whose <b>maximum</b> range is
+considered.</p>
+</td></tr>
+<tr><td><code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X \le x]</code>, otherwise, <code class="reqn">P[X &gt; x]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code class="reqn">n_g =</code><code>nranges</code> is greater than one, <code class="reqn">R</code> is
+the <em>maximum</em> of <code class="reqn">n_g</code> groups of <code>nmeans</code>
+observations each.
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>ptukey</code> gives the cumulative distribution function, and
+<code>qtukey</code> its inverse, the quantile function.
+</p>
+<p>The length of the result is the maximum of the lengths of the
+numerical arguments.  The other numerical arguments are recycled
+to that length.  Only the first elements of the logical arguments
+are used.
+</p>
+
+
+<h3>Note</h3>
+
+<p>A Legendre 16-point formula is used for the integral of <code>ptukey</code>.
+The computations are relatively expensive, especially for
+<code>qtukey</code> which uses a simple secant method for finding the
+inverse of <code>ptukey</code>.
+<code>qtukey</code> will be accurate to the 4th decimal place.
+</p>
+
+
+<h3>Source</h3>
+
+<p><code>qtukey</code> is in part adapted from Odeh and Evans (1974).
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Copenhaver MD, Holland B (1988).
+&ldquo;Computation of the Distribution of the Maximum Studentized Range Statistic with Application to Multiple Significance Testing of Simple Effects.&rdquo;
+<em>Journal of Statistical Computation and Simulation</em>, <b>30</b>(1), 1&ndash;15.
+<a href="https://doi.org/10.1080/00949658808811082" target="_blank" rel="noreferrer">doi:10.1080/00949658808811082</a>.
+</p><p>
+<span></span>Odeh RE, Evans JO (1974).
+&ldquo;Algorithm AS 70: The Percentage Points of the Normal Distribution.&rdquo;
+<em>Applied Statistics</em>, <b>23</b>(1), 96.
+<a href="https://doi.org/10.2307/2347061" target="_blank" rel="noreferrer">doi:10.2307/2347061</a>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Distributions for standard distributions, including
+<code>pnorm</code> and <code>qnorm</code> for the corresponding
+functions for the normal distribution.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if(interactive())
+  curve(ptukey(x, nm = 6, df = 5), from = -1, to = 8, n = 101)
+(ptt &lt;- ptukey(0:10, 2, df =  5))
+(qtt &lt;- qtukey(.95, 2, df =  2:11))
+## The precision may be not much more than about 8 digits:
+summary(abs(.95 - ptukey(qtt, 2, df = 2:11)))
+</code></pre>

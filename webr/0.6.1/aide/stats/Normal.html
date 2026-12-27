@@ -1,0 +1,177 @@
+<h2>The Normal Distribution</h2>
+<h3>Description</h3>
+
+<p>Density, distribution function, quantile function and random
+generation for the normal distribution with mean equal to <code>mean</code>
+and standard deviation equal to <code>sd</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dnorm(x, mean = 0, sd = 1, log = FALSE)
+pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)
+qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)
+rnorm(n, mean = 0, sd = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>n</code></td>
+<td>
+<p>number of observations. If <code>length(n) &gt; 1</code>, the length
+is taken to be the number required.</p>
+</td></tr>
+<tr><td><code>mean</code></td>
+<td>
+<p>vector of means.</p>
+</td></tr>
+<tr><td><code>sd</code></td>
+<td>
+<p>vector of standard deviations.</p>
+</td></tr>
+<tr><td><code>log</code>, <code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities/densities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X \le x]</code>, otherwise, <code class="reqn">P[X &gt; x]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>mean</code> or <code>sd</code> are not specified they assume the default
+values of <code>0</code> and <code>1</code>, respectively.
+</p>
+<p>The normal distribution has density
+</p>
+<p style="text-align: center;"><code class="reqn">
+    f(x) =
+    \frac{1}{\sqrt{2\pi}\sigma} e^{-(x-\mu)^2/2\sigma^2}</code>
+</p>
+
+<p>where <code class="reqn">\mu</code> is the mean of the distribution and
+<code class="reqn">\sigma</code> the standard deviation.
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>dnorm</code> gives the density,
+<code>pnorm</code> is the cumulative distribution function, and
+<code>qnorm</code> is the quantile function of the normal distribution.
+<code>rnorm</code> generates random deviates.
+</p>
+<p>The length of the result is determined by <code>n</code> for
+<code>rnorm</code>, and is the maximum of the lengths of the
+numerical arguments for the other functions.
+</p>
+<p>The numerical arguments other than <code>n</code> are recycled to the
+length of the result.  Only the first elements of the logical
+arguments are used.
+</p>
+<p>For <code>sd = 0</code> this gives the limit as <code>sd</code> decreases to 0, a
+point mass at <code>mu</code>.
+<code>sd &lt; 0</code> is an error and returns <code>NaN</code>.
+</p>
+
+
+<h3>Source</h3>
+
+<p>For <code>pnorm</code>, based on Cody (1993).
+</p>
+<p>For <code>qnorm</code>, the code is based on a C translation of
+Wichura (1988)
+which provides precise results up to about 16 digits for
+<code>log.p=FALSE</code>.  For log scale probabilities in the extreme tails,
+since <span class="rlang"><b>R</b></span> version 4.1.0, extensively since 4.3.0, asymptotic expansions
+are used which have been derived and explored in
+Mächler (2022).
+</p>
+<p>For <code>rnorm</code>, see RNG for how to select the algorithm and
+for references to the supplied methods.
+</p>
+
+
+<h3>References</h3>
+
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Cody WJ (1993).
+&ldquo;Algorithm 715: SPECFUN&mdash;A Portable FORTRAN Package of Special Function Routines and Test Drivers.&rdquo;
+<em>ACM Transactions on Mathematical Software</em>, <b>19</b>(1), 22&ndash;30.
+<a href="https://doi.org/10.1145/151271.151273" target="_blank" rel="noreferrer">doi:10.1145/151271.151273</a>.
+</p><p>
+<span></span>Johnson NL, Kotz S, Balakrishnan N (1994).
+<em>Continuous Univariate Distributions</em>, volume 1.
+Wiley, New York.
+ISBN 978-0-471-58495-7.<br> Chapter 13.
+</p><p>
+<span></span>Mächler M (2022).
+<em>Asymptotic Tail Formulas for Gaussian Quantiles</em>.
+Vignette, CRAN package <span class="pkg">DPQ</span>, <a href="https://CRAN.R-project.org/package=DPQ/vignettes/qnorm-asymp.pdf" target="_blank" rel="noreferrer">https://CRAN.R-project.org/package=DPQ/vignettes/qnorm-asymp.pdf</a>.
+</p><p>
+<span></span>Wichura MJ (1988).
+&ldquo;Algorithm AS 241: The Percentage Points of the Normal Distribution.&rdquo;
+<em>Applied Statistics</em>, <b>37</b>(3), 477.
+<a href="https://doi.org/10.2307/2347330" target="_blank" rel="noreferrer">doi:10.2307/2347330</a>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Distributions for other standard distributions, including
+<code>dlnorm</code> for the <em>log</em>-normal distribution.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(graphics)
+
+dnorm(0) == 1/sqrt(2*pi)
+dnorm(1) == exp(-1/2)/sqrt(2*pi)
+dnorm(1) == 1/sqrt(2*pi*exp(1))
+
+## Using "log = TRUE" for an extended range :
+par(mfrow = c(2,1))
+plot(function(x) dnorm(x, log = TRUE), -60, 50,
+     main = "log { Normal density }")
+curve(log(dnorm(x)), add = TRUE, col = "red", lwd = 2)
+mtext("dnorm(x, log=TRUE)", adj = 0)
+mtext("log(dnorm(x))", col = "red", adj = 1)
+
+plot(function(x) pnorm(x, log.p = TRUE), -50, 10,
+     main = "log { Normal Cumulative }")
+curve(log(pnorm(x)), add = TRUE, col = "red", lwd = 2)
+mtext("pnorm(x, log=TRUE)", adj = 0)
+mtext("log(pnorm(x))", col = "red", adj = 1)
+
+## if you want the so-called 'error function'
+erf &lt;- function(x) 2 * pnorm(x * sqrt(2)) - 1
+## (see Abramowitz and Stegun 29.2.29)
+## and the so-called 'complementary error function'
+erfc &lt;- function(x) 2 * pnorm(x * sqrt(2), lower = FALSE)
+## and the inverses
+erfinv &lt;- function (x) qnorm((1 + x)/2)/sqrt(2)
+erfcinv &lt;- function (x) qnorm(x/2, lower = FALSE)/sqrt(2)
+</code></pre>

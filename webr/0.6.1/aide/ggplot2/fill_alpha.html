@@ -1,0 +1,47 @@
+<h2>Modify fill transparency</h2>
+<h3>Description</h3>
+
+<p>This works much like alpha() in that it modifies the
+transparency of fill colours. It differs in that <code>fill_alpha()</code> also attempts
+to set the transparency of <code style="white-space: pre;">&lt;GridPattern&gt;</code> objects.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fill_alpha(fill, alpha)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>fill</code></td>
+<td>
+<p>A fill colour given as a <code>character</code> or <code>integer</code> vector, or as a
+(list of) <code style="white-space: pre;">&lt;GridPattern&gt;</code> object(s).</p>
+</td></tr>
+<tr><td><code>alpha</code></td>
+<td>
+<p>A transparency value between 0 (transparent) and 1 (opaque),
+parallel to <code>fill</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A <code>character</code> vector of colours, or list of <code style="white-space: pre;">&lt;GridPattern&gt;</code> objects.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Typical colour input
+fill_alpha("red", 0.5)
+
+if (utils::packageVersion("grid") &gt; "4.2") {
+  # Pattern input
+  fill_alpha(list(grid::linearGradient()), 0.5)
+}
+</code></pre>

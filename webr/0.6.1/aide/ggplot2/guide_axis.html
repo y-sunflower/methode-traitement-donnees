@@ -1,0 +1,113 @@
+<h2>Axis guide</h2>
+<h3>Description</h3>
+
+<p>Axis guides are the visual representation of position scales like those
+created with scale_(x|y)_continuous() and
+scale_(x|y)_discrete().
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>guide_axis(
+  title = waiver(),
+  theme = NULL,
+  check.overlap = FALSE,
+  angle = waiver(),
+  n.dodge = 1,
+  minor.ticks = FALSE,
+  cap = "none",
+  order = 0,
+  position = waiver()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>title</code></td>
+<td>
+<p>A character string or expression indicating a title of guide.
+If <code>NULL</code>, the title is not shown. By default
+(<code>waiver()</code>), the name of the scale object or the name
+specified in <code>labs()</code> is used for the title.</p>
+</td></tr>
+<tr><td><code>theme</code></td>
+<td>
+<p>A <code>theme</code> object to style the guide individually or
+differently from the plot's theme settings. The <code>theme</code> argument in the
+guide partially overrides, and is combined with, the plot's theme.</p>
+</td></tr>
+<tr><td><code>check.overlap</code></td>
+<td>
+<p>silently remove overlapping labels,
+(recursively) prioritizing the first, last, and middle labels.</p>
+</td></tr>
+<tr><td><code>angle</code></td>
+<td>
+<p>Compared to setting the angle in <code>theme()</code> / <code>element_text()</code>,
+this also uses some heuristics to automatically pick the <code>hjust</code> and <code>vjust</code> that
+you probably want. Can be one of the following:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> to take the angles and <code>hjust</code>/<code>vjust</code> directly from the theme.
+</p>
+</li>
+<li> <p><code>waiver()</code> to allow reasonable defaults in special cases.
+</p>
+</li>
+<li><p> A number representing the text angle in degrees.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>n.dodge</code></td>
+<td>
+<p>The number of rows (for vertical axes) or columns (for
+horizontal axes) that should be used to render the labels. This is
+useful for displaying labels that would otherwise overlap.</p>
+</td></tr>
+<tr><td><code>minor.ticks</code></td>
+<td>
+<p>Whether to draw the minor ticks (<code>TRUE</code>) or not draw
+minor ticks (<code>FALSE</code>, default).</p>
+</td></tr>
+<tr><td><code>cap</code></td>
+<td>
+<p>A <code>character</code> to cut the axis line back to the last breaks. Can
+be <code>"none"</code> (default) to draw the axis line along the whole panel, or
+<code>"upper"</code> and <code>"lower"</code> to draw the axis to the upper or lower break, or
+<code>"both"</code> to only draw the line in between the most extreme breaks. <code>TRUE</code>
+and <code>FALSE</code> are shorthand for <code>"both"</code> and <code>"none"</code> respectively.</p>
+</td></tr>
+<tr><td><code>order</code></td>
+<td>
+<p>A positive <code>integer</code> of length 1 that specifies the order of
+this guide among multiple guides. This controls in which order guides are
+merged if there are multiple guides for the same position. If 0 (default),
+the order is determined by a secret algorithm.</p>
+</td></tr>
+<tr><td><code>position</code></td>
+<td>
+<p>Where this guide should be drawn: one of top, bottom,
+left, or right.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># plot with overlapping text
+p &lt;- ggplot(mpg, aes(cty * 100, hwy * 100)) +
+  geom_point() +
+  facet_wrap(vars(class))
+
+# axis guides can be customized in the scale_* functions or
+# using guides()
+p + scale_x_continuous(guide = guide_axis(n.dodge = 2))
+p + guides(x = guide_axis(angle = 90))
+
+# can also be used to add a duplicate guide
+p + guides(x = guide_axis(n.dodge = 2), y.sec = guide_axis())
+</code></pre>

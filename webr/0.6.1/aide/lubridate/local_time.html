@@ -1,0 +1,45 @@
+<h2>Get local time from a date-time vector.</h2>
+<h3>Description</h3>
+
+<p><code>local_time</code> retrieves day clock time in specified time zones. Computation is
+vectorized over both <code>dt</code> and <code>tz</code> arguments, the shortest is recycled in
+accordance with standard R rules.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>local_time(dt, tz = NULL, units = "secs")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>dt</code></td>
+<td>
+<p>a date-time object.</p>
+</td></tr>
+<tr><td><code>tz</code></td>
+<td>
+<p>a character vector of timezones for which to compute the local time.</p>
+</td></tr>
+<tr><td><code>units</code></td>
+<td>
+<p>passed directly to <code>as.difftime()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+x &lt;- ymd_hms(c("2009-08-07 01:02:03", "2009-08-07 10:20:30"))
+local_time(x, units = "secs")
+local_time(x, units = "hours")
+local_time(x, "Europe/Amsterdam")
+local_time(x, "Europe/Amsterdam") == local_time(with_tz(x, "Europe/Amsterdam"))
+
+x &lt;- ymd_hms("2009-08-07 01:02:03")
+local_time(x, c("America/New_York", "Europe/Amsterdam", "Asia/Shanghai"), unit = "hours")
+</code></pre>

@@ -1,0 +1,40 @@
+<h2>Grey scale palette (discrete)</h2>
+<h3>Description</h3>
+
+<p>Grey scale palette (discrete)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>pal_grey(start = 0.2, end = 0.8)
+
+grey_pal(start = 0.2, end = 0.8)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>start</code></td>
+<td>
+<p>grey value at low end of palette</p>
+</td></tr>
+<tr><td><code>end</code></td>
+<td>
+<p>grey value at high end of palette</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>pal_seq_gradient()</code> for continuous version
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>show_col(pal_grey()(25))
+show_col(pal_grey(0, 1)(25))
+</code></pre>

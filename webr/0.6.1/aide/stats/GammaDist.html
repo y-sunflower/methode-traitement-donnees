@@ -1,0 +1,233 @@
+<h2>The Gamma Distribution</h2>
+<h3>Description</h3>
+
+<p>Density, distribution function, quantile function and random
+generation for the Gamma distribution with parameters <code>shape</code> and
+<code>scale</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dgamma(x, shape, rate = 1, scale = 1/rate, log = FALSE)
+pgamma(q, shape, rate = 1, scale = 1/rate, lower.tail = TRUE,
+       log.p = FALSE)
+qgamma(p, shape, rate = 1, scale = 1/rate, lower.tail = TRUE,
+       log.p = FALSE)
+rgamma(n, shape, rate = 1, scale = 1/rate)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>n</code></td>
+<td>
+<p>number of observations. If <code>length(n) &gt; 1</code>, the length
+is taken to be the number required.</p>
+</td></tr>
+<tr><td><code>rate</code></td>
+<td>
+<p>an alternative way to specify the scale.</p>
+</td></tr>
+<tr><td><code>shape</code>, <code>scale</code></td>
+<td>
+<p>shape and scale parameters.  Must be positive,
+<code>scale</code> strictly.</p>
+</td></tr>
+<tr><td><code>log</code>, <code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities/densities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X &lt; x]</code>, otherwise, <code class="reqn">P[X \ge x]</code> (exceptionally not
+<em>cadlag</em> here, to ensure, e.g., <code>pgamma(0, shape=0)</code> remains zero).</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>scale</code> is omitted, it assumes the default value of <code>1</code>.
+</p>
+<p>The Gamma distribution with parameters <code>shape</code> <code class="reqn">=\alpha</code>
+and <code>scale</code> <code class="reqn">=\sigma</code> has density
+</p>
+<p style="text-align: center;"><code class="reqn">
+    f(x)= \frac{1}{{\sigma}^{\alpha}\Gamma(\alpha)} {x}^{\alpha-1} e^{-x/\sigma}%
+  </code>
+</p>
+
+<p>for <code class="reqn">x \ge 0</code>, <code class="reqn">\alpha &gt; 0</code> and <code class="reqn">\sigma &gt; 0</code>.
+(Here <code class="reqn">\Gamma(\alpha)</code> is the function implemented by <span class="rlang"><b>R</b></span>'s
+<code>gamma()</code> and defined in its help.  Note that <code class="reqn">a = 0</code>
+corresponds to the trivial distribution with all mass at point 0.)
+</p>
+<p>The mean and variance are
+<code class="reqn">E(X) = \alpha\sigma</code> and
+<code class="reqn">Var(X) = \alpha\sigma^2</code>.
+</p>
+<p>The cumulative hazard <code class="reqn">H(t) = - \log(1 - F(t))</code>
+is
+</p>
+<pre>
+    -pgamma(t, ..., lower = FALSE, log = TRUE)
+</pre>
+<p>Note that for smallish values of <code>shape</code> (and moderate
+<code>scale</code>) a large part of the mass of the Gamma distribution is
+on values of <code class="reqn">x</code> so near zero that they will be represented as
+zero in computer arithmetic.  So <code>rgamma</code> may well return values
+which will be represented as zero.  (This will also happen for very
+large values of <code>scale</code> since the actual generation is done for
+<code>scale = 1</code>.)
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>dgamma</code> gives the density,
+<code>pgamma</code> is the cumulative distribution function, and
+<code>qgamma</code> is the quantile function of the Gamma distribution.
+<code>rgamma</code> generates random deviates.
+</p>
+<p>Invalid arguments will result in return value <code>NaN</code>, with a warning.
+</p>
+<p>The length of the result is determined by <code>n</code> for
+<code>rgamma</code>, and is the maximum of the lengths of the
+numerical arguments for the other functions.
+</p>
+<p>The numerical arguments other than <code>n</code> are recycled to the
+length of the result.  Only the first elements of the logical
+arguments are used.
+</p>
+
+
+<h3>Note</h3>
+
+<p>The S (Becker, Chambers, and Wilks 1988) parametrization was via <code>shape</code>
+and <code>rate</code>: S had no <code>scale</code> parameter. It is an error
+to supply both <code>scale</code> and <code>rate</code>.
+</p>
+<p><code>pgamma</code> is closely related to the incomplete gamma function.
+As defined by Abramowitz and Stegun (1972, section 6.5.1)
+(and by &lsquo;Numerical Recipes&rsquo;) this is
+</p>
+<p style="text-align: center;"><code class="reqn">P(a,x) = \frac{1}{\Gamma(a)} \int_0^x t^{a-1} e^{-t} dt</code>
+</p>
+
+<p><code class="reqn">P(a, x)</code> is <code>pgamma(x, a)</code>.  Other authors (for example
+Karl Pearson in his 1922 tables) omit the normalizing factor,
+defining the incomplete gamma function <code class="reqn">\gamma(a,x)</code> as
+<code class="reqn">\gamma(a,x) = \int_0^x t^{a-1} e^{-t} dt,</code> i.e., <code>pgamma(x, a) * gamma(a)</code>.
+Yet other use the &lsquo;upper&rsquo; incomplete gamma function,
+</p>
+<p style="text-align: center;"><code class="reqn">\Gamma(a,x) = \int_x^\infty t^{a-1} e^{-t} dt,</code>
+</p>
+
+<p>which can be computed by
+<code>pgamma(x, a, lower = FALSE) * gamma(a)</code>.
+</p>
+<p>Note however that <code>pgamma(x, a, ..)</code> currently requires <code class="reqn">a &gt; 0</code>,
+whereas the incomplete gamma function is also defined for negative
+<code class="reqn">a</code>.  In that case, you can use <code>gamma_inc(a,x)</code> (for
+<code class="reqn">\Gamma(a,x)</code>) from package <a href="https://CRAN.R-project.org/package=gsl" target="_blank" rel="noreferrer"><span class="pkg">gsl</span></a>.
+</p>
+<p>See also
+<a href="https://en.wikipedia.org/wiki/Incomplete_gamma_function" target="_blank" rel="noreferrer">https://en.wikipedia.org/wiki/Incomplete_gamma_function</a>, or
+<a href="https://dlmf.nist.gov/8.2#i" target="_blank" rel="noreferrer">https://dlmf.nist.gov/8.2#i</a>.
+</p>
+
+
+<h3>Source</h3>
+
+<p><code>dgamma</code> is computed via the Poisson density, using code contributed
+by Catherine Loader (see <code>dbinom</code>).
+</p>
+<p><code>pgamma</code> uses an unpublished (and not otherwise documented)
+algorithm &lsquo;mainly by Morten Welinder&rsquo;.
+</p>
+<p><code>qgamma</code> is based on a C translation of
+Best and Roberts (1975) plus a final Newton step to improve the
+approximation.
+</p>
+<p><code>rgamma</code> for <code>shape &gt;= 1</code> uses
+Ahrens and Dieter (1982)
+and for <code>0 &lt; shape &lt; 1</code> uses
+Ahrens and Dieter (1974).
+</p>
+
+
+<h3>References</h3>
+
+
+<span></span><p>Abramowitz M, Stegun IA (1972).
+<em>Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables</em>.
+Dover Publications, New York.
+ISBN 0486612724.<br> Chapter 6: Gamma and Related Functions.
+</p><p>
+<span></span>Ahrens JH, Dieter U (1982).
+&ldquo;Generating Gamma Variates by a Modified Rejection Technique.&rdquo;
+<em>Communications of the ACM</em>, <b>25</b>(1), 47&ndash;54.
+<a href="https://doi.org/10.1145/358315.358390" target="_blank" rel="noreferrer">doi:10.1145/358315.358390</a>.
+</p><p>
+<span></span>Ahrens JH, Dieter U (1974).
+&ldquo;Computer Methods for Sampling from Gamma, Beta, Poisson and Binomial Distributions.&rdquo;
+<em>Computing</em>, <b>12</b>(3), 223&ndash;246.
+<a href="https://doi.org/10.1007/bf02293108" target="_blank" rel="noreferrer">doi:10.1007/bf02293108</a>.
+</p><p>
+<span></span>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Best DJ, Roberts DE (1975).
+&ldquo;Algorithm AS 89: The Upper Tail Probabilities of Spearman’s Rho.&rdquo;
+<em>Applied Statistics</em>, <b>24</b>(3), 377.
+<a href="https://doi.org/10.2307/2347111" target="_blank" rel="noreferrer">doi:10.2307/2347111</a>.
+</p><p>
+<span></span>Shea BL (1988).
+&ldquo;Algorithm AS 239: Chi-Squared and Incomplete Gamma Integral.&rdquo;
+<em>Applied Statistics</em>, <b>37</b>(3), 466.
+<a href="https://doi.org/10.2307/2347328" target="_blank" rel="noreferrer">doi:10.2307/2347328</a>.
+</p>
+<p>NIST Digital Library of Mathematical Functions.
+<a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">https://dlmf.nist.gov/</a>, section 8.2.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>gamma</code> for the gamma function.
+</p>
+<p>Distributions for other standard distributions, including
+<code>dbeta</code> for the Beta distribution and <code>dchisq</code>
+for the chi-squared distribution which is a special case of the Gamma
+distribution.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>-log(dgamma(1:4, shape = 1))
+p &lt;- (1:9)/10
+pgamma(qgamma(p, shape = 2), shape = 2)
+1 - 1/exp(qgamma(p, shape = 1))
+
+# even for shape = 0.001 about half the mass is on numbers
+# that cannot be represented accurately (and most of those as zero)
+pgamma(.Machine$double.xmin, 0.001)
+pgamma(5e-324, 0.001)  # on most machines 5e-324 is the smallest
+                       # representable non-zero number
+table(rgamma(1e4, 0.001) == 0)/1e4
+</code></pre>

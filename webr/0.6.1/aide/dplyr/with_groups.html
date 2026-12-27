@@ -1,0 +1,55 @@
+<h2>Perform an operation with temporary groups</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p>This was an experimental function that allows you to modify the grouping
+variables for a single operation; it is superseded in favour of using the
+<code>.by</code> argument to individual verbs.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>with_groups(.data, .groups, .f, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.data</code></td>
+<td>
+<p>A data frame</p>
+</td></tr>
+<tr><td><code>.groups</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; One or more variables
+to group by. Unlike <code>group_by()</code>, you can only group by existing variables,
+and you can use tidy-select syntax like <code>c(x, y, z)</code> to select multiple
+variables.
+</p>
+<p>Use <code>NULL</code> to temporarily <strong>un</strong>group.</p>
+</td></tr>
+<tr><td><code>.f</code></td>
+<td>
+<p>Function to apply to regrouped data.
+Supports purrr-style <code>~</code> syntax</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional arguments passed on to <code>...</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>df &lt;- tibble(g = c(1, 1, 2, 2, 3), x = runif(5))
+
+# Old
+df |&gt;
+  with_groups(g, mutate, x_mean = mean(x))
+# New
+df |&gt; mutate(x_mean = mean(x), .by = g)
+</code></pre>

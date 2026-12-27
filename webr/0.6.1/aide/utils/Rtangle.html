@@ -1,0 +1,303 @@
+<h2>R Driver for Stangle</h2>
+<h3>Description</h3>
+
+<p>A driver for <code>Stangle</code> that extracts <span class="rlang"><b>R</b></span> code chunks.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>Rtangle()
+
+RtangleSetup(file, syntax, output = NULL, annotate = TRUE,
+             split = FALSE, quiet = FALSE, drop.evalFALSE = FALSE,
+             chunk.sep = "\n\n", ...)
+
+RtangleRuncode(object, chunk, options)
+
+RtangleWritedoc(object, chunk)
+
+RtangleFinish(object, error = FALSE)
+
+RtangleOptions(options)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>file</code></td>
+<td>
+<p>name of Sweave source file.  See the description of the
+corresponding argument of <code>Stangle</code>.</p>
+</td></tr>
+<tr><td><code>syntax</code></td>
+<td>
+<p>an object of class <code>SweaveSyntax</code>.</p>
+</td></tr>
+<tr><td><code>output</code></td>
+<td>
+<p>name of output file unless <code>split = TRUE</code>; see
+&lsquo;Details&rsquo;.</p>
+</td></tr>
+<tr><td><code>annotate</code></td>
+<td>
+<p>a logical or <code>function</code>.  When <code>TRUE</code>
+code chunks are separated by comment lines specifying the names and
+line numbers of the code chunks. If <code>FALSE</code> the decorating
+comments are omitted.  Alternatively, <code>annotate</code> may be a
+function, see section &lsquo;Chunk annotation&rsquo;.</p>
+</td></tr>
+<tr><td><code>split</code></td>
+<td>
+<p>split output into a file for each code chunk?</p>
+</td></tr>
+<tr><td><code>quiet</code></td>
+<td>
+<p>logical to suppress all progress messages.</p>
+</td></tr>
+<tr><td><code>drop.evalFALSE</code></td>
+<td>
+<p>logical. When <code>FALSE</code> all chunks with
+option <code>eval = FALSE</code> are <em>commented out</em> in the output;
+otherwise (<code>drop.evalFALSE = TRUE</code>) they are omitted entirely.</p>
+</td></tr>
+<tr><td><code>chunk.sep</code></td>
+<td>
+<p>character string or logical. Text to use as separator
+between code chunks. If <code>TRUE</code>, the default value is used. If
+<code>FALSE</code>, no separator is added between chunks. Allowed (and
+specially useful) as a chunk option in the file.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>additional named arguments setting defaults for further
+options listed in &lsquo;Supported Options&rsquo;.</p>
+</td></tr>
+<tr><td><code>object</code></td>
+<td>
+<p>an object created by the <code>setup</code> function of the
+driver.</p>
+</td></tr>
+<tr><td><code>chunk</code></td>
+<td>
+<p>text of a code chunk.</p>
+</td></tr>
+<tr><td><code>options</code></td>
+<td>
+<p>named list of character strings.</p>
+</td></tr>
+<tr><td><code>error</code></td>
+<td>
+<p>if <code>TRUE</code>, finish assuming an error occurred in
+<code>Sweave</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>See <code>RweaveLatex</code> for details on Sweave drivers.
+</p>
+<p><code>Rtangle</code> is the Stangle driver. <code>RtangleSetup</code>,
+<code>RtangleRuncode</code>, <code>RtangleWritedoc</code>, <code>RtangleFinish</code>
+and <code>RtangleOptions</code> are functions for the <code>setup</code>,
+<code>runcode</code>, <code>writedoc</code>, <code>finish</code> and <code>checkopts</code>
+elements of the driver, respectively.
+</p>
+<p>All <code>RtangleSetup</code> arguments may be used as arguments in the
+<code>Stangle</code> call.
+</p>
+<p>Unless <code>split = TRUE</code>, the default name of the output file is
+<code>basename(file)</code> with an extension corresponding to the Sweave
+syntax (e.g., &lsquo;<span class="file">Rnw</span>&rsquo;, &lsquo;<span class="file">Stex</span>&rsquo;) replaced by &lsquo;<span class="file">R</span>&rsquo;. File
+names <code>"stdout"</code> and <code>"stderr"</code> are interpreted as the
+output and message connection respectively.
+</p>
+<p>If splitting is selected (including by the options in the file), each
+chunk is written to a separate file with extension as specified by the
+chunk option <code>extension</code> (by default the &lsquo;engine&rsquo;, usually
+&lsquo;<span class="file">.R</span>&rsquo;).
+</p>
+<p>The chunk separator is added <em>before</em> all chunks, except the
+first one. Therefore, no chunk separator follows the last chunk. No
+newline (aka &lsquo;line feed&rsquo;) is added to the value of the
+argument.
+</p>
+<p>Note that this driver does more than simply extract the code chunks
+verbatim, because chunks may re-use earlier chunks.
+</p>
+
+
+<h3>Chunk annotation (<code>annotate</code>)</h3>
+
+<p>By default <code>annotate = TRUE</code>, the annotation is of one of the forms
+</p>
+<pre>###################################################
+### code chunk number 3: viewport
+###################################################
+
+###################################################
+### code chunk number 18: grid.Rnw:647-648
+###################################################
+
+###################################################
+### code chunk number 19: trellisdata (eval = FALSE)
+###################################################
+</pre>
+<p>using either the chunk label (if present, i.e., when specified in the
+source) or the file name and line numbers.
+</p>
+<p><code>annotate</code> may be a function with formal arguments
+<code>(options, chunk, output)</code>, e.g. to produce less dominant chunk
+annotations; see <code>Rtangle()$runcode</code> how it is called instead of
+the default.
+</p>
+
+
+<h3>Supported Options</h3>
+
+<p><code>Rtangle</code> supports the following options for code chunks (the
+values in parentheses show the default values). Character string
+values should be quoted when passed from <code>Stangle</code> through
+<code>...</code> but not when used in the header of a code chunk.
+</p>
+
+<dl>
+<dt>extension:</dt><dd><p>logical (TRUE) or character string. Extension to
+use for the file name, without the leading dot, when <code>split =
+	TRUE</code>. The default extension is the value of &lsquo;engine&rsquo;. If
+<code>FALSE</code>, no extension is added to the file name.</p>
+</dd>
+<dt>engine:</dt><dd><p>character string (<code>"R"</code>).  Only chunks with
+<code>engine</code> equal to <code>"R"</code> or <code>"S"</code> are processed.</p>
+</dd>
+<dt>keep.source:</dt><dd><p>logical (<code>TRUE</code>).  If
+<code>keep.source == TRUE</code> the original source is copied to the
+file.  Otherwise, deparsed source is output.</p>
+</dd>
+<dt>eval:</dt><dd><p>logical (<code>TRUE</code>).  If <code>FALSE</code>, the code chunk
+is copied across but commented out.</p>
+</dd>
+<dt>ignore.on.tangle:</dt><dd><p>logical (FALSE). If <code>TRUE</code>, the code
+chunk is ignored entirely. Chunks ignored on tangling are not
+written out to script files, but remain processed normally on
+weaving (unless <code>ignore = TRUE</code>). Therefore, chunks may still
+use <code>eval = TRUE</code> for weaving purposes, yet not be tangled.</p>
+</dd>
+<dt>ignore:</dt><dd><p>logical (FALSE). An alternative way to set both
+<code>ignore.on.weave</code> of <code>RweaveLatex</code> and
+<code>ignore.on.tangle</code>.</p>
+</dd>
+<dt>tangle:</dt><dd><p>An alternative way to specify <code>!ignore.on.tangle</code>.</p>
+</dd>
+<dt>prefix:</dt><dd><p>Used if <code>split = TRUE</code>.  See <code>prefix.string</code>.</p>
+</dd>
+<dt>prefix.string:</dt><dd><p>a character string, default is the name of the
+source file (without extension).  Used if <code>split = TRUE</code> as
+the prefix for the filename if the chunk has no label, or if it
+has a label and <code>prefix = TRUE</code>.  Note that this is used as
+part of filenames, so needs to be portable.</p>
+</dd>
+<dt>show.line.nos</dt><dd><p>logical (<code>FALSE</code>).  Should the output be
+annotated with comments showing the line number of the first code line
+of the chunk?</p>
+</dd>
+</dl>
+
+<p>Option <code>extension</code> is specially useful with <code>ignore.on.weave
+  = TRUE</code> of <code>RweaveLatex</code> to include code or text that the
+engine would not be able to parse.
+</p>
+<p>Note that options may not take their values from objects on tangling,
+since code chunks are never evaluated. For options set this way for
+weaving purposes, the driver will use the default value, with a
+warning.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Friedrich Leisch and R-core, with contributions by Vincent Goulet.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>&lsquo;Sweave User Manual&rsquo;, a vignette in
+the <span class="pkg">utils</span> package.
+</p>
+<p><code>Sweave</code>, <code>RweaveLatex</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Simple example
+nmRnw &lt;- "example-1.Rnw"
+exfile &lt;- system.file("Sweave", nmRnw, package = "utils")
+
+## Check the contents of the file
+if (interactive()) file.show(exfile)
+
+## Tangle the file in the current working directory with the
+## default options
+Stangle(exfile)
+
+## View the R script
+nmR &lt;- sub("Rnw$", "R", nmRnw) # default R output file name
+if (interactive()) file.show(nmR)
+
+## Reduce spacing between code chunks to a single blank line
+Stangle(exfile, chunk.sep = "\n")
+if (interactive()) file.show(nmR)
+
+## Repeat with custom annotations
+my.Ann &lt;- function(options, chunk, output) {
+    cat("### chunk #", options$chunknr, ": ",
+        options$label %||% .RtangleCodeLabel(chunk),
+        if (!options$eval) " (eval = FALSE)", "\n",
+        file = output, sep = "")
+}
+Stangle(exfile, annotate = my.Ann, chunk.sep = "\n")
+if (interactive()) file.show(nmR)
+
+## Options taking their values from objects for weaving
+## purposes instead use their default value, with a warning,
+## on tangling
+nmRnw &lt;- "example-2.Rnw"
+exfile &lt;- system.file("Sweave", nmRnw, package = "utils")
+if (interactive()) file.show(exfile)
+Stangle(exfile)
+if (interactive()) file.show(sub("Rnw$", "R", nmRnw))
+
+## More advanced example with finer control of output
+nmRnw &lt;- "example-3.Rnw"
+exfile &lt;- system.file("Sweave", nmRnw, package = "utils")
+if (interactive()) file.show(exfile)
+Stangle(exfile)
+
+## Note in the R script: chunk #1 commented out; invalid R
+## code in chunks #2, #4 and #5 extracted verbatim; no
+## separator between chunks #2 and #3; last chunk left out
+## of the script
+nmR &lt;- sub("Rnw$", "R", nmRnw)
+if (interactive()) file.show(nmR)
+
+## The effect of 'chunk.sep=FALSE' in chunk #3 is more
+## interesting without the annotations
+Stangle(exfile, annotate = FALSE, chunk.sep = "\n")
+if (interactive()) file.show(nmR)
+
+## With 'drop.evalFALSE = TRUE', unevaluated chunks are
+## entirely dropped from the tangled script
+Stangle(exfile, annotate = FALSE, drop.evalFALSE = TRUE)
+if (interactive()) file.show(nmR)
+
+## Tangling with 'split=TRUE' extracts the shell script in
+## chunk #4 to a file 'hello.sh', and the text file in
+## chunk #5 to a file 'README'
+Stangle(exfile, split = TRUE, annotate = FALSE)
+if (interactive()) file.show("hello.sh")
+if (interactive()) file.show("README")
+</code></pre>

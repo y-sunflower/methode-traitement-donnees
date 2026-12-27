@@ -1,0 +1,71 @@
+<h2>Cyclic encoding of date-times</h2>
+<h3>Description</h3>
+
+<p>Encode a date-time object into a cyclic coordinate system in which the
+distances between two pairs of dates separated by the same time duration are
+the same.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>cyclic_encoding(
+  x,
+  periods,
+  encoders = c("sin", "cos"),
+  week_start = getOption("lubridate.week.start", 7)
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a date-time object</p>
+</td></tr>
+<tr><td><code>periods</code></td>
+<td>
+<p>a character vector of periods. Follows same specification as
+period and floor_date functions.</p>
+</td></tr>
+<tr><td><code>encoders</code></td>
+<td>
+<p>names of functions to produce the encoding. Defaults to
+&quot;sin&quot; and &quot;cos&quot;. Names of any predefined functions accepting a numeric
+input are allowed.</p>
+</td></tr>
+<tr><td><code>week_start</code></td>
+<td>
+<p>week start day (Default is 7, Sunday. Set <code>lubridate.week.start</code> to
+override). Full or abbreviated names of the days of the week can be in English or
+as provided by the current locale.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Machine learning models don't know that December 31st and January 1st are
+close in our human calendar sense. <code>cyclic_encoding</code> makes it obvious to the
+machine learner that two calendar dates are close by mapping the dates onto
+the circle.
+</p>
+
+
+<h3>Value</h3>
+
+<p>a numeric matrix with number of columns equal <code>length(periods) * length(types)</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+times &lt;- ymd_hms("2019-01-01 00:00:00") + hours(0:23)
+cyclic_encoding(times, c("day", "week", "month"))
+plot(cyclic_encoding(times, "1d"))
+plot(cyclic_encoding(times, "2d"), xlim = c(-1, 1))
+plot(cyclic_encoding(times, "4d"), xlim = c(-1, 1))
+</code></pre>

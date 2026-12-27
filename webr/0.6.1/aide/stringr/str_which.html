@@ -1,0 +1,62 @@
+<h2>Find matching indices</h2>
+<h3>Description</h3>
+
+<p><code>str_which()</code> returns the indices of <code>string</code> where there's at least
+one match to <code>pattern</code>. It's a wrapper around
+<code>which(str_detect(x, pattern))</code>, and is equivalent to <code>grep(pattern, x)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_which(string, pattern, negate = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+<tr><td><code>negate</code></td>
+<td>
+<p>If <code>TRUE</code>, inverts the resulting boolean vector.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An integer vector, usually smaller than <code>string</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruit &lt;- c("apple", "banana", "pear", "pineapple")
+str_which(fruit, "a")
+
+# Elements that don't match
+str_which(fruit, "^p", negate = TRUE)
+
+# Missings never match
+str_which(c("a", NA, "b"), ".")
+</code></pre>

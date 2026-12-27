@@ -1,0 +1,138 @@
+<h2>The Exponential Distribution</h2>
+<h3>Description</h3>
+
+<p>Density, distribution function, quantile function and random
+generation for the exponential distribution with rate <code>rate</code>
+(i.e., mean <code>1/rate</code>).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dexp(x, rate = 1, log = FALSE)
+pexp(q, rate = 1, lower.tail = TRUE, log.p = FALSE)
+qexp(p, rate = 1, lower.tail = TRUE, log.p = FALSE)
+rexp(n, rate = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>n</code></td>
+<td>
+<p>number of observations. If <code>length(n) &gt; 1</code>, the length
+is taken to be the number required.</p>
+</td></tr>
+<tr><td><code>rate</code></td>
+<td>
+<p>vector of rates.</p>
+</td></tr>
+<tr><td><code>log</code>, <code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities/densities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X \le x]</code>, otherwise, <code class="reqn">P[X &gt; x]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>rate</code> is not specified, it assumes the default value of
+<code>1</code>.
+</p>
+<p>The exponential distribution with rate <code class="reqn">\lambda</code> has density
+</p>
+<p style="text-align: center;"><code class="reqn">f(x) = \lambda {e}^{- \lambda x}</code>
+</p>
+<p> for <code class="reqn">x \ge 0</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>dexp</code> gives the density,
+<code>pexp</code> is the cumulative distribution function, and
+<code>qexp</code> is the quantile function of the exponential distribution.
+<code>rexp</code> generates random deviates.
+</p>
+<p>The length of the result is determined by <code>n</code> for
+<code>rexp</code>, and is the maximum of the lengths of the
+numerical arguments for the other functions.
+</p>
+<p>The numerical arguments other than <code>n</code> are recycled to the
+length of the result.  Only the first elements of the logical
+arguments are used.
+</p>
+
+
+<h3>Note</h3>
+
+<p>The cumulative hazard <code class="reqn">H(t) = - \log(1 - F(t))</code>
+is <code>-pexp(t, r, lower = FALSE, log = TRUE)</code>.
+</p>
+
+
+<h3>Source</h3>
+
+<p><code>dexp</code>, <code>pexp</code> and <code>qexp</code> are all calculated
+from numerically stable versions of the definitions.
+</p>
+<p><code>rexp</code> uses Ahrens and Dieter (1972).
+</p>
+
+
+<h3>References</h3>
+
+  
+<span></span><p>Ahrens JH, Dieter U (1972).
+&ldquo;Computer Methods for Sampling from the Exponential and Normal Distributions.&rdquo;
+<em>Communications of the ACM</em>, <b>15</b>(10), 873&ndash;882.
+<a href="https://doi.org/10.1145/355604.361593" target="_blank" rel="noreferrer">doi:10.1145/355604.361593</a>.
+</p><p>
+<span></span>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Johnson NL, Kotz S, Balakrishnan N (1994).
+<em>Continuous Univariate Distributions</em>, volume 1.
+Wiley, New York.
+ISBN 978-0-471-58495-7.<br> Chapter 19.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>exp</code> for the exponential function.
+</p>
+<p>Distributions for other standard distributions, including
+<code>dgamma</code> for the gamma distribution and
+<code>dweibull</code> for the Weibull distribution, both of which
+generalize the exponential.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>dexp(1) - exp(-1) #-&gt; 0
+
+## a fast way to generate *sorted*  U[0,1]  random numbers:
+rsunif &lt;- function(n) { n1 &lt;- n+1
+   cE &lt;- cumsum(rexp(n1)); cE[seq_len(n)]/cE[n1] }
+plot(rsunif(1000), ylim=0:1, pch=".")
+abline(0,1/(1000+1), col=adjustcolor(1, 0.5))
+</code></pre>

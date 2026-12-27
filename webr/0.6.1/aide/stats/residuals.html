@@ -1,0 +1,66 @@
+<h2>Extract Model Residuals</h2>
+<h3>Description</h3>
+
+<p><code>residuals</code> is a generic function which extracts model residuals
+from objects returned by modeling functions.
+</p>
+<p><code>resid</code> is an alias for <code>residuals</code>,
+abbreviated to encourage users to access object components through
+an accessor function rather than by directly referencing an object
+slot.
+</p>
+<p>All object classes which are returned by model fitting functions
+should provide a <code>residuals</code> method.  (Note that the method is
+for &lsquo;<span class="samp">residuals</span>&rsquo; and not &lsquo;<span class="samp">resid</span>&rsquo;.)
+</p>
+<p>Methods can make use of <code>naresid</code> methods to compensate
+for the omission of missing values.  The default, <code>nls</code> and
+<code>smooth.spline</code> methods do.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>residuals(object, ...)
+resid(object, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>object</code></td>
+<td>
+<p>an object for which the extraction of model residuals is
+meaningful.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>other arguments.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Residuals extracted from the object <code>object</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Chambers JM, Hastie TJ (1992).
+<em>Statistical Models in S</em>.
+Chapman &amp; Hall, London.
+ISBN 9780412830402.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>coefficients</code>, <code>fitted.values</code>,
+<code>glm</code>, <code>lm</code>.
+</p>
+<p>influence.measures for standardized (<code>rstandard</code>)
+and studentized (<code>rstudent</code>) residuals.
+</p>

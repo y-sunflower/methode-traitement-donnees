@@ -1,0 +1,23 @@
+<h2>Transformation for dates (class Date)</h2>
+<h3>Description</h3>
+
+<p>Transformation for dates (class Date)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>transform_date()
+
+date_trans()
+</code></pre>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>years &lt;- seq(as.Date("1910/1/1"), as.Date("1999/1/1"), "years")
+t &lt;- transform_date()
+t$transform(years)
+t$inverse(t$transform(years))
+t$format(t$breaks(range(years)))
+</code></pre>

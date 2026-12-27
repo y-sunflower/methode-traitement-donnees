@@ -1,0 +1,45 @@
+<h2>Splice objects and lists of objects into a list</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>This function was deprecated in purrr 1.0.0 because we no longer believe that
+this style of implicit/automatic splicing is a good idea; instead use
+<code>rlang::list2()</code> + <code style="white-space: pre;">!!!</code> or <code>list_flatten()</code>.
+</p>
+<p><code>splice()</code> splices all arguments into a list. Non-list objects and lists
+with a S3 class are encapsulated in a list before concatenation.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>splice(...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>Objects to concatenate.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>inputs &lt;- list(arg1 = "a", arg2 = "b")
+
+# splice() concatenates the elements of inputs with arg3
+splice(inputs, arg3 = c("c1", "c2")) |&gt; str()
+list(inputs, arg3 = c("c1", "c2")) |&gt; str()
+c(inputs, arg3 = c("c1", "c2")) |&gt; str()
+</code></pre>

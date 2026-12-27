@@ -1,0 +1,58 @@
+<h2>Modify standard R colour in hcl colour space.</h2>
+<h3>Description</h3>
+
+<p>Transforms rgb to hcl, sets non-missing arguments and then backtransforms
+to rgb.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>col2hcl(colour, h = NULL, c = NULL, l = NULL, alpha = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>colour</code></td>
+<td>
+<p>character vector of colours to be modified</p>
+</td></tr>
+<tr><td><code>h</code></td>
+<td>
+<p>Hue, <code style="white-space: pre;">[0, 360]</code></p>
+</td></tr>
+<tr><td><code>c</code></td>
+<td>
+<p>Chroma, <code style="white-space: pre;">[0, 100]</code></p>
+</td></tr>
+<tr><td><code>l</code></td>
+<td>
+<p>Luminance, <code style="white-space: pre;">[0, 100]</code></p>
+</td></tr>
+<tr><td><code>alpha</code></td>
+<td>
+<p>Alpha, <code style="white-space: pre;">[0, 1]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>Other colour manipulation: 
+<code>alpha()</code>,
+<code>col_mix()</code>,
+<code>colour_manip</code>,
+<code>muted()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>reds &lt;- rep("red", 6)
+show_col(col2hcl(reds, h = seq(0, 180, length = 6)))
+show_col(col2hcl(reds, c = seq(0, 80, length = 6)))
+show_col(col2hcl(reds, l = seq(0, 100, length = 6)))
+show_col(col2hcl(reds, alpha = seq(0, 1, length = 6)))
+</code></pre>

@@ -1,0 +1,63 @@
+<h2>Internal Versions of the Foreign Function Interface</h2>
+<h3>Description</h3>
+
+<p>Internal versions of <code>.Call</code> and <code>.External</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>    .Call.graphics(.NAME, ..., PACKAGE)
+.External.graphics(.NAME, ..., PACKAGE)
+        .External2(.NAME, ..., PACKAGE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.NAME</code></td>
+<td>
+<p>a character string giving the name of a C function or
+Fortran subroutine, or an object of class
+<code>"NativeSymbolInfo"</code>, <code>"RegisteredNativeSymbol"</code>
+or <code>"NativeSymbol"</code> referring to such a name.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>arguments to be passed to the foreign function.</p>
+</td></tr>
+<tr><td><code>PACKAGE</code></td>
+<td>
+<p>see the corresponding argument of <code>.Call</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The <code>.graphics</code> versions of <code>.Call</code> and <code>.External</code>
+are used when calling code which makes low-level graphics calls.
+They take additional steps to ensure that the device driver display
+lists are updated correctly.
+</p>
+<p><code>.External2</code> is an enhanced version of <code>.External</code> which
+passes additional information in more arguments.
+</p>
+<p><code>.Call.graphics</code> is used in package <span class="pkg">grid</span> and
+<code>.External.graphics</code> and <code>.External2</code> are used in package
+<span class="pkg">graphics</span>.
+</p>
+<p>These are primitive functions.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An <span class="rlang"><b>R</b></span> object.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>.Call</code>.</p>

@@ -1,0 +1,35 @@
+<h2>Update axis/legend labels</h2>
+<h3>Description</h3>
+
+<p>Update axis/legend labels
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>update_labels(p, labels)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>p</code></td>
+<td>
+<p>plot to modify</p>
+</td></tr>
+<tr><td><code>labels</code></td>
+<td>
+<p>named list of new labels</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- ggplot(mtcars, aes(mpg, wt)) + geom_point()
+update_labels(p, list(x = "New x"))
+update_labels(p, list(x = expression(x / y ^ 2)))
+update_labels(p, list(x = "New x", y = "New Y"))
+update_labels(p, list(colour = "Fail silently"))
+</code></pre>

@@ -1,0 +1,40 @@
+<h2>Accessing a plot's facet strip labels</h2>
+<h3>Description</h3>
+
+<p>This functions retrieves labels from facet strips with the labeller applied.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_strip_labels(plot = get_last_plot())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>plot</code></td>
+<td>
+<p>A ggplot or build ggplot object.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>NULL</code> if there are no labels, otherwise a list of data.frames
+containing the labels.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Basic plot
+p &lt;- ggplot(mpg, aes(displ, hwy)) +
+  geom_point()
+
+get_strip_labels(p) # empty facets
+get_strip_labels(p + facet_wrap(year ~ cyl))
+get_strip_labels(p + facet_grid(year ~ cyl))
+</code></pre>

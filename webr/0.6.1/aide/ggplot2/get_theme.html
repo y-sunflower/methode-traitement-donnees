@@ -1,0 +1,143 @@
+<h2>Get, set, and modify the active theme</h2>
+<h3>Description</h3>
+
+<p>The current/active theme (see <code>theme()</code>) is automatically applied to every
+plot you draw. Use <code>get_theme()</code> to get the current theme, and <code>set_theme()</code> to
+completely override it. <code>update_theme()</code> and <code>replace_theme()</code> are shorthands for
+changing individual elements.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_theme()
+
+theme_get()
+
+set_theme(new = NULL)
+
+theme_set(new = NULL)
+
+update_theme(...)
+
+theme_update(...)
+
+replace_theme(...)
+
+theme_replace(...)
+
+e1 %+replace% e2
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>new</code></td>
+<td>
+<p>new theme (a list of theme elements). Sets theme to the default (<code>theme_grey()</code>) if <code>new</code> isn't supplied.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>named list of theme settings</p>
+</td></tr>
+<tr><td><code>e1</code>, <code>e2</code></td>
+<td>
+<p>Theme and element to combine</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>set_theme()</code>, <code>update_theme()</code>, and <code>replace_theme()</code>
+invisibly return the previous theme so you can easily save it, then
+later restore it.
+</p>
+
+
+<h3>Adding on to a theme</h3>
+
+<p><code>+</code> and <code style="white-space: pre;">%+replace%</code> can be used to modify elements in themes.
+</p>
+<p><code>+</code> updates the elements of e1 that differ from elements specified (not
+<code>NULL</code>) in e2. Thus this operator can be used to incrementally add or modify
+attributes of a ggplot theme.
+</p>
+<p>In contrast, <code style="white-space: pre;">%+replace%</code> replaces the entire element; any element of a
+theme not specified in e2 will not be present in the resulting theme (i.e.
+<code>NULL</code>). Thus this operator can be used to overwrite an entire theme.
+</p>
+<p><code>update_theme()</code> uses the <code>+</code> operator, so that any unspecified values in the
+theme element will default to the values they are set in the theme.
+<code>replace_theme()</code> uses <code style="white-space: pre;">%+replace%</code> to completely replace the element, so any
+unspecified values will overwrite the current value in the theme with
+<code>NULL</code>.
+</p>
+<p>In summary, the main differences between <code>set_theme()</code>, <code>update_theme()</code>,
+and <code>replace_theme()</code> are:
+</p>
+
+<ul>
+<li> <p><code>set_theme()</code> completely overrides the current theme.
+</p>
+</li>
+<li> <p><code>update_theme()</code> modifies a particular element of the current theme
+using the <code>+</code> operator.
+</p>
+</li>
+<li> <p><code>replace_theme()</code> modifies a particular element of the current theme
+using the <code style="white-space: pre;">%+replace%</code> operator.
+</p>
+</li></ul>
+
+
+
+<h3>See Also</h3>
+
+<p><code>add_gg()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- ggplot(mtcars, aes(mpg, wt)) +
+  geom_point()
+p
+
+# Use set_theme() to completely override the current theme.
+# update_theme() and replace_theme() are similar except they
+# apply directly to the current/active theme.
+# update_theme() modifies a particular element of the current theme.
+# Here we have the old theme so we can later restore it.
+# Note that the theme is applied when the plot is drawn, not
+# when it is created.
+old &lt;- set_theme(theme_bw())
+p
+
+set_theme(old)
+update_theme(panel.grid.minor = element_line(colour = "red"))
+p
+
+set_theme(old)
+replace_theme(panel.grid.minor = element_line(colour = "red"))
+p
+
+set_theme(old)
+p
+
+
+# Modifying theme objects -----------------------------------------
+# You can use + and %+replace% to modify a theme object.
+# They differ in how they deal with missing arguments in
+# the theme elements.
+
+add_el &lt;- theme_grey() +
+  theme(text = element_text(family = "Times"))
+add_el$text
+
+rep_el &lt;- theme_grey() %+replace%
+  theme(text = element_text(family = "Times"))
+rep_el$text
+
+</code></pre>

@@ -1,0 +1,83 @@
+<h2>Cartesian coordinates with fixed &quot;aspect ratio&quot;</h2>
+<h3>Description</h3>
+
+<p>A fixed scale coordinate system forces a specified ratio between the
+physical representation of data units on the axes. The ratio represents the
+number of units on the y-axis equivalent to one unit on the x-axis. The
+default, <code>ratio = 1</code>, ensures that one unit on the x-axis is the same
+length as one unit on the y-axis. Ratios higher than one make units on the
+y axis longer than units on the x-axis, and vice versa. This is similar to
+<code>MASS::eqscplot()</code>, but it works for all types of graphics.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>coord_fixed(ratio = 1, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>ratio</code></td>
+<td>
+<p>aspect ratio, expressed as <code>y / x</code>. Can be <code>NULL</code> (default) to
+not use an aspect ratio. Using <code>1</code> ensures that one unit on the x-axis
+is the same length as one unit on the y-axis. Ratios higher than one make
+units on the y-axis longer than units on the x-axis, and vice versa.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+
+<p>Arguments passed on to <code>coord_cartesian</code>
+</p>
+
+<dl>
+<dt><code>xlim,ylim</code></dt><dd><p>Limits for the x and y axes.</p>
+</dd>
+<dt><code>expand</code></dt><dd><p>If <code>TRUE</code>, the default, adds a small expansion factor to
+the limits to ensure that data and axes don't overlap. If <code>FALSE</code>,
+limits are taken exactly from the data or <code>xlim</code>/<code>ylim</code>.
+Giving a logical vector will separately control the expansion for the four
+directions (top, left, bottom and right). The <code>expand</code> argument will be
+recycled to length 4 if necessary. Alternatively, can be a named logical
+vector to control a single direction, e.g. <code>expand = c(bottom = FALSE)</code>.</p>
+</dd>
+<dt><code>default</code></dt><dd><p>Is this the default coordinate system? If <code>FALSE</code> (the default),
+then replacing this coordinate system with another one creates a message alerting
+the user that the coordinate system is being replaced. If <code>TRUE</code>, that warning
+is suppressed.</p>
+</dd>
+<dt><code>clip</code></dt><dd><p>Should drawing be clipped to the extent of the plot panel? A
+setting of <code>"on"</code> (the default) means yes, and a setting of <code>"off"</code>
+means no. In most cases, the default of <code>"on"</code> should not be changed,
+as setting <code>clip = "off"</code> can cause unexpected results. It allows
+drawing of data points anywhere on the plot, including in the plot margins. If
+limits are set via <code>xlim</code> and <code>ylim</code> and some data points fall outside those
+limits, then those data points may show up in places such as the axes, the
+legend, the plot title, or the plot margins.</p>
+</dd>
+<dt><code>reverse</code></dt><dd><p>A string giving which directions to reverse. <code>"none"</code>
+(default) keeps directions as is. <code>"x"</code> and <code>"y"</code> can be used to reverse
+their respective directions. <code>"xy"</code> can be used to reverse both
+directions.</p>
+</dd>
+</dl>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># ensures that the ranges of axes are equal to the specified ratio by
+# adjusting the plot aspect ratio
+
+p &lt;- ggplot(mtcars, aes(mpg, wt)) + geom_point()
+p + coord_fixed(ratio = 1)
+p + coord_fixed(ratio = 5)
+p + coord_fixed(ratio = 1/5)
+p + coord_fixed(xlim = c(15, 30))
+
+# Resize the plot to see that the specified aspect ratio is maintained
+</code></pre>

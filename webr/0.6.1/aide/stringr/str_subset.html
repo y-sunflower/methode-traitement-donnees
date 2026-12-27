@@ -1,0 +1,76 @@
+<h2>Find matching elements</h2>
+<h3>Description</h3>
+
+<p><code>str_subset()</code> returns all elements of <code>string</code> where there's at least
+one match to <code>pattern</code>. It's a wrapper around <code>x[str_detect(x, pattern)]</code>,
+and is equivalent to <code>grep(pattern, x, value = TRUE)</code>.
+</p>
+<p>Use <code>str_extract()</code> to find the location of the match <em>within</em> each string.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_subset(string, pattern, negate = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+<tr><td><code>negate</code></td>
+<td>
+<p>If <code>TRUE</code>, inverts the resulting boolean vector.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector, usually smaller than <code>string</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>grep()</code> with argument <code>value = TRUE</code>,
+<code>stringi::stri_subset()</code> for the underlying implementation.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruit &lt;- c("apple", "banana", "pear", "pineapple")
+str_subset(fruit, "a")
+
+str_subset(fruit, "^a")
+str_subset(fruit, "a$")
+str_subset(fruit, "b")
+str_subset(fruit, "[aeiou]")
+
+# Elements that don't match
+str_subset(fruit, "^p", negate = TRUE)
+
+# Missings never match
+str_subset(c("a", NA, "b"), ".")
+</code></pre>

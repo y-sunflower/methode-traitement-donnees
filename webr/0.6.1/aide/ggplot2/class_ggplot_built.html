@@ -1,0 +1,37 @@
+<h2>The ggplot built class</h2>
+<h3>Description</h3>
+
+<p>The ggplot built class is an intermediate class and represents a processed
+ggplot object ready for rendering. It is constructed by calling
+<code>ggplot_build()</code> on a ggplot object and is not meant to be
+instantiated directly. The class can be rendered to a gtable object by
+calling the <code>ggplot_gtable()</code> function on a ggplot built class object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>class_ggplot_built(..., data = NULL, layout = NULL, plot = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>Reserved for future expansion.</p>
+</td></tr>
+<tr><td><code>data</code></td>
+<td>
+<p>A list of plain data frames; one for each layer.</p>
+</td></tr>
+<tr><td><code>layout</code></td>
+<td>
+<p>A Layout ggproto object.</p>
+</td></tr>
+<tr><td><code>plot</code></td>
+<td>
+<p>A completed ggplot class object.</p>
+</td></tr>
+</table>

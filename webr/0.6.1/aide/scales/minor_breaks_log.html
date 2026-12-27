@@ -1,0 +1,49 @@
+<h2>Minor breaks for log-10 axes</h2>
+<h3>Description</h3>
+
+<p>This break function is designed to mark every power, multiples of 5 and/or 1
+of that power for base 10.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>minor_breaks_log(detail = NULL, smallest = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>detail</code></td>
+<td>
+<p>Any of <code>1</code>, <code>5</code> and <code>10</code> to mark multiples of
+powers, multiples of 5 of powers or just powers respectively.</p>
+</td></tr>
+<tr><td><code>smallest</code></td>
+<td>
+<p>Smallest absolute value to mark when the range includes
+negative numbers.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A function to generate minor ticks.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Standard usage with log10 scale
+demo_log10(c(1, 1e10), minor_breaks = minor_breaks_log())
+# Increasing detail over many powers
+demo_log10(c(1, 1e10), minor_breaks = minor_breaks_log(detail = 1))
+# Adjusting until where to draw minor breaks
+demo_continuous(
+  c(-1000, 1000),
+  transform = asinh_trans(),
+  minor_breaks = minor_breaks_log(smallest = 1)
+)
+</code></pre>

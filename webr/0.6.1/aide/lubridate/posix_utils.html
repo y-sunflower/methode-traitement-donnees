@@ -1,0 +1,64 @@
+<h2>Various POSIX utilities</h2>
+<h3>Description</h3>
+
+<p><code>POSIXct()</code> mirrors primitive constructors in base R (<code>double()</code>,
+<code>character()</code> etc.)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is.POSIXt(x)
+
+is.POSIXlt(x)
+
+is.POSIXct(x)
+
+POSIXct(length = 0L, tz = "UTC")
+
+NA_POSIXct_
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an R object</p>
+</td></tr>
+<tr><td><code>length</code></td>
+<td>
+<p>A non-negative number specifying the desired length. Supplying
+an argument of length other than one is an error.</p>
+</td></tr>
+<tr><td><code>tz</code></td>
+<td>
+<p>a timezone (defaults to &quot;utc&quot;)</p>
+</td></tr>
+</table>
+
+
+<h3>Format</h3>
+
+<p>An object of class <code>POSIXct</code> (inherits from <code>POSIXt</code>) of length 1.
+</p>
+
+
+<h3>Value</h3>
+
+<p>TRUE if x is a POSIXct or POSIXlt object, FALSE otherwise.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>is.instant()</code>, <code>is.timespan()</code>, <code>is.Date()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>is.POSIXt(as.Date("2009-08-03"))
+is.POSIXt(as.POSIXct("2009-08-03"))
+</code></pre>

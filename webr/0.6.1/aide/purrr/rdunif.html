@@ -1,0 +1,35 @@
+<h2>Generate random sample from a discrete uniform distribution</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>This function was deprecated in purrr 1.0.0 because it's not related to the
+core purpose of purrr.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>rdunif(n, b, a = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>n</code></td>
+<td>
+<p>Number of samples to draw.</p>
+</td></tr>
+<tr><td><code>a</code>, <code>b</code></td>
+<td>
+<p>Range of the distribution (inclusive).</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>table(rdunif(1e3, 10))
+table(rdunif(1e3, 10, -5))
+</code></pre>

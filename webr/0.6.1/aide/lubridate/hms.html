@@ -1,0 +1,68 @@
+<h2>Parse periods with <strong>h</strong>our, <strong>m</strong>inute, and <strong>s</strong>econd components</h2>
+<h3>Description</h3>
+
+<p>Transforms a character or numeric vector into a period object with the
+specified number of hours, minutes, and seconds. <code>hms()</code> recognizes all
+non-numeric characters except '-' as separators ('-' is used for negative
+<code>durations</code>). After hours, minutes and seconds have been parsed, the
+remaining input is ignored.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ms(..., quiet = FALSE, roll = FALSE)
+
+hm(..., quiet = FALSE, roll = FALSE)
+
+hms(..., quiet = FALSE, roll = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>a character vector of hour minute second triples</p>
+</td></tr>
+<tr><td><code>quiet</code></td>
+<td>
+<p>logical. If <code>TRUE</code>, function evaluates without displaying
+customary messages.</p>
+</td></tr>
+<tr><td><code>roll</code></td>
+<td>
+<p>logical. If <code>TRUE</code>, smaller units are rolled over to higher units
+if they exceed the conventional limit. For example,
+<code>hms("01:59:120", roll = TRUE)</code> produces period &quot;2H 1M 0S&quot;.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>a vector of period objects
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>hm()</code>, <code>ms()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>ms(c("09:10", "09:02", "1:10"))
+ms("7 6")
+ms("6,5")
+hm(c("09:10", "09:02", "1:10"))
+hm("7 6")
+hm("6,5")
+
+x &lt;- c("09:10:01", "09:10:02", "09:10:03")
+hms(x)
+
+hms("7 6 5", "3:23:::2", "2 : 23 : 33", "Finished in 9 hours, 20 min and 4 seconds")
+</code></pre>

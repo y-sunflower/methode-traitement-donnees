@@ -1,0 +1,333 @@
+<h2>Continuous and binned colour scales</h2>
+<h3>Description</h3>
+
+<p>The scales <code>scale_colour_continuous()</code> and <code>scale_fill_continuous()</code> are
+the default colour scales ggplot2 uses when continuous data values are
+mapped onto the <code>colour</code> or <code>fill</code> aesthetics, respectively. The scales
+<code>scale_colour_binned()</code> and <code>scale_fill_binned()</code> are equivalent scale
+functions that assign discrete color bins to the continuous values
+instead of using a continuous color spectrum.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>scale_colour_continuous(
+  ...,
+  palette = NULL,
+  aesthetics = "colour",
+  guide = "colourbar",
+  na.value = "grey50",
+  type = getOption("ggplot2.continuous.colour")
+)
+
+scale_fill_continuous(
+  ...,
+  palette = NULL,
+  aesthetics = "fill",
+  guide = "colourbar",
+  na.value = "grey50",
+  type = getOption("ggplot2.continuous.fill")
+)
+
+scale_colour_binned(
+  ...,
+  palette = NULL,
+  aesthetics = "colour",
+  guide = "coloursteps",
+  na.value = "grey50",
+  type = getOption("ggplot2.binned.colour")
+)
+
+scale_fill_binned(
+  ...,
+  palette = NULL,
+  aesthetics = "fill",
+  guide = "coloursteps",
+  na.value = "grey50",
+  type = getOption("ggplot2.binned.fill")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+
+<p>Arguments passed on to <code>continuous_scale</code>, <code>binned_scale</code>
+</p>
+
+<dl>
+<dt><code>name</code></dt><dd><p>The name of the scale. Used as the axis or legend title. If
+<code>waiver()</code>, the default, the name of the scale is taken from the first
+mapping used for that aesthetic. If <code>NULL</code>, the legend title will be
+omitted.</p>
+</dd>
+<dt><code>breaks</code></dt><dd><p>One of:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> for no breaks
+</p>
+</li>
+<li> <p><code>waiver()</code> for the default breaks computed by the
+transformation object
+</p>
+</li>
+<li><p> A numeric vector of positions
+</p>
+</li>
+<li><p> A function that takes the limits as input and returns breaks
+as output (e.g., a function returned by <code>scales::extended_breaks()</code>).
+Note that for position scales, limits are provided after scale expansion.
+Also accepts rlang lambda function notation.
+</p>
+</li></ul>
+</dd>
+<dt><code>n.breaks</code></dt><dd><p>An integer guiding the number of major breaks. The algorithm
+may choose a slightly different number to ensure nice break labels. Will
+only have an effect if <code>breaks = waiver()</code>. Use <code>NULL</code> to use the default
+number of breaks given by the transformation.</p>
+</dd>
+<dt><code>labels</code></dt><dd><p>One of the options below. Please note that when <code>labels</code> is a
+vector, it is highly recommended to also set the <code>breaks</code> argument as a
+vector to protect against unintended mismatches.
+</p>
+
+<ul>
+<li> <p><code>NULL</code> for no labels
+</p>
+</li>
+<li> <p><code>waiver()</code> for the default labels computed by the
+transformation object
+</p>
+</li>
+<li><p> A character vector giving labels (must be same length as <code>breaks</code>)
+</p>
+</li>
+<li><p> An expression vector (must be the same length as breaks). See ?plotmath for details.
+</p>
+</li>
+<li><p> A function that takes the breaks as input and returns labels
+as output. Also accepts rlang lambda function
+notation.
+</p>
+</li></ul>
+</dd>
+<dt><code>limits</code></dt><dd><p>One of:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> to use the default scale range
+</p>
+</li>
+<li><p> A numeric vector of length two providing limits of the scale.
+Use <code>NA</code> to refer to the existing minimum or maximum
+</p>
+</li>
+<li><p> A function that accepts the existing (automatic) limits and returns
+new limits. Also accepts rlang lambda function
+notation.
+Note that setting limits on positional scales will <strong>remove</strong> data outside of the limits.
+If the purpose is to zoom, use the limit argument in the coordinate system
+(see <code>coord_cartesian()</code>).
+</p>
+</li></ul>
+</dd>
+<dt><code>rescaler</code></dt><dd><p>A function used to scale the input values to the
+range [0, 1]. This is always <code>scales::rescale()</code>, except for
+diverging and n colour gradients (i.e., <code>scale_colour_gradient2()</code>,
+<code>scale_colour_gradientn()</code>). The <code>rescaler</code> is ignored by position
+scales, which always use <code>scales::rescale()</code>. Also accepts rlang
+lambda function notation.</p>
+</dd>
+<dt><code>oob</code></dt><dd><p>One of:
+</p>
+
+<ul>
+<li><p> Function that handles limits outside of the scale limits
+(out of bounds). Also accepts rlang lambda
+function notation.
+</p>
+</li>
+<li><p> The default (<code>scales::censor()</code>) replaces out of
+bounds values with <code>NA</code>.
+</p>
+</li>
+<li> <p><code>scales::squish()</code> for squishing out of bounds values into range.
+</p>
+</li>
+<li> <p><code>scales::squish_infinite()</code> for squishing infinite values into range.
+</p>
+</li></ul>
+</dd>
+<dt><code>transform</code></dt><dd><p>For continuous scales, the name of a transformation object
+or the object itself. Built-in transformations include &quot;asn&quot;, &quot;atanh&quot;,
+&quot;boxcox&quot;, &quot;date&quot;, &quot;exp&quot;, &quot;hms&quot;, &quot;identity&quot;, &quot;log&quot;, &quot;log10&quot;, &quot;log1p&quot;, &quot;log2&quot;,
+&quot;logit&quot;, &quot;modulus&quot;, &quot;probability&quot;, &quot;probit&quot;, &quot;pseudo_log&quot;, &quot;reciprocal&quot;,
+&quot;reverse&quot;, &quot;sqrt&quot; and &quot;time&quot;.
+</p>
+<p>A transformation object bundles together a transform, its inverse,
+and methods for generating breaks and labels. Transformation objects
+are defined in the scales package, and are called <code style="white-space: pre;">transform_&lt;name&gt;</code>. If
+transformations require arguments, you can call them from the scales
+package, e.g. <code>scales::transform_boxcox(p = 2)</code>.
+You can create your own transformation with <code>scales::new_transform()</code>.</p>
+</dd>
+<dt><code>position</code></dt><dd><p>For position scales, The position of the axis.
+<code>left</code> or <code>right</code> for y axes, <code>top</code> or <code>bottom</code> for x axes.</p>
+</dd>
+<dt><code>call</code></dt><dd><p>The <code>call</code> used to construct the scale for reporting messages.</p>
+</dd>
+<dt><code>super</code></dt><dd><p>The super class to use for the constructed scale</p>
+</dd>
+<dt><code>nice.breaks</code></dt><dd><p>Logical. Should breaks be attempted placed at nice values
+instead of exactly evenly spaced between the limits. If <code>TRUE</code> (default)
+the scale will ask the transformation object to create breaks, and this
+may result in a different number of breaks than requested. Ignored if
+breaks are given explicitly.</p>
+</dd>
+<dt><code>right</code></dt><dd><p>Should the intervals be closed on the right (<code>TRUE</code>, default) or
+should the intervals be closed on the left (<code>FALSE</code>)? 'Closed on the right'
+means that values at break positions are part of the lower bin (open on the
+left), whereas they are part of the upper bin when intervals are closed on
+the left (open on the right).</p>
+</dd>
+<dt><code>show.limits</code></dt><dd><p>should the limits of the scale appear as ticks</p>
+</dd>
+</dl>
+</td></tr>
+<tr><td><code>palette</code></td>
+<td>
+<p>One of the following:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> for the default palette stored in the theme.
+</p>
+</li>
+<li><p> a character vector of colours.
+</p>
+</li>
+<li><p> a single string naming a palette.
+</p>
+</li>
+<li><p> a palette function that when called with a numeric vector with values
+between 0 and 1 returns the corresponding output values.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>aesthetics</code></td>
+<td>
+<p>The names of the aesthetics that this scale works with.</p>
+</td></tr>
+<tr><td><code>guide</code></td>
+<td>
+<p>A function used to create a guide or its name. See
+<code>guides()</code> for more information.</p>
+</td></tr>
+<tr><td><code>na.value</code></td>
+<td>
+<p>Missing values will be replaced with this value.</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a> The preferred mechanism for
+setting the default palette is by using the theme. For example:
+<code>theme(palette.colour.discrete = "viridis")</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>: The mechanism of setting defaults via
+<code>options()</code> is superseded by theme settings. The preferred method to change
+the default palette of scales is via the theme, for example:
+<code>theme(palette.colour.continuous = scales::pal_viridis())</code>. The
+<code>ggplot2.continuous.colour</code> and <code>ggplot2.continuous.fill</code> options could be
+used to set default continuous scales and <code>ggplot2.binned.colour</code> and
+<code>ggplot2.binned.fill</code> options to set default binned scales.
+</p>
+<p>These scale functions are meant to provide simple defaults. If
+you want to manually set the colors of a scale, consider using
+<code>scale_colour_gradient()</code> or <code>scale_colour_steps()</code>.
+</p>
+
+
+<h3>Color Blindness</h3>
+
+<p>Many color palettes derived from RGB combinations (like the &quot;rainbow&quot; color
+palette) are not suitable to support all viewers, especially those with
+color vision deficiencies. Using <code>viridis</code> type, which is perceptually
+uniform in both colour and black-and-white display is an easy option to
+ensure good perceptive properties of your visualizations.
+The colorspace package offers functionalities
+</p>
+
+<ul>
+<li><p> to generate color palettes with good perceptive properties,
+</p>
+</li>
+<li><p> to analyse a given color palette, like emulating color blindness,
+</p>
+</li>
+<li><p> and to modify a given color palette for better perceptivity.
+</p>
+</li></ul>
+
+<p>For more information on color vision deficiencies and suitable color choices
+see the <a href="https://arxiv.org/abs/1903.06490" target="_blank" rel="noreferrer">paper on the colorspace package</a>
+and references therein.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>continuous_scale()</code> and <code>binned_scale()</code>
+</p>
+<p>The documentation on colour aesthetics.
+</p>
+<p>The <a href="https://ggplot2-book.org/scales-colour#sec-colour-continuous" target="_blank" rel="noreferrer">continuous colour scales section</a> of the online ggplot2 book.
+</p>
+<p>Other colour scales: 
+<code>scale_alpha()</code>,
+<code>scale_colour_brewer()</code>,
+<code>scale_colour_discrete()</code>,
+<code>scale_colour_gradient()</code>,
+<code>scale_colour_grey()</code>,
+<code>scale_colour_hue()</code>,
+<code>scale_colour_identity()</code>,
+<code>scale_colour_manual()</code>,
+<code>scale_colour_steps()</code>,
+<code>scale_colour_viridis_d()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mpg, aes(displ, hwy, colour = cty)) +
+  geom_point()
+
+# You can use the scale to give a palette directly
+p + scale_colour_continuous(palette = c("#FEE0D2", "#FC9272", "#DE2D26"))
+
+# The default colours are encoded into the theme
+p + theme(palette.colour.continuous = c("#DEEBF7", "#9ECAE1", "#3182BD"))
+
+# You can globally set default colour palette via the theme
+old &lt;- update_theme(palette.colour.continuous = c("#E5F5E0", "#A1D99B", "#31A354"))
+
+# Plot now shows new global default
+p
+
+# The default binned colour scale uses the continuous palette
+p + scale_colour_binned() +
+  theme(palette.colour.continuous = c("#EFEDF5", "#BCBDDC", "#756BB1"))
+
+# Restoring the previous theme
+theme_set(old)
+</code></pre>

@@ -1,0 +1,103 @@
+<h2>Solve an Upper or Lower Triangular System</h2>
+<h3>Description</h3>
+
+<p>Solves a triangular system of linear equations.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>   backsolve(r, x, k = ncol(r), upper.tri = TRUE,
+             transpose = FALSE)
+forwardsolve(l, x, k = ncol(l), upper.tri = FALSE,
+             transpose = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>r</code>, <code>l</code></td>
+<td>
+<p>an upper (or lower) triangular matrix giving the
+coefficients for the system to be solved.  Values below (above)
+the diagonal are ignored.</p>
+</td></tr>
+<tr><td><code>x</code></td>
+<td>
+<p>a matrix whose columns give the right-hand sides for
+the equations.</p>
+</td></tr>
+<tr><td><code>k</code></td>
+<td>
+<p>the number of columns of <code>r</code> and rows of <code>x</code> to use.</p>
+</td></tr>
+<tr><td><code>upper.tri</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), the <em>upper</em>
+<em>tri</em>angular part of <code>r</code> is used.  Otherwise, the lower one.</p>
+</td></tr>
+<tr><td><code>transpose</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, solve <code class="reqn">r' * y = x</code> for
+<code class="reqn">y</code>, i.e., <code>t(r) %*% y == x</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Solves a system of linear equations where the coefficient matrix is
+upper (or &lsquo;right&rsquo;, &lsquo;R&rsquo;) or lower (&lsquo;left&rsquo;,
+&lsquo;L&rsquo;) triangular.
+</p>
+<p><code>x &lt;- backsolve   (R, b)</code> solves <code class="reqn">R x = b</code>, and<br>
+<code>x &lt;- forwardsolve(L, b)</code> solves <code class="reqn">L x = b</code>, respectively.
+</p>
+<p>The <code>r</code>/<code>l</code> must have at least <code>k</code> rows and columns,
+and <code>x</code> must have at least <code>k</code> rows.
+</p>
+<p>This is a wrapper for the level-3 BLAS routine <code>dtrsm</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The solution of the triangular system.  The result will be a vector if
+<code>x</code> is a vector and a matrix if <code>x</code> is a matrix.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Dongarra JJ, Bunch JR, Moler CB, Stewart GW (1979).
+<em>LINPACK Users' Guide</em>,  series Other Titles in Applied Mathematics.
+Society for Industrial and Applied Mathematics.
+ISBN 9780898711721.
+<a href="https://doi.org/10.1137/1.9781611971811" target="_blank" rel="noreferrer">doi:10.1137/1.9781611971811</a>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>chol</code>,
+<code>qr</code>,
+<code>solve</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## upper triangular matrix 'r':
+r &lt;- rbind(c(1,2,3),
+           c(0,1,1),
+           c(0,0,2))
+( y &lt;- backsolve(r, x &lt;- c(8,4,2)) ) # -1 3 1
+r %*% y # == x = (8,4,2)
+backsolve(r, x, transpose = TRUE) # 8 -12 -5
+</code></pre>

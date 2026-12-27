@@ -1,0 +1,37 @@
+<h2>Specify the encoding of a string</h2>
+<h3>Description</h3>
+
+<p>This is a convenient way to override the current encoding of a string.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_conv(string, encoding)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>encoding</code></td>
+<td>
+<p>Name of encoding. See <code>stringi::stri_enc_list()</code>
+for a complete list.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Example from encoding?stringi::stringi
+x &lt;- rawToChar(as.raw(177))
+x
+str_conv(x, "ISO-8859-2") # Polish "a with ogonek"
+str_conv(x, "ISO-8859-1") # Plus-minus
+</code></pre>

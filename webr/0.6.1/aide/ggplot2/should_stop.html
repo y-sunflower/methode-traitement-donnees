@@ -1,0 +1,28 @@
+<h2>Used in examples to illustrate when errors should occur.</h2>
+<h3>Description</h3>
+
+<p>Used in examples to illustrate when errors should occur.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>should_stop(expr)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>expr</code></td>
+<td>
+<p>code to evaluate.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>should_stop(stop("Hi!"))
+should_stop(should_stop("Hi!"))
+</code></pre>

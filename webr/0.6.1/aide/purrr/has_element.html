@@ -1,0 +1,33 @@
+<h2>Does a list contain an object?</h2>
+<h3>Description</h3>
+
+<p>Does a list contain an object?
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>has_element(.x, .y)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code></td>
+<td>
+<p>A list or atomic vector.</p>
+</td></tr>
+<tr><td><code>.y</code></td>
+<td>
+<p>Object to test for</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- list(1:10, 5, 9.9)
+x |&gt; has_element(1:10)
+x |&gt; has_element(3)
+</code></pre>

@@ -1,0 +1,39 @@
+<h2>Guide constructor</h2>
+<h3>Description</h3>
+
+<p>A constructor function for guides, which performs some standard compatibility
+checks between the guide and provided arguments.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>new_guide(..., available_aes = "any", super)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>Named arguments that match the parameters of <code>super$params</code> or
+the theme elements in <code>super$elements</code>.</p>
+</td></tr>
+<tr><td><code>available_aes</code></td>
+<td>
+<p>A vector of character strings listing the aesthetics
+for which the guide can be drawn.</p>
+</td></tr>
+<tr><td><code>super</code></td>
+<td>
+<p>The super class to use for the constructed guide. Should be a
+Guide class object.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A <code>Guide</code> ggproto object.
+</p>

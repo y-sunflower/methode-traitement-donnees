@@ -1,0 +1,66 @@
+<h2>Resolve and get geom defaults</h2>
+<h3>Description</h3>
+
+<p>Resolve and get geom defaults
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_geom_defaults(geom, theme = theme_get())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>geom</code></td>
+<td>
+<p>Some definition of a geom:
+</p>
+
+<ul>
+<li><p> A <code>function</code> that creates a layer, e.g. <code>geom_path()</code>.
+</p>
+</li>
+<li><p> A layer created by such function
+</p>
+</li>
+<li><p> A string naming a geom class in snake case without the <code>geom_</code>-prefix,
+e.g. <code>"contour_filled"</code>.
+</p>
+</li>
+<li><p> A geom class object.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>theme</code></td>
+<td>
+<p>A <code>theme</code> object. Defaults to the current global theme.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list of aesthetics
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Using a function
+get_geom_defaults(geom_raster)
+
+# Using a layer includes static aesthetics as default
+get_geom_defaults(geom_tile(fill = "white"))
+
+# Using a class name
+get_geom_defaults("density_2d")
+
+# Using a class
+get_geom_defaults(GeomPoint)
+
+# Changed theme
+get_geom_defaults("point", theme(geom = element_geom(ink = "purple")))
+</code></pre>

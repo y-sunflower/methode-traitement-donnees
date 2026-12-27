@@ -1,0 +1,73 @@
+<h2>Get an S3 Method</h2>
+<h3>Description</h3>
+
+<p>Get a method for an S3 generic, possibly from a namespace or the
+generic's registry.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>getS3method(f, class, optional = FALSE, envir = parent.frame())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>f</code></td>
+<td>
+<p>a character string giving the name of the generic.</p>
+</td></tr>
+<tr><td><code>class</code></td>
+<td>
+<p>a character string giving the name of the class.</p>
+</td></tr>
+<tr><td><code>optional</code></td>
+<td>
+<p>logical: should failure to find the generic or a
+method be allowed?</p>
+</td></tr>
+<tr><td><code>envir</code></td>
+<td>
+<p>the <code>environment</code> in which the method and its
+generic are searched first.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>S3 methods may be hidden in namespaces, and will not
+then be found by <code>get</code>: this function can retrieve
+such functions, primarily for debugging purposes.
+</p>
+<p>Further, S3 methods can be registered on the generic when a namespace
+is loaded, and the registered method will be used if none is visible
+(using namespace scoping rules).
+</p>
+<p>It is possible that which S3 method will be used may depend on where
+the generic <code>f</code> is called from: <code>getS3method</code> returns the
+method found if <code>f</code> were called from the same environment.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The function found, or <code>NULL</code> if no function is found and
+<code>optional = TRUE</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>methods</code>, <code>get</code>, <code>getAnywhere</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(stats)
+exists("predict.ppr") # false
+getS3method("predict", "ppr")
+</code></pre>

@@ -1,0 +1,72 @@
+<h2>Rescale continuous vector to have specified minimum and maximum</h2>
+<h3>Description</h3>
+
+<p>Rescale continuous vector to have specified minimum and maximum
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>rescale(x, to, from, ...)
+
+## S3 method for class 'numeric'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'dist'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'logical'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'POSIXt'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'Date'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'integer64'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE), ...)
+
+## S3 method for class 'difftime'
+rescale(x, to = c(0, 1), from = range(x, na.rm = TRUE, finite = TRUE), ...)
+
+## S3 method for class 'AsIs'
+rescale(x, to, from, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>continuous vector of values to manipulate.</p>
+</td></tr>
+<tr><td><code>to</code></td>
+<td>
+<p>output range (numeric vector of length two)</p>
+</td></tr>
+<tr><td><code>from</code></td>
+<td>
+<p>input range (vector of length two).  If not given, is
+calculated from the range of <code>x</code></p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>other arguments passed on to methods</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Objects of class <code style="white-space: pre;">&lt;AsIs&gt;</code> are returned unaltered.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>rescale(1:100)
+rescale(runif(50))
+rescale(1)
+</code></pre>

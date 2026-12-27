@@ -1,0 +1,97 @@
+<h2>Label numbers with scientific notation (e.g. 1e05, 1.5e-02)</h2>
+<h3>Description</h3>
+
+<p>Label numbers with scientific notation (e.g. 1e05, 1.5e-02)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>label_scientific(
+  digits = 3,
+  scale = 1,
+  prefix = "",
+  suffix = "",
+  decimal.mark = NULL,
+  trim = TRUE,
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>digits</code></td>
+<td>
+<p>Number of digits to show before exponent.</p>
+</td></tr>
+<tr><td><code>scale</code></td>
+<td>
+<p>A scaling factor: <code>x</code> will be multiplied by <code>scale</code> before
+formatting. This is useful if the underlying data is very small or very
+large.</p>
+</td></tr>
+<tr><td><code>prefix</code>, <code>suffix</code></td>
+<td>
+<p>Symbols to display before and after value.</p>
+</td></tr>
+<tr><td><code>decimal.mark</code></td>
+<td>
+<p>The character to be used to indicate the numeric
+decimal point.  The default (<code>NULL</code>) retrieves the setting from the
+number options.</p>
+</td></tr>
+<tr><td><code>trim</code></td>
+<td>
+<p>Logical, if <code>FALSE</code>, values are right-justified to a common
+width (see <code>base::format()</code>).</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Other arguments passed on to <code>base::format()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>All <code>label_()</code> functions return a &quot;labelling&quot; function, i.e. a function that
+takes a vector <code>x</code> and returns a character vector of <code>length(x)</code> giving a
+label for each input value.
+</p>
+<p>Labelling functions are designed to be used with the <code>labels</code> argument of
+ggplot2 scales. The examples demonstrate their use with x scales, but
+they work similarly for all scales, including those that generate legends
+rather than axes.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other labels for continuous scales: 
+<code>label_bytes()</code>,
+<code>label_currency()</code>,
+<code>label_glue()</code>,
+<code>label_number_auto()</code>,
+<code>label_number_si()</code>,
+<code>label_ordinal()</code>,
+<code>label_parse()</code>,
+<code>label_percent()</code>,
+<code>label_pvalue()</code>
+</p>
+<p>Other labels for log scales: 
+<code>label_bytes()</code>,
+<code>label_log()</code>,
+<code>label_number_si()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>demo_continuous(c(1, 10))
+demo_continuous(c(1, 10), labels = label_scientific())
+demo_continuous(c(1, 10), labels = label_scientific(digits = 3))
+
+demo_log10(c(1, 1e9))
+</code></pre>

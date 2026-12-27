@@ -1,0 +1,108 @@
+<h2>Replace matches with new text</h2>
+<h3>Description</h3>
+
+<p><code>str_replace()</code> replaces the first match; <code>str_replace_all()</code> replaces
+all matches.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_replace(string, pattern, replacement)
+
+str_replace_all(string, pattern, replacement)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described
+in stringi::about_search_regex. Control options with
+<code>regex()</code>.
+</p>
+<p>For <code>str_replace_all()</code> this can also be a named vector
+(<code>c(pattern1 = replacement1)</code>), in order to perform multiple replacements
+in each element of <code>string</code>.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+<tr><td><code>replacement</code></td>
+<td>
+<p>The replacement value, usually a single string,
+but it can be the a vector the same length as <code>string</code> or <code>pattern</code>.
+References of the form <code style="white-space: pre;">\1</code>, <code style="white-space: pre;">\2</code>, etc will be replaced with
+the contents of the respective matched group (created by <code style="white-space: pre;">()</code>).
+</p>
+<p>Alternatively, supply a function (or formula): it will be passed a single
+character vector and should return a character vector of the same length.
+</p>
+<p>To replace the complete string with <code>NA</code>, use
+<code>replacement = NA_character_</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector the same length as
+<code>string</code>/<code>pattern</code>/<code>replacement</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>str_replace_na()</code> to turn missing values into &quot;NA&quot;;
+<code>stringi::stri_replace()</code> for the underlying implementation.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruits &lt;- c("one apple", "two pears", "three bananas")
+str_replace(fruits, "[aeiou]", "-")
+str_replace_all(fruits, "[aeiou]", "-")
+str_replace_all(fruits, "[aeiou]", toupper)
+str_replace_all(fruits, "b", NA_character_)
+
+str_replace(fruits, "([aeiou])", "")
+str_replace(fruits, "([aeiou])", "\\1\\1")
+
+# Note that str_replace() is vectorised along text, pattern, and replacement
+str_replace(fruits, "[aeiou]", c("1", "2", "3"))
+str_replace(fruits, c("a", "e", "i"), "-")
+
+# If you want to apply multiple patterns and replacements to the same
+# string, pass a named vector to pattern.
+fruits %&gt;%
+  str_c(collapse = "---") %&gt;%
+  str_replace_all(c("one" = "1", "two" = "2", "three" = "3"))
+
+# Use a function for more sophisticated replacement. This example
+# replaces colour names with their hex values.
+colours &lt;- str_c("\\b", colors(), "\\b", collapse="|")
+col2hex &lt;- function(col) {
+  rgb &lt;- col2rgb(col)
+  rgb(rgb["red", ], rgb["green", ], rgb["blue", ], maxColorValue = 255)
+}
+
+x &lt;- c(
+  "Roses are red, violets are blue",
+  "My favourite colour is green"
+)
+str_replace_all(x, colours, col2hex)
+</code></pre>

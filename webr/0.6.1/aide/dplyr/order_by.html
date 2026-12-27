@@ -1,0 +1,53 @@
+<h2>A helper function for ordering window function output</h2>
+<h3>Description</h3>
+
+<p>This function makes it possible to control the ordering of window functions
+in R that don't have a specific ordering parameter. When translated to SQL
+it will modify the order clause of the OVER function.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>order_by(order_by, call)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>order_by</code></td>
+<td>
+<p>a vector to order_by</p>
+</td></tr>
+<tr><td><code>call</code></td>
+<td>
+<p>a function call to a window function, where the first argument
+is the vector being operated on</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This function works by changing the <code>call</code> to instead call
+<code>with_order()</code> with the appropriate arguments.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>order_by(10:1, cumsum(1:10))
+x &lt;- 10:1
+y &lt;- 1:10
+order_by(x, cumsum(y))
+
+df &lt;- data.frame(year = 2000:2005, value = (0:5) ^ 2)
+scrambled &lt;- df[sample(nrow(df)), ]
+
+wrong &lt;- mutate(scrambled, running = cumsum(value))
+arrange(wrong, year)
+
+right &lt;- mutate(scrambled, running = order_by(year, cumsum(value)))
+arrange(right, year)
+</code></pre>

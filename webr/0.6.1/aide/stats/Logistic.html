@@ -1,0 +1,138 @@
+<h2>The Logistic Distribution</h2>
+<h3>Description</h3>
+
+<p>Density, distribution function, quantile function and random
+generation for the logistic distribution with parameters
+<code>location</code> and <code>scale</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dlogis(x, location = 0, scale = 1, log = FALSE)
+plogis(q, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)
+qlogis(p, location = 0, scale = 1, lower.tail = TRUE, log.p = FALSE)
+rlogis(n, location = 0, scale = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>n</code></td>
+<td>
+<p>number of observations. If <code>length(n) &gt; 1</code>, the length
+is taken to be the number required.</p>
+</td></tr>
+<tr><td><code>location</code>, <code>scale</code></td>
+<td>
+<p>location and scale parameters.</p>
+</td></tr>
+<tr><td><code>log</code>, <code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities/densities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X \le x]</code>, otherwise, <code class="reqn">P[X &gt; x]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>location</code> or <code>scale</code> are omitted, they assume the
+default values of <code>0</code> and <code>1</code> respectively.
+</p>
+<p>The logistic distribution with <code>location</code> <code class="reqn">= \mu</code> and
+<code>scale</code> <code class="reqn">= \sigma</code> has distribution function
+</p>
+<p style="text-align: center;"><code class="reqn">
+    F(x) = \frac{1}{1 + e^{-(x-\mu)/\sigma}}%
+  </code>
+</p>
+<p>  and density
+</p>
+<p style="text-align: center;"><code class="reqn">
+    f(x)= \frac{1}{\sigma}\frac{e^{(x-\mu)/\sigma}}{(1 + e^{(x-\mu)/\sigma})^2}%
+  </code>
+</p>
+
+<p>It is a long-tailed distribution with mean <code class="reqn">\mu</code> and variance
+<code class="reqn">\pi^2/3 \sigma^2</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>dlogis</code> gives the density,
+<code>plogis</code> is the cumulative distribution function, and
+<code>qlogis</code> is the quantile function of the logistic distribution.
+<code>rlogis</code> generates random deviates.
+</p>
+<p>The length of the result is determined by <code>n</code> for
+<code>rlogis</code>, and is the maximum of the lengths of the
+numerical arguments for the other functions.
+</p>
+<p>The numerical arguments other than <code>n</code> are recycled to the
+length of the result.  Only the first elements of the logical
+arguments are used.
+</p>
+
+
+<h3>Note</h3>
+
+<p><code>qlogis(p)</code> is the same as the well known &lsquo;<em>logit</em>&rsquo;
+function, <code class="reqn">logit(p) = \log p/(1-p)</code>,
+and <code>plogis(x)</code> has consequently been called the &lsquo;inverse logit&rsquo;.
+</p>
+<p>The distribution function is a rescaled hyperbolic tangent,
+<code>plogis(x) == (1+ tanh(x/2))/2</code>, and it is called a
+<em>sigmoid function</em> in contexts such as neural networks.
+</p>
+
+
+<h3>Source</h3>
+
+<p><code>[dpq]logis</code> are calculated directly from the definitions.
+</p>
+<p><code>rlogis</code> uses inversion.
+</p>
+
+
+<h3>References</h3>
+
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p><p>
+<span></span>Johnson NL, Kotz S, Balakrishnan N (1995).
+<em>Continuous Univariate Distributions</em>, volume 2.
+Wiley, New York.
+ISBN 978-0-471-58494-0.<br> Chapter 23.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Distributions for other standard distributions.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>var(rlogis(4000, 0, scale = 5))  # approximately (+/- 3)
+pi^2/3 * 5^2
+</code></pre>

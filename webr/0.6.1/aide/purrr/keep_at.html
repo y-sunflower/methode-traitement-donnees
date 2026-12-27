@@ -1,0 +1,54 @@
+<h2>Keep/discard elements based on their name/position</h2>
+<h3>Description</h3>
+
+<p><code>keep_at()</code> and <code>discard_at()</code> are similar to <code>[</code> or <code>dplyr::select()</code>: they
+return the same type of data structure as the input, but only containing
+the requested elements. (If you're looking for a function similar to
+<code>[[</code> see <code>pluck()</code>/<code>chuck()</code>).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>keep_at(x, at)
+
+discard_at(x, at)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A list or atomic vector.</p>
+</td></tr>
+<tr><td><code>at</code></td>
+<td>
+<p>A logical, integer, or character vector giving the elements
+to select. Alternatively, a function that takes a vector of names,
+and returns a logical, integer, or character vector of elements to select.
+</p>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>: if the tidyselect package is
+installed, you can use <code>vars()</code> and tidyselect helpers to select
+elements.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>keep()</code>/<code>discard()</code> to keep/discard elements by value.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- c(a = 1, b = 2, cat = 10, dog = 15, elephant = 5, e = 10)
+x |&gt; keep_at(letters)
+x |&gt; discard_at(letters)
+
+# Can also use a function
+x |&gt; keep_at(\(x) nchar(x) == 3)
+x |&gt; discard_at(\(x) nchar(x) == 3)
+</code></pre>

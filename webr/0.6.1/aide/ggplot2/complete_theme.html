@@ -1,0 +1,42 @@
+<h2>Complete a theme</h2>
+<h3>Description</h3>
+
+<p>This function takes a theme and completes it so that it can be used
+downstream to render theme elements. Missing elements are filled in and
+every item is validated to the specifications of the element tree.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>complete_theme(theme = NULL, default = theme_get())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>theme</code></td>
+<td>
+<p>An incomplete theme object to complete, or <code>NULL</code>
+to complete the default theme.</p>
+</td></tr>
+<tr><td><code>default</code></td>
+<td>
+<p>A complete theme to fill in missing pieces.
+Defaults to the global theme settings.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A theme object.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>my_theme &lt;- theme(line = element_line(colour = "red"))
+complete_theme(my_theme)
+</code></pre>

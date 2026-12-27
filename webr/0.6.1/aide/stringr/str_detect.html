@@ -1,0 +1,74 @@
+<h2>Detect the presence/absence of a match</h2>
+<h3>Description</h3>
+
+<p><code>str_detect()</code> returns a logical vector with <code>TRUE</code> for each element of
+<code>string</code> that matches <code>pattern</code> and <code>FALSE</code> otherwise. It's equivalent to
+<code>grepl(pattern, string)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_detect(string, pattern, negate = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+<tr><td><code>negate</code></td>
+<td>
+<p>If <code>TRUE</code>, inverts the resulting boolean vector.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A logical vector the same length as <code>string</code>/<code>pattern</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>stringi::stri_detect()</code> which this function wraps,
+<code>str_subset()</code> for a convenient wrapper around
+<code>x[str_detect(x, pattern)]</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruit &lt;- c("apple", "banana", "pear", "pineapple")
+str_detect(fruit, "a")
+str_detect(fruit, "^a")
+str_detect(fruit, "a$")
+str_detect(fruit, "b")
+str_detect(fruit, "[aeiou]")
+
+# Also vectorised over pattern
+str_detect("aecfg", letters)
+
+# Returns TRUE if the pattern do NOT match
+str_detect(fruit, "^p", negate = TRUE)
+</code></pre>

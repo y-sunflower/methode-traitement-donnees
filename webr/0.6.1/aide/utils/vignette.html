@@ -1,0 +1,121 @@
+<h2>View or List Package Vignettes or Edit their R Code Files</h2>
+<h3>Description</h3>
+
+<p>View a specific package vignette or its <span class="rlang"><b>R</b></span> code file,
+or list the available ones.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>vignette(topic, package = NULL, lib.loc = NULL, all = TRUE)
+
+## S3 method for class 'vignette'
+print(x, ...)
+## S3 method for class 'vignette'
+edit(name, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>topic</code></td>
+<td>
+<p>a character string giving the (base) name of the vignette
+to view, or an (unevaluated) expression of the form <code>package::topic</code>.
+If omitted, all vignettes from all installed packages are listed.</p>
+</td></tr>
+<tr><td><code>package</code></td>
+<td>
+<p>a character vector with the names of packages to
+search through, or <code>NULL</code> in which case &lsquo;all&rsquo; packages (as
+defined by argument <code>all</code>) are searched.</p>
+</td></tr>
+<tr><td><code>lib.loc</code></td>
+<td>
+<p>a character vector of directory names of <span class="rlang"><b>R</b></span> libraries,
+or <code>NULL</code>.  The default value of <code>NULL</code> corresponds to all
+libraries currently known.</p>
+</td></tr>
+<tr><td><code>all</code></td>
+<td>
+<p>logical; if <code>TRUE</code> search all available packages in
+the library trees specified by <code>lib.loc</code>, and if <code>FALSE</code>,
+search only attached packages.</p>
+</td></tr>
+<tr><td><code>x</code>, <code>name</code></td>
+<td>
+<p>object of class <code>vignette</code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>ignored by the <code>print</code> method, passed on to
+<code>file.edit</code> by the <code>edit</code> method.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Function <code>vignette</code> returns an object of the same class, the
+print method opens a viewer for it.
+</p>
+<p>On Unix-alikes,
+the program specified by the <code>pdfviewer</code> option is used for
+viewing PDF versions of vignettes.
+</p>
+<p>If several vignettes have PDF/HTML versions with base name identical
+to <code>topic</code>, the first one found is used.
+</p>
+<p>If no topics are given, all available vignettes are listed.  The
+corresponding information is returned in an object of class
+<code>"packageIQR"</code>.
+</p>
+
+
+
+
+
+
+
+
+<h3>See Also</h3>
+
+<p><code>browseVignettes</code> for an HTML-based vignette browser;
+<code>RShowDoc("<var>basename</var>", package = "<var>pkgname</var>")</code> displays a
+&ldquo;rendered&rdquo; vignette (pdf or html).
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## List vignettes from all *attached* packages
+vignette(all = FALSE)
+
+## List vignettes from all *installed* packages (can take a long time!)
+vignette(all = TRUE)
+
+## List all vignettes of a specific package (package 'grid' has several)
+vignette(package = "grid")
+
+## Open one of the 'grid' vignettes
+if(interactive()) {
+  ## vignette("rotated", package = "grid")
+  ## Or, the same:
+  vignette(grid::rotated) # calling the print() method
+}
+
+## Now open the 'grid' intro vignette -- without specifying the package
+## Not run: vignette("grid")
+## OK, but warns as this topic is ambiguous: both {grid} and {lattice} have it.
+## =&gt; Specify the 'package' argument or use the &lt;package&gt;::&lt;topic&gt; syntax
+##    (also accelerates vignette retrieval, esp. with many installed packages):
+v1 &lt;- vignette("grid", package = "grid") # not "printed" (opened) yet
+if(inherits(v1, "vignette")) { # it was found installed
+  ## Not run: print(v1) # open it
+  str(v1)
+  ## To open the associated R code in an editor:
+  ## Not run: edit(v1) # e.g., to send lines ...
+}
+</code></pre>

@@ -1,0 +1,26 @@
+<h2>Show warnings from the last command</h2>
+<h3>Description</h3>
+
+<p>Warnings that occur inside a dplyr verb like <code>mutate()</code> are caught
+and stashed away instead of being emitted to the console. This
+prevents rowwise and grouped data frames from flooding the console
+with warnings. To see the original warnings, use
+<code>last_dplyr_warnings()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>last_dplyr_warnings(n = 5)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>n</code></td>
+<td>
+<p>Passed to <code>head()</code> so that only the first <code>n</code> warnings are
+displayed.</p>
+</td></tr>
+</table>

@@ -1,0 +1,59 @@
+<h2>Label numbers, avoiding scientific notation where possible</h2>
+<h3>Description</h3>
+
+<p>Switches between <code>number_format()</code> and <code>scientific_format()</code> based on a set of
+heuristics designed to automatically generate useful labels across a wide
+range of inputs
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>label_number_auto()
+</code></pre>
+
+
+<h3>Value</h3>
+
+<p>All <code>label_()</code> functions return a &quot;labelling&quot; function, i.e. a function that
+takes a vector <code>x</code> and returns a character vector of <code>length(x)</code> giving a
+label for each input value.
+</p>
+<p>Labelling functions are designed to be used with the <code>labels</code> argument of
+ggplot2 scales. The examples demonstrate their use with x scales, but
+they work similarly for all scales, including those that generate legends
+rather than axes.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other labels for continuous scales: 
+<code>label_bytes()</code>,
+<code>label_currency()</code>,
+<code>label_glue()</code>,
+<code>label_number_si()</code>,
+<code>label_ordinal()</code>,
+<code>label_parse()</code>,
+<code>label_percent()</code>,
+<code>label_pvalue()</code>,
+<code>label_scientific()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Very small and very large numbers get scientific notation
+demo_continuous(c(0, 1e-6), labels = label_number_auto())
+demo_continuous(c(0, 1e9), labels = label_number_auto())
+
+# Other ranges get the numbers printed in full
+demo_continuous(c(0, 1e-3), labels = label_number_auto())
+demo_continuous(c(0, 1), labels = label_number_auto())
+demo_continuous(c(0, 1e3), labels = label_number_auto())
+demo_continuous(c(0, 1e6), labels = label_number_auto())
+
+# Transformation is applied individually so you get as little
+# scientific notation as possible
+demo_log10(c(1, 1e7), labels = label_number_auto())
+</code></pre>

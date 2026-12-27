@@ -1,0 +1,86 @@
+<h2>Sweave Driver Utilities</h2>
+<h3>Description</h3>
+
+<p>Utility functions for Sweave drivers.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>RweaveChunkPrefix(options)
+
+RweaveEvalWithOpt(expr, options)
+
+RweaveTryStop(err, options)
+
+.RtangleCodeLabel(chunk)
+
+SweaveHooks(options, run = FALSE, envir = .GlobalEnv)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>options</code></td>
+<td>
+<p>named list of character strings.</p>
+</td></tr>
+<tr><td><code>expr</code></td>
+<td>
+<p>expression to be evaluated.</p>
+</td></tr>
+<tr><td><code>err</code></td>
+<td>
+<p>value of an expression or invisible object inheriting from
+class <code>"try-error"</code>.</p>
+</td></tr>
+<tr><td><code>chunk</code></td>
+<td>
+<p>text of a code chunk.</p>
+</td></tr>
+<tr><td><code>run</code></td>
+<td>
+<p>evaluate the hook functions?</p>
+</td></tr>
+<tr><td><code>envir</code></td>
+<td>
+<p>the environment in which the hook function is to be
+evaluated.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>These are internal utility functions for the Sweave drivers. Look at
+the source code of the <code>RweaveLatex</code> and
+<code>Rtangle</code> drivers (in this package) or the HTML driver (in
+the <span class="pkg">R2HTML</span> package from CRAN) to see how they can be used.
+</p>
+<p><code>RweaveChunkPrefix</code> returns the prefix string for a chunk,
+following options <code>prefix</code> and <code>prefix.string</code> of the
+drivers.
+</p>
+<p><code>RweaveEvalWithOpt</code> and <code>RweaveTryStop</code> handle the
+evaluation of code chunks and resulting errors, if any.
+</p>
+<p><code>.RtangleCodeLabel</code> builds the label used in the annotations for
+an unlabeled code chunk.
+</p>
+<p><code>SweaveHooks</code> evaluates (when <code>run = TRUE</code>) the hook
+functions and returns the names of the active hooks for a code chunk.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Friedrich Leisch, with contributions by Seth Falcon and Vincent Goulet.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>The <code>Sweave</code>, <code>RweaveLatex</code> and
+<code>Rtangle</code> help pages.
+</p>

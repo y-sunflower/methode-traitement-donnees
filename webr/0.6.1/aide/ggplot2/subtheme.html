@@ -1,0 +1,255 @@
+<h2>Shortcuts for theme settings</h2>
+<h3>Description</h3>
+
+<p>This collection of functions serves as a shortcut for <code>theme()</code> with
+shorter argument names. Besides the shorter arguments, it also helps in
+keeping theme declarations more organised.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>theme_sub_axis(..., title, text, ticks, ticks.length, line, minor.ticks.length)
+
+theme_sub_axis_x(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks.length
+)
+
+theme_sub_axis_y(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks.length
+)
+
+theme_sub_axis_bottom(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_top(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_left(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_right(
+  ...,
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_legend(
+  ...,
+  text,
+  text.position,
+  title,
+  title.position,
+  background,
+  frame,
+  ticks,
+  ticks.length,
+  axis.line,
+  spacing,
+  spacing.x,
+  spacing.y,
+  margin,
+  key,
+  key.size,
+  key.height,
+  key.width,
+  key.spacing,
+  key.spacing.x,
+  key.spacing.y,
+  key.justification,
+  byrow,
+  position,
+  direction,
+  location,
+  position.inside,
+  justification,
+  justification.top,
+  justification.bottom,
+  justification.left,
+  justification.right,
+  justification.inside,
+  box,
+  box.just,
+  box.margin,
+  box.background,
+  box.spacing
+)
+
+theme_sub_panel(
+  ...,
+  background,
+  border,
+  widths,
+  heights,
+  spacing,
+  spacing.x,
+  spacing.y,
+  grid,
+  grid.major,
+  grid.minor,
+  grid.major.x,
+  grid.major.y,
+  grid.minor.x,
+  grid.minor.y,
+  ontop
+)
+
+theme_sub_plot(
+  ...,
+  background,
+  title,
+  title.position,
+  subtitle,
+  caption,
+  caption.position,
+  tag,
+  tag.position,
+  tag.location,
+  margin
+)
+
+theme_sub_strip(
+  ...,
+  background,
+  background.x,
+  background.y,
+  clip,
+  placement,
+  text,
+  text.x,
+  text.x.bottom,
+  text.x.top,
+  text.y,
+  text.y.left,
+  text.y.right,
+  switch.pad.grid,
+  switch.pad.wrap
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>Not in use, expected to be empty.</p>
+</td></tr>
+<tr><td><code>axis.line</code>, <code>background</code>, <code>background.x</code>, <code>background.y</code>, <code>border</code>, <code>box</code>, <code>box.background</code>, <code>box.just</code>, <code>box.margin</code>, <code>box.spacing</code>, <code>byrow</code>, <code>caption</code>, <code>caption.position</code>, <code>clip</code>, <code>direction</code>, <code>frame</code>, <code>grid</code>, <code>grid.major</code>, <code>grid.major.x</code>, <code>grid.major.y</code>, <code>grid.minor</code>, <code>grid.minor.x</code>, <code>grid.minor.y</code>, <code>heights</code>, <code>justification</code>, <code>justification.bottom</code>, <code>justification.inside</code>, <code>justification.left</code>, <code>justification.right</code>, <code>justification.top</code>, <code>key</code>, <code>key.height</code>, <code>key.justification</code>, <code>key.size</code>, <code>key.spacing</code>, <code>key.spacing.x</code>, <code>key.spacing.y</code>, <code>key.width</code>, <code>line</code>, <code>location</code>, <code>margin</code>, <code>minor.ticks</code>, <code>minor.ticks.length</code>, <code>ontop</code>, <code>placement</code>, <code>position</code>, <code>position.inside</code>, <code>spacing</code>, <code>spacing.x</code>, <code>spacing.y</code>, <code>subtitle</code>, <code>switch.pad.grid</code>, <code>switch.pad.wrap</code>, <code>tag</code>, <code>tag.location</code>, <code>tag.position</code>, <code>text</code>, <code>text.position</code>, <code>text.x</code>, <code>text.x.bottom</code>, <code>text.x.top</code>, <code>text.y</code>, <code>text.y.left</code>, <code>text.y.right</code>, <code>ticks</code>, <code>ticks.length</code>, <code>title</code>, <code>title.position</code>, <code>widths</code></td>
+<td>
+<p>Arguments that are renamed and passed on to <code>theme()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A <code>theme</code>-class object that can be added to a plot.
+</p>
+
+
+<h3>Functions</h3>
+
+
+<ul>
+<li> <p><code>theme_sub_axis()</code>: Theme specification for all axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_x()</code>: Theme specification for both x axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_y()</code>: Theme specification for both y axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_bottom()</code>: Theme specification for the bottom x axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_top()</code>: Theme specification for the top x axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_left()</code>: Theme specification for the left y axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_right()</code>: Theme specification for the right y axis.
+</p>
+</li>
+<li> <p><code>theme_sub_legend()</code>: Theme specification for the legend.
+</p>
+</li>
+<li> <p><code>theme_sub_panel()</code>: Theme specification for the panels.
+</p>
+</li>
+<li> <p><code>theme_sub_plot()</code>: Theme specification for the whole plot.
+</p>
+</li>
+<li> <p><code>theme_sub_strip()</code>: Theme specification for facet strips.
+</p>
+</li></ul>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mtcars, aes(disp, mpg, colour = drat)) +
+  geom_point()
+
+red_text &lt;- element_text(colour = "red")
+red_line &lt;- element_line(colour = "red")
+
+# The theme settings below:
+p + theme(
+  axis.title.x.bottom = red_text,
+  axis.text.x.bottom  = red_text,
+  axis.line.x.bottom  = red_line,
+  axis.ticks.x.bottom = red_line
+)
+
+# Are equivalent to these less verbose theme settings
+p + theme_sub_axis_bottom(
+  title = red_text,
+  text  = red_text,
+  line  = red_line,
+  ticks = red_line
+)
+</code></pre>

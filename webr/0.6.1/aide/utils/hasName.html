@@ -1,0 +1,59 @@
+<h2>Check for Name</h2>
+<h3>Description</h3>
+
+<p><code>hasName</code> is a convenient way to test for one or more names
+in an R object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>hasName(x, name)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>Any object.</p>
+</td></tr>
+<tr><td><code>name</code></td>
+<td>
+<p>One or more character values to look for.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>hasName(x, name)</code> is defined to be equivalent to 
+<code>name %in% names(x)</code>, though it will evaluate slightly more
+quickly.  It is intended to replace the common idiom
+<code>!is.null(x$name)</code>.  The latter can be unreliable due to partial
+name matching; see the example below.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A logical vector of the same length as <code>name</code> containing
+<code>TRUE</code> if the corresponding entry is in <code>names(x)</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>%in%</code>, <code>exists</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- list(abc = 1, def = 2)
+!is.null(x$abc) # correct
+!is.null(x$a)   # this is the wrong test!
+hasName(x, "abc")
+hasName(x, "a")
+</code></pre>

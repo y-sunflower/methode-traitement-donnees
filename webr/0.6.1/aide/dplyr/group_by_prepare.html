@@ -1,0 +1,45 @@
+<h2>Prepare for grouping and other operations</h2>
+<h3>Description</h3>
+
+<p><code style="white-space: pre;">*_prepare()</code> performs standard manipulation that is needed prior
+to actual data processing. They are only be needed by packages
+that implement dplyr backends.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>distinct_prepare(
+  .data,
+  vars,
+  group_vars = character(),
+  .keep_all = FALSE,
+  caller_env = caller_env(2),
+  error_call = caller_env()
+)
+
+group_by_prepare(
+  .data,
+  ...,
+  .add = FALSE,
+  .dots = deprecated(),
+  add = deprecated(),
+  error_call = caller_env()
+)
+</code></pre>
+
+
+<h3>Value</h3>
+
+<p>A list
+</p>
+<table role = "presentation">
+<tr><td><code>data</code></td>
+<td>
+<p>Modified tbl</p>
+</td></tr>
+<tr><td><code>groups</code></td>
+<td>
+<p>Modified groups</p>
+</td></tr>
+</table>

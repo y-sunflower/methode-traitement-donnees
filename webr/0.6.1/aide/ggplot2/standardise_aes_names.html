@@ -1,0 +1,29 @@
+<h2>Standardise aesthetic names</h2>
+<h3>Description</h3>
+
+<p>This function standardises aesthetic names by converting <code>color</code> to <code>colour</code>
+(also in substrings, e.g. <code>point_color</code> to <code>point_colour</code>) and translating old style
+R names to ggplot names (eg. <code>pch</code> to <code>shape</code>, <code>cex</code> to <code>size</code>).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>standardise_aes_names(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>Character vector of aesthetics names, such as <code>c("colour", "size", "shape")</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Character vector of standardised names.
+</p>

@@ -1,0 +1,59 @@
+<h2>Marking Objects as Defunct</h2>
+<h3>Description</h3>
+
+<p>When a function is removed from <span class="rlang"><b>R</b></span> it should be replaced by a function
+which calls <code>.Defunct</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>.Defunct(new, package = NULL, msg)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>new</code></td>
+<td>
+
+<p>character string: A suggestion for a replacement function.
+</p>
+</td></tr>
+<tr><td><code>package</code></td>
+<td>
+
+<p>character string: The package to be used when suggesting where the
+defunct function might be listed.
+</p>
+</td></tr>
+<tr><td><code>msg</code></td>
+<td>
+
+<p>character string: A message to be printed, if missing a default
+message is used.
+</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>.Defunct</code> is called from defunct functions.
+These should be listed in <code>help("<var>pkg</var>-defunct")</code>
+for an appropriate <var>pkg</var>, including <span class="pkg">base</span>.
+The alias of the defunct function is added to the same file.
+</p>
+<p><code>.Defunct</code> signals an error of class <code>"defunctError"</code>
+with fields <code>old</code>, <code>new</code>, and <code>package</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>Deprecated</code>.
+</p>
+<p><code>help("base-defunct")</code> and so on which list the defunct
+functions in the packages.
+</p>

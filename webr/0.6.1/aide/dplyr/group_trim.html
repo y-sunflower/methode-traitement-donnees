@@ -1,0 +1,55 @@
+<h2>Trim grouping structure</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" target="_blank" rel="noreferrer"><strong>[Experimental]</strong></a>
+Drop unused levels of all factors that are used as grouping variables,
+then recalculates the grouping structure.
+</p>
+<p><code>group_trim()</code> is particularly useful after a <code>filter()</code> that is intended
+to select a subset of groups.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>group_trim(.tbl, .drop = group_by_drop_default(.tbl))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.tbl</code></td>
+<td>
+<p>A grouped data frame</p>
+</td></tr>
+<tr><td><code>.drop</code></td>
+<td>
+<p>See <code>group_by()</code></p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A grouped data frame
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other grouping functions: 
+<code>group_by()</code>,
+<code>group_map()</code>,
+<code>group_nest()</code>,
+<code>group_split()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>iris |&gt;
+  group_by(Species) |&gt;
+  filter(Species == "setosa", .preserve = TRUE) |&gt;
+  group_trim()
+</code></pre>

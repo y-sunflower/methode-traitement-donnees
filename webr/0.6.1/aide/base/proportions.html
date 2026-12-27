@@ -1,0 +1,69 @@
+<h2>Express Table Entries as Fraction of Marginal Table</h2>
+<h3>Description</h3>
+
+<p>Returns conditional proportions given <code>margins</code>, i.e.,
+entries of <code>x</code>, divided by the appropriate marginal sums.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>proportions(x, margin = NULL)
+prop.table(x, margin = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an array, usually a <code>table</code>.</p>
+</td></tr>
+<tr><td><code>margin</code></td>
+<td>
+<p>a vector giving the margins to split by.
+E.g., for a matrix <code>1</code> indicates rows, <code>2</code> indicates
+columns, <code>c(1, 2)</code> indicates rows and columns.
+When <code>x</code> has named <code>dimnames</code>, it can be a character vector
+selecting dimension names.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A table or array like <code>x</code>, expressed relative to <code>margin</code>.
+</p>
+
+
+<h3>Note</h3>
+
+<p><code>prop.table</code> is an earlier name, retained for back-compatibility.</p>
+
+
+<h3>Author(s)</h3>
+
+<p> Peter Dalgaard </p>
+
+
+<h3>See Also</h3>
+
+<p><code>marginSums</code>.
+</p>
+<p><code>apply</code> and <code>sweep</code> are more general
+mechanisms for sweeping out marginal statistics.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>m &lt;- matrix(1:4, 2)
+m
+proportions(m, 1)
+
+DF &lt;- as.data.frame(UCBAdmissions)
+tbl &lt;- xtabs(Freq ~ Gender + Admit, DF)
+tbl
+proportions(tbl, "Gender")
+</code></pre>

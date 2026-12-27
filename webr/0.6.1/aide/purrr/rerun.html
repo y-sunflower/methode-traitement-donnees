@@ -1,0 +1,61 @@
+<h2>Re-run expressions multiple times</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>This function was deprecated in purrr 1.0.0 because we believe that NSE
+functions are not a  good fit for purrr. Also, <code>rerun(n, x)</code> can just as
+easily be expressed as <code style="white-space: pre;">map(1:n, \(i) x)</code>
+</p>
+<p><code>rerun()</code> is a convenient way of generating sample data. It works similarly to
+<code>replicate(..., simplify = FALSE)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>rerun(.n, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.n</code></td>
+<td>
+<p>Number of times to run expressions</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Expressions to re-run.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list of length <code>.n</code>. Each element of <code>...</code> will be
+re-run once for each <code>.n</code>.
+</p>
+<p>There is one special case: if there's a single unnamed input, the second
+level list will be dropped. In this case, <code>rerun(n, x)</code> behaves like
+<code>replicate(n, x, simplify = FALSE)</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># old
+5 |&gt; rerun(rnorm(5)) |&gt; str()
+# new
+1:5 |&gt; map(\(i) rnorm(5)) |&gt; str()
+
+# old
+5 |&gt;
+  rerun(x = rnorm(5), y = rnorm(5)) |&gt;
+  map_dbl(\(l) cor(l$x, l$y))
+# new
+1:5 |&gt;
+  map(\(i) list(x = rnorm(5), y = rnorm(5))) |&gt;
+  map_dbl(\(l) cor(l$x, l$y))
+</code></pre>

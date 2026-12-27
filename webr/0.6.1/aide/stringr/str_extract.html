@@ -1,0 +1,106 @@
+<h2>Extract the complete match</h2>
+<h3>Description</h3>
+
+<p><code>str_extract()</code> extracts the first complete match from each string,
+<code>str_extract_all()</code>extracts all matches from each string.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_extract(string, pattern, group = NULL)
+
+str_extract_all(string, pattern, simplify = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>Match character, word, line and sentence boundaries with
+<code>boundary()</code>. The empty string, <code style="white-space: pre;">""``, is equivalent to </code>boundary(&quot;character&quot;)'.</p>
+</td></tr>
+<tr><td><code>group</code></td>
+<td>
+<p>If supplied, instead of returning the complete match, will
+return the matched text from the specified capturing group.</p>
+</td></tr>
+<tr><td><code>simplify</code></td>
+<td>
+<p>A boolean.
+</p>
+
+<ul>
+<li> <p><code>FALSE</code> (the default): returns a list of character vectors.
+</p>
+</li>
+<li> <p><code>TRUE</code>: returns a character matrix.
+</p>
+</li></ul>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+
+<ul>
+<li> <p><code>str_extract()</code>: an character vector the same length as <code>string</code>/<code>pattern</code>.
+</p>
+</li>
+<li> <p><code>str_extract_all()</code>: a list of character vectors the same length as
+<code>string</code>/<code>pattern</code>.
+</p>
+</li></ul>
+
+
+
+<h3>See Also</h3>
+
+<p><code>str_match()</code> to extract matched groups;
+<code>stringi::stri_extract()</code> for the underlying implementation.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>shopping_list &lt;- c("apples x4", "bag of flour", "bag of sugar", "milk x2")
+str_extract(shopping_list, "\\d")
+str_extract(shopping_list, "[a-z]+")
+str_extract(shopping_list, "[a-z]{1,4}")
+str_extract(shopping_list, "\\b[a-z]{1,4}\\b")
+
+str_extract(shopping_list, "([a-z]+) of ([a-z]+)")
+str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 1)
+str_extract(shopping_list, "([a-z]+) of ([a-z]+)", group = 2)
+
+# Extract all matches
+str_extract_all(shopping_list, "[a-z]+")
+str_extract_all(shopping_list, "\\b[a-z]+\\b")
+str_extract_all(shopping_list, "\\d")
+
+# Simplify results into character matrix
+str_extract_all(shopping_list, "\\b[a-z]+\\b", simplify = TRUE)
+str_extract_all(shopping_list, "\\d", simplify = TRUE)
+
+# Extract all words
+str_extract_all("This is, suprisingly, a sentence.", boundary("word"))
+</code></pre>

@@ -1,0 +1,35 @@
+<h2>Find panels in a gtable</h2>
+<h3>Description</h3>
+
+<p>These functions help detect the placement of panels in a gtable, if they are
+named with &quot;panel&quot; in the beginning. <code>find_panel()</code> returns the extend of
+the panel area, while <code>panel_cols()</code> and <code>panel_rows()</code> returns the
+columns and rows that contains panels respectively.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>find_panel(table)
+
+panel_cols(table)
+
+panel_rows(table)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>table</code></td>
+<td>
+<p>A gtable</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data.frame with some or all of the columns t(op), r(ight),
+b(ottom), and l(eft)
+</p>

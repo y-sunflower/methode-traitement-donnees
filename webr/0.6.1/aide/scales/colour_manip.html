@@ -1,0 +1,80 @@
+<h2>Colour manipulation</h2>
+<h3>Description</h3>
+
+<p>These are a set of convenience functions for standard colour manipulation
+operations.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>col_shift(col, amount = 10)
+
+col_lighter(col, amount = 10)
+
+col_darker(col, amount = 10)
+
+col_saturate(col, amount = 10)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>col</code></td>
+<td>
+<p>A character vector of colours or a colour palette function.</p>
+</td></tr>
+<tr><td><code>amount</code></td>
+<td>
+<p>A numeric vector giving the change. The interpretation depends
+on the function:
+</p>
+
+<ul>
+<li> <p><code>col_shift()</code> takes a number between -360 and 360 for shifting hues in
+HCL space.
+</p>
+</li>
+<li> <p><code>col_lighter()</code> and <code>col_darker()</code> take a number between -100 and 100 for
+adding (or subtracting) to the lightness channel in HSL space.
+</p>
+</li>
+<li> <p><code>col_saturate()</code> takes a number between -100 and 100 for adding to the
+saturation channel in HSL space. Negative numbers desaturate the colour.
+</p>
+</li></ul>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>col_shift()</code> considers the hue channel to be periodic, so adding 180 to
+a colour with hue 270 will result in a colour with hue 90.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A vector of colours.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other colour manipulation: 
+<code>alpha()</code>,
+<code>col2hcl()</code>,
+<code>col_mix()</code>,
+<code>muted()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>col_shift("red", 180) # teal
+col_lighter("red", 50) # light red
+col_darker("red", 50) # dark red
+col_saturate("red", -50) # brick-red
+</code></pre>

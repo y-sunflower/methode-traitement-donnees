@@ -1,0 +1,48 @@
+<h2>Tilde Operator</h2>
+<h3>Description</h3>
+
+<p>Tilde is used to separate the left- and right-hand sides in a model formula.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>y ~ model
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>y</code>, <code>model</code></td>
+<td>
+<p>symbolic expressions.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The left-hand side is optional, and one-sided formulae are used in
+some contexts.
+</p>
+<p>A formula has mode <code>call</code>.  It can be subsetted by
+<code>[[</code>: the components are <code>~</code>, the left-hand side (if
+present) and the right-hand side <em>in that order</em>.  (Thus
+one-sided formulae have two components.)
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Chambers JM, Hastie TJ (1992).
+&ldquo;Statistical Models.&rdquo;
+In Chambers JM, Hastie TJ (eds.), <em>Statistical Models in S</em>, chapter 2.
+Wadsworth &amp; Brooks/Cole.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>formula</code>
+</p>

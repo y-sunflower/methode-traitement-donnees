@@ -1,0 +1,44 @@
+<h2>Get/set seconds component of a date-time</h2>
+<h3>Description</h3>
+
+<p>Date-time must be a  POSIXct, POSIXlt, Date, Period, chron, yearmon, yearqtr, zoo,
+zooreg, timeDate, xts, its, ti, jul, timeSeries, and fts objects.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>second(x)
+
+second(x) &lt;- value
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a date-time object</p>
+</td></tr>
+<tr><td><code>value</code></td>
+<td>
+<p>numeric value to be assigned</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>the seconds element of x as a decimal number
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- ymd("2012-03-26")
+second(x)
+second(x) &lt;- 1
+second(x) &lt;- 61
+second(x) &gt; 2
+</code></pre>

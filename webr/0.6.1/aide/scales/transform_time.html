@@ -1,0 +1,34 @@
+<h2>Transformation for date-times (class POSIXt)</h2>
+<h3>Description</h3>
+
+<p>Transformation for date-times (class POSIXt)
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>transform_time(tz = NULL)
+
+time_trans(tz = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>tz</code></td>
+<td>
+<p>Optionally supply the time zone.  If <code>NULL</code>, the default,
+the time zone will be extracted from first input with a non-null tz.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>hours &lt;- seq(ISOdate(2000, 3, 20, tz = ""), by = "hour", length.out = 10)
+t &lt;- transform_time()
+t$transform(hours)
+t$inverse(t$transform(hours))
+t$format(t$breaks(range(hours)))
+</code></pre>

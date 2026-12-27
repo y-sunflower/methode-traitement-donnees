@@ -1,0 +1,27 @@
+<h2>Determine whether to read a file lazily</h2>
+<h3>Description</h3>
+
+<p>This function consults the option <code>readr.read_lazy</code> to figure out whether to
+do lazy reading or not. If the option is unset, the default is <code>FALSE</code>,
+meaning readr will read files eagerly, not lazily. If you want to use this
+option to express a preference for lazy reading, do this:
+</p>
+<div class="sourceCode"><pre>options(readr.read_lazy = TRUE)
+</pre></div>
+<p>Typically, one would use the option to control lazy reading at the session,
+file, or user level. The <code>lazy</code> argument of functions like <code>read_csv()</code> can
+be used to control laziness in an individual call.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>should_read_lazy()
+</code></pre>
+
+
+<h3>See Also</h3>
+
+<p>The blog post <a href="https://tidyverse.org/blog/2021/11/readr-2-1-0-lazy/" target="_blank" rel="noreferrer">&quot;Eager vs lazy reading in readr 2.1.0&quot;</a> explains
+the benefits (and downsides) of lazy reading.
+</p>

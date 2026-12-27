@@ -1,0 +1,32 @@
+<h2>Turn NA into &quot;NA&quot;</h2>
+<h3>Description</h3>
+
+<p>Turn NA into &quot;NA&quot;
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_replace_na(string, replacement = "NA")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>replacement</code></td>
+<td>
+<p>A single string.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>str_replace_na(c(NA, "abc", "def"))
+</code></pre>

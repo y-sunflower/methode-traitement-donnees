@@ -1,0 +1,80 @@
+<h2>Bit-level representation of R atomic vectors</h2>
+<h3>Description</h3>
+
+<p>This is a simple user-friendly wrapper for <code>intToBits</code>
+etc., inspired by the Julia function <code>bitstring</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>
+bitstring(x)
+
+## S3 method for class 'raw'
+bitstring(x)
+## S3 method for class 'integer'
+bitstring(x)
+## S3 method for class 'numeric'
+bitstring(x)
+## Default S3 method:
+bitstring(x)
+
+## S3 method for class 'bitstring'
+format(x, sep = " ", ...)
+## S3 method for class 'bitstring'
+print(x, ...)
+
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p> For <code>bitsring()</code>, an atomic R vector. Currently
+integer, numeric, and raw vectors are supported.
+</p>
+<p>For the <code>format</code> and <code>print</code> methods, an
+object of class <code>"bitstring"</code>.
+</p>
+</td></tr>
+<tr><td><code>sep</code></td>
+<td>
+<p> character string to be used as visual breakpoints between
+sign bit, mantissa, and exponent, as appropriate.
+</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p> additional arguments for compatibility; ignored. </p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>"bitstring"</code> which stores the bit patterns of
+the underlying vector as character strings, along with type
+information.
+</p>
+<p><code>format.bitstring</code> formats a bitstring object for user-friendly
+display.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+x &lt;- bitstring(pi^((-3):3))
+x
+print(x, sep = "-")
+
+bitstring(seq(-3, 3))
+bitstring(seq(-3, 3) |&gt; as.numeric())
+bitstring(c(NA_real_, NaN, Inf, -Inf))
+bitstring(NA_integer_)
+bitstring(charToRaw("bits"))
+
+</code></pre>

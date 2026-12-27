@@ -1,0 +1,89 @@
+<h2>Shapiro-Wilk Normality Test</h2>
+<h3>Description</h3>
+
+<p>Performs the Shapiro-Wilk test of normality.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>shapiro.test(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a numeric vector of data values. Missing values are allowed,
+but the number of non-missing values must be between 3 and 5000.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with class <code>"htest"</code> containing the following components:
+</p>
+<table role = "presentation">
+<tr><td><code>statistic</code></td>
+<td>
+<p>the value of the Shapiro-Wilk statistic.</p>
+</td></tr>
+<tr><td><code>p.value</code></td>
+<td>
+<p>an approximate p-value for the test.  This is
+said in Royston (1995) to be adequate for <code>p.value &lt; 0.1</code>.</p>
+</td></tr>
+<tr><td><code>method</code></td>
+<td>
+<p>the character string <code>"Shapiro-Wilk normality test"</code>.</p>
+</td></tr>
+<tr><td><code>data.name</code></td>
+<td>
+<p>a character string giving the name(s) of the data.</p>
+</td></tr>
+</table>
+
+
+<h3>Source</h3>
+
+<p>The algorithm used is a C translation of the Fortran code described in
+Royston (1995). 
+The calculation of the p value is exact for <code class="reqn">n = 3</code>, otherwise
+approximations are used, separately for <code class="reqn">4 \le n \le 11</code> and
+<code class="reqn">n \ge 12</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Royston P (1982).
+&ldquo;An Extension of Shapiro and Wilk’s <code class="reqn">W</code> Test for Normality to Large Samples.&rdquo;
+<em>Applied Statistics</em>, <b>31</b>(2), 115.
+<a href="https://doi.org/10.2307/2347973" target="_blank" rel="noreferrer">doi:10.2307/2347973</a>.
+</p><p>
+<span></span>Royston P (1982).
+&ldquo;Algorithm AS 181: The <code class="reqn">W</code> Test for Normality.&rdquo;
+<em>Applied Statistics</em>, <b>31</b>(2), 176.
+<a href="https://doi.org/10.2307/2347986" target="_blank" rel="noreferrer">doi:10.2307/2347986</a>.
+</p><p>
+<span></span>Royston P (1995).
+&ldquo;Remark AS R94: A Remark on Algorithm AS 181: The <code class="reqn">W</code>-test for Normality.&rdquo;
+<em>Applied Statistics</em>, <b>44</b>(4), 547.
+<a href="https://doi.org/10.2307/2986146" target="_blank" rel="noreferrer">doi:10.2307/2986146</a>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>qqnorm</code> for producing a normal quantile-quantile plot.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>shapiro.test(rnorm(100, mean = 5, sd = 3))
+shapiro.test(runif(100, min = 2, max = 4))
+</code></pre>

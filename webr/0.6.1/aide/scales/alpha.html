@@ -1,0 +1,45 @@
+<h2>Modify colour transparency</h2>
+<h3>Description</h3>
+
+<p>Vectorised in both colour and alpha.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>alpha(colour, alpha = NA)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>colour</code></td>
+<td>
+<p>colour</p>
+</td></tr>
+<tr><td><code>alpha</code></td>
+<td>
+<p>new alpha level in [0,1].  If alpha is <code>NA</code>,
+existing alpha values are preserved.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>Other colour manipulation: 
+<code>col2hcl()</code>,
+<code>col_mix()</code>,
+<code>colour_manip</code>,
+<code>muted()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>alpha("red", 0.1)
+alpha(colours(), 0.5)
+alpha("red", seq(0, 1, length.out = 10))
+alpha(c("first" = "gold", "second" = "lightgray", "third" = "#cd7f32"), .5)
+</code></pre>

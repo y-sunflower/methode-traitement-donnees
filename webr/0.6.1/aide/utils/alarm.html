@@ -1,0 +1,33 @@
+<h2>Alert the User</h2>
+<h3>Description</h3>
+
+<p>Gives an audible or visual signal to the user.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>alarm()
+</code></pre>
+
+
+<h3>Details</h3>
+
+<p><code>alarm()</code> works by sending a <code>"\a"</code> character to the console.
+On most platforms this will ring a bell, beep, or give some other signal
+to the user (unless standard output has been redirected).
+</p>
+<p>It attempts to flush the console (see <code>flush.console</code>).
+</p>
+
+
+<h3>Value</h3>
+
+<p>No useful value is returned.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>alarm()
+</code></pre>

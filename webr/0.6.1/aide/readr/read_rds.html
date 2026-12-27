@@ -1,0 +1,79 @@
+<h2>Read/write RDS files.</h2>
+<h3>Description</h3>
+
+<p>Consistent wrapper around <code>saveRDS()</code> and <code>readRDS()</code>.
+<code>write_rds()</code> does not compress by default as space is generally cheaper
+than time.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>read_rds(file, refhook = NULL)
+
+write_rds(
+  x,
+  file,
+  compress = c("none", "gz", "bz2", "xz"),
+  version = 2,
+  refhook = NULL,
+  text = FALSE,
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>file</code></td>
+<td>
+<p>The file path to read from/write to.</p>
+</td></tr>
+<tr><td><code>refhook</code></td>
+<td>
+<p>A function to handle reference objects.</p>
+</td></tr>
+<tr><td><code>x</code></td>
+<td>
+<p>R object to write to serialise.</p>
+</td></tr>
+<tr><td><code>compress</code></td>
+<td>
+<p>Compression method to use: &quot;none&quot;, &quot;gz&quot; ,&quot;bz&quot;, or &quot;xz&quot;.</p>
+</td></tr>
+<tr><td><code>version</code></td>
+<td>
+<p>Serialization format version to be used. The default value is 2
+as it's compatible for R versions prior to 3.5.0. See <code>base::saveRDS()</code>
+for more details.</p>
+</td></tr>
+<tr><td><code>text</code></td>
+<td>
+<p>If <code>TRUE</code> a text representation is used, otherwise a binary representation is used.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional arguments to connection function. For example, control
+the space-time trade-off of different compression methods with
+<code>compression</code>. See <code>connections()</code> for more details.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>write_rds()</code> returns <code>x</code>, invisibly.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>temp &lt;- tempfile()
+write_rds(mtcars, temp)
+read_rds(temp)
+## Not run: 
+write_rds(mtcars, "compressed_mtc.rds", "xz", compression = 9L)
+
+## End(Not run)
+</code></pre>

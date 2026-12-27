@@ -1,0 +1,58 @@
+<h2>Examine the column specifications for a data frame</h2>
+<h3>Description</h3>
+
+<p><code>cols_condense()</code> takes a spec object and condenses its definition by setting
+the default column type to the most frequent type and only listing columns
+with a different type.
+</p>
+<p><code>spec()</code> extracts the full column specification from a tibble
+created by readr.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>cols_condense(x)
+
+spec(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>The data frame object to extract from</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A col_spec object.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other parsers: 
+<code>col_skip()</code>,
+<code>cols()</code>,
+<code>parse_datetime()</code>,
+<code>parse_factor()</code>,
+<code>parse_guess()</code>,
+<code>parse_logical()</code>,
+<code>parse_number()</code>,
+<code>parse_vector()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>df &lt;- read_csv(readr_example("mtcars.csv"))
+s &lt;- spec(df)
+s
+
+cols_condense(s)
+</code></pre>

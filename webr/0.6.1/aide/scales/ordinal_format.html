@@ -1,0 +1,41 @@
+<h2>Superseded interface to <code>label_ordinal()</code></h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p>These functions are kept for backward compatibility; you should switch
+to <code>label_ordinal()</code> for new code.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ordinal_format(prefix = "", suffix = "", big.mark = NULL, rules = NULL, ...)
+
+ordinal(x, prefix = "", suffix = "", big.mark = " ", rules = NULL, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>prefix</code>, <code>suffix</code></td>
+<td>
+<p>Symbols to display before and after value.</p>
+</td></tr>
+<tr><td><code>big.mark</code></td>
+<td>
+<p>Character used between every 3 digits to separate thousands.
+The default (<code>NULL</code>) retrieves the setting from the
+number options.</p>
+</td></tr>
+<tr><td><code>rules</code></td>
+<td>
+<p>Named list of regular expressions, matched in order.
+Name gives suffix, and value specifies which numbers to match.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Other arguments passed on to <code>base::format()</code>.</p>
+</td></tr>
+</table>

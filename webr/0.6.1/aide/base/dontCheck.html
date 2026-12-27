@@ -1,0 +1,33 @@
+<h2>Identity Function to Suppress Checking</h2>
+<h3>Description</h3>
+
+<p>The <code>dontCheck</code> function is the same as <code>identity</code>, but 
+is interpreted by <code>R CMD check</code> code analysis as a directive
+to suppress checking of <code>x</code>.  Currently this is only used by
+<code>checkFF(registration = TRUE)</code>
+when checking the <code>.NAME</code> argument of foreign function calls.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dontCheck(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an <span class="rlang"><b>R</b></span> object.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>suppressForeignCheck</code> which explains why that and
+<code>dontCheck</code> are undesirable and should be avoided if at all
+possible.
+</p>

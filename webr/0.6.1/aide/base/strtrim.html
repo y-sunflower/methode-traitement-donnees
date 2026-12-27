@@ -1,0 +1,57 @@
+<h2>Trim Character Strings to Specified Display Widths</h2>
+<h3>Description</h3>
+
+<p>Trim character strings to specified display widths.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>strtrim(x, width)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a character vector, or an object which can be coerced to a
+character vector by <code>as.character</code>.</p>
+</td></tr>
+<tr><td><code>width</code></td>
+<td>
+<p>positive integer values: recycled to the length of <code>x</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>&lsquo;Width&rsquo; is interpreted as the display width in a monospaced
+font.  What happens with non-printable characters (such as backspace, tab)
+is implementation-dependent and may depend on the locale (e.g., they
+may be included in the count or they may be omitted).
+</p>
+<p>Using this function rather than <code>substr</code> is important when
+there might be double-width (e.g., Chinese/Japanese/Korean) characters
+in the character vector.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A character vector of the same length and with the same attributes
+as <code>x</code> (after possible coercion).
+</p>
+<p>Elements of the result will have the encoding declared as that of
+the current locale (see <code>Encoding</code>) if the corresponding
+input had a declared encoding and the current locale is either Latin-1
+or UTF-8.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>strtrim(c("abcdef", "abcdef", "abcdef"), c(1,5,10))
+</code></pre>

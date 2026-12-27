@@ -1,0 +1,104 @@
+<h2>Parse factors</h2>
+<h3>Description</h3>
+
+<p><code>parse_factor()</code> is similar to <code>factor()</code>, but generates a warning if
+<code>levels</code> have been specified and some elements of <code>x</code> are not found in those
+<code>levels</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>parse_factor(
+  x,
+  levels = NULL,
+  ordered = FALSE,
+  na = c("", "NA"),
+  locale = default_locale(),
+  include_na = TRUE,
+  trim_ws = TRUE
+)
+
+col_factor(levels = NULL, ordered = FALSE, include_na = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>Character vector of values to parse.</p>
+</td></tr>
+<tr><td><code>levels</code></td>
+<td>
+<p>Character vector of the allowed levels. When <code>levels = NULL</code>
+(the default), <code>levels</code> are discovered from the unique values of <code>x</code>, in
+the order in which they appear in <code>x</code>.</p>
+</td></tr>
+<tr><td><code>ordered</code></td>
+<td>
+<p>Is it an ordered factor?</p>
+</td></tr>
+<tr><td><code>na</code></td>
+<td>
+<p>Character vector of strings to interpret as missing values. Set this
+option to <code>character()</code> to indicate no missing values.</p>
+</td></tr>
+<tr><td><code>locale</code></td>
+<td>
+<p>The locale controls defaults that vary from place to place.
+The default locale is US-centric (like R), but you can use
+<code>locale()</code> to create your own locale that controls things like
+the default time zone, encoding, decimal mark, big mark, and day/month
+names.</p>
+</td></tr>
+<tr><td><code>include_na</code></td>
+<td>
+<p>If <code>TRUE</code> and <code>x</code> contains at least one <code>NA</code>, then <code>NA</code>
+is included in the levels of the constructed factor.</p>
+</td></tr>
+<tr><td><code>trim_ws</code></td>
+<td>
+<p>Should leading and trailing whitespace (ASCII spaces and tabs) be trimmed from
+each field before parsing it?</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>Other parsers: 
+<code>col_skip()</code>,
+<code>cols()</code>,
+<code>cols_condense()</code>,
+<code>parse_datetime()</code>,
+<code>parse_guess()</code>,
+<code>parse_logical()</code>,
+<code>parse_number()</code>,
+<code>parse_vector()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># discover the levels from the data
+parse_factor(c("a", "b"))
+parse_factor(c("a", "b", "-99"))
+parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"))
+parse_factor(c("a", "b", "-99"), na = c("", "NA", "-99"), include_na = FALSE)
+
+# provide the levels explicitly
+parse_factor(c("a", "b"), levels = letters[1:5])
+
+x &lt;- c("cat", "dog", "caw")
+animals &lt;- c("cat", "dog", "cow")
+
+# base::factor() silently converts elements that do not match any levels to
+# NA
+factor(x, levels = animals)
+
+# parse_factor() generates same factor as base::factor() but throws a warning
+# and reports problems
+parse_factor(x, levels = animals)
+</code></pre>

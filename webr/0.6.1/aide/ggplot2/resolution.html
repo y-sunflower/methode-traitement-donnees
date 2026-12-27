@@ -1,0 +1,47 @@
+<h2>Compute the &quot;resolution&quot; of a numeric vector</h2>
+<h3>Description</h3>
+
+<p>The resolution is the smallest non-zero distance between adjacent
+values.  If there is only one unique value, then the resolution is defined
+to be one. If x is an integer vector, then it is assumed to represent a
+discrete variable, and the resolution is 1. If the differences are all smaller
+than the tolerance, set resolution to 1.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>resolution(x, zero = TRUE, discrete = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>numeric vector</p>
+</td></tr>
+<tr><td><code>zero</code></td>
+<td>
+<p>should a zero value be automatically included in the
+computation of resolution</p>
+</td></tr>
+<tr><td><code>discrete</code></td>
+<td>
+<p>should vectors mapped with a discrete scale be treated as
+having a resolution of 1?</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>resolution(1:10)
+resolution((1:10) - 0.5)
+resolution((1:10) - 0.5, FALSE)
+
+# Note the difference between numeric and integer vectors
+resolution(c(2, 10, 20, 50))
+resolution(c(2L, 10L, 20L, 50L))
+</code></pre>

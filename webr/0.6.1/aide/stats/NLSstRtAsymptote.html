@@ -1,0 +1,54 @@
+<h2>Horizontal Asymptote on the Right Side</h2>
+<h3>Description</h3>
+
+<p>Provide an initial guess at the horizontal asymptote on the right side
+(i.e., large values of <code>x</code>) of the graph of <code>y</code> versus
+<code>x</code> from the <code>xy</code> object.  Primarily used within
+<code>initial</code> functions for self-starting nonlinear regression
+models.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>NLSstRtAsymptote(xy)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>xy</code></td>
+<td>
+<p>a <code>sortedXyData</code> object</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A single numeric value estimating the horizontal asymptote for large
+<code>x</code>.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>José Pinheiro and Douglas Bates</p>
+
+
+<h3>See Also</h3>
+
+<p><code>sortedXyData</code>,
+<code>NLSstClosestX</code>,
+<code>NLSstLfAsymptote</code>,
+<code>selfStart</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>DNase.2 &lt;- DNase[ DNase$Run == "2", ]
+DN.srt &lt;- sortedXyData( expression(log(conc)), expression(density), DNase.2 )
+NLSstRtAsymptote( DN.srt )
+</code></pre>

@@ -1,0 +1,105 @@
+<h2>Produce boilerplate constructors</h2>
+<h3>Description</h3>
+
+<p>The <code>make_constructor()</code> functions sets up a user-facing constructor for
+ggproto classes. Currently, <code>make_constructor()</code> is implemented for
+<code>Geom</code> classes.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>make_constructor(x, ...)
+
+## S3 method for class 'Geom'
+make_constructor(
+  x,
+  ...,
+  checks = exprs(),
+  omit = character(),
+  env = caller_env()
+)
+
+## S3 method for class 'Stat'
+make_constructor(
+  x,
+  ...,
+  checks = exprs(),
+  omit = character(),
+  env = caller_env()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>An object to setup a constructor for.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Name-value pairs to use as additional arguments in the
+constructor. For layers, these are passed on to <code>layer(params)</code>.</p>
+</td></tr>
+<tr><td><code>checks</code></td>
+<td>
+<p>A list of calls to be evaluated before construction of the
+object, such as one constructed with <code>exprs()</code>.</p>
+</td></tr>
+<tr><td><code>omit</code></td>
+<td>
+<p>A character vector of automatically retrieved argument names
+that should not be converted to user-facing arguments. Useful for
+internally computed variables.</p>
+</td></tr>
+<tr><td><code>env</code></td>
+<td>
+<p>An environment to search for the object.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A function
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># For testing purposes, a geom that returns grobs
+GeomTest &lt;- ggproto(
+  "GeomTest", Geom,
+  draw_group = function(..., grob = grid::pointsGrob()) {
+    return(grob)
+  }
+)
+# Creating a constructor
+geom_test &lt;- make_constructor(GeomTest)
+
+# Note that `grob` is automatically an argument to the function
+names(formals(geom_test))
+
+# Use in a plot
+set.seed(1234)
+p &lt;- ggplot(mtcars, aes(disp, mpg))
+p + geom_test()
+p + geom_test(grob = grid::circleGrob())
+
+# The `checks` argument can be used to evaluate arbitrary expressions in
+# the constructor before building the layer.
+geom_path2 &lt;- make_constructor(
+  GeomPath, checks = rlang::exprs(
+    match.arg(lineend, c("butt", "round", "square")),
+    match.arg(linejoin, c("round", "mitre", "bevel"))
+  )
+)
+
+# Note the inclusion of the expressions
+print(geom_path2)
+
+# Argument mismatch is detected
+try(geom_path2(linejoin = "foo"))
+</code></pre>

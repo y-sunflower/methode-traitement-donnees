@@ -1,0 +1,48 @@
+<h2>Label with mathematical expressions</h2>
+<h3>Description</h3>
+
+<p><code>label_bquote()</code> offers a flexible way of labelling
+facet rows or columns with plotmath expressions. Backquoted
+variables will be replaced with their value in the facet.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>label_bquote(rows = NULL, cols = NULL, default)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>rows</code></td>
+<td>
+<p>Backquoted labelling expression for rows.</p>
+</td></tr>
+<tr><td><code>cols</code></td>
+<td>
+<p>Backquoted labelling expression for columns.</p>
+</td></tr>
+<tr><td><code>default</code></td>
+<td>
+<p>Unused, kept for compatibility.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>labellers, <code>labeller()</code>,
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># The variables mentioned in the plotmath expression must be
+# backquoted and referred to by their names.
+p &lt;- ggplot(mtcars, aes(wt, mpg)) + geom_point()
+p + facet_grid(vs ~ ., labeller = label_bquote(alpha ^ .(vs)))
+p + facet_grid(. ~ vs, labeller = label_bquote(cols = .(vs) ^ .(vs)))
+p + facet_grid(. ~ vs + am, labeller = label_bquote(cols = .(am) ^ .(vs)))
+</code></pre>

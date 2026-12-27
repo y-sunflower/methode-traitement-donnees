@@ -1,0 +1,70 @@
+<h2>Create a list of function calls</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p><code>funs()</code> is deprecated; please use <code>list()</code> instead. We deprecated this
+function because it provided a unique way of specifying anonymous functions,
+rather than adopting the conventions used by purrr and other packages
+in the tidyverse.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>funs(..., .args = list())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>data-masking</code>&gt; A list of functions
+specified by:
+</p>
+
+<ul>
+<li><p> Their name, <code>"mean"</code>
+</p>
+</li>
+<li><p> The function itself, <code>mean</code>
+</p>
+</li>
+<li><p> A call to the function with <code>.</code> as a dummy argument,
+<code>mean(., na.rm = TRUE)</code>
+</p>
+</li></ul>
+
+<p>The following notations are <strong>not</strong> supported, see examples:
+</p>
+
+<ul>
+<li><p> An anonymous function, <code>function(x) mean(x, na.rm = TRUE)</code>
+</p>
+</li>
+<li><p> An anonymous function in <span class="pkg">purrr</span> notation, <code>~mean(., na.rm = TRUE)</code>
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>.args</code>, <code>args</code></td>
+<td>
+<p>A named list of additional arguments to be added to all
+function calls. As <code>funs()</code> is being deprecated, use other methods to
+supply arguments: <code>...</code> argument in scoped verbs or make
+own functions with <code>purrr::partial()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>funs("mean", mean(., na.rm = TRUE))
+# -&gt;
+list(mean = mean, mean = ~ mean(.x, na.rm = TRUE))
+
+funs(m1 = mean, m2 = "mean", m3 = mean(., na.rm = TRUE))
+# -&gt;
+list(m1 = mean, m2 = "mean", m3 = ~ mean(.x, na.rm = TRUE))
+</code></pre>

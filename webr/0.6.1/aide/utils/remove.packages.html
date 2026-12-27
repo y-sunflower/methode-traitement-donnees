@@ -1,0 +1,37 @@
+<h2>Remove Installed Packages</h2>
+<h3>Description</h3>
+
+<p>Removes installed packages/bundles and updates index information
+as necessary.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>remove.packages(pkgs, lib)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>pkgs</code></td>
+<td>
+<p>a character vector with the names of the packages to be removed.</p>
+</td></tr>
+<tr><td><code>lib</code></td>
+<td>
+<p>a character vector giving the library directories to remove the
+packages from.  If missing, defaults to the first element in
+<code>.libPaths()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>On Unix-alikes,
+<code>REMOVE</code> for a command line version;
+</p>
+<p><code>install.packages</code> for installing packages.
+</p>

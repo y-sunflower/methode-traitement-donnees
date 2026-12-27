@@ -1,0 +1,104 @@
+<h2>Apply a function to each element of a vector, and its index</h2>
+<h3>Description</h3>
+
+<p><code>imap(x, ...)</code>, an indexed map, is short hand for
+<code>map2(x, names(x), ...)</code> if <code>x</code> has names, or <code>map2(x, seq_along(x), ...)</code>
+if it does not. This is useful if you need to compute on both the value
+and the position of an element.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>imap(.x, .f, ...)
+
+imap_lgl(.x, .f, ...)
+
+imap_chr(.x, .f, ...)
+
+imap_int(.x, .f, ...)
+
+imap_dbl(.x, .f, ...)
+
+imap_vec(.x, .f, ...)
+
+iwalk(.x, .f, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code></td>
+<td>
+<p>A list or atomic vector.</p>
+</td></tr>
+<tr><td><code>.f</code></td>
+<td>
+<p>A function, specified in one of the following ways:
+</p>
+
+<ul>
+<li><p> A named function, e.g. <code>paste</code>.
+</p>
+</li>
+<li><p> An anonymous function, e.g. <code style="white-space: pre;">\(x, idx) x + idx</code> or
+<code>function(x, idx) x + idx</code>.
+</p>
+</li>
+<li><p> A formula, e.g. <code>~ .x + .y</code>. Use <code>.x</code> to refer to the current element and
+<code>.y</code> to refer to the current index. No longer recommended.
+</p>
+</li></ul>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" target="_blank" rel="noreferrer"><strong>[Experimental]</strong></a>
+</p>
+<p>Wrap a function with <code>in_parallel()</code> to declare that it should be performed
+in parallel. See <code>in_parallel()</code> for more details.
+Use of <code>...</code> is not permitted in this context.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional arguments passed on to the mapped function.
+</p>
+<p>We now generally recommend against using <code>...</code> to pass additional
+(constant) arguments to <code>.f</code>. Instead use a shorthand anonymous function:
+</p>
+<div class="sourceCode R"><pre># Instead of
+x |&gt; map(f, 1, 2, collapse = ",")
+# do:
+x |&gt; map(\(x) f(x, 1, 2, collapse = ","))
+</pre></div>
+<p>This makes it easier to understand which arguments belong to which
+function and will tend to yield better error messages.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A vector the same length as <code>.x</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Other map variants: 
+<code>lmap()</code>,
+<code>map()</code>,
+<code>map2()</code>,
+<code>map_depth()</code>,
+<code>map_if()</code>,
+<code>modify()</code>,
+<code>pmap()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>imap_chr(sample(10), paste)
+
+imap_chr(sample(10), \(x, idx) paste0(idx, ": ", x))
+
+iwalk(mtcars, \(x, idx) cat(idx, ": ", median(x), "\n", sep = ""))
+</code></pre>

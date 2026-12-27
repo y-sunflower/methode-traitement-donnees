@@ -1,0 +1,98 @@
+<h2>Vectorised if-else</h2>
+<h3>Description</h3>
+
+<p><code>if_else()</code> is a vectorized if-else. Compared to the base R equivalent,
+<code>ifelse()</code>, this function allows you to handle missing values in the
+<code>condition</code> with <code>missing</code> and always takes <code>true</code>, <code>false</code>, and <code>missing</code>
+into account when determining what the output type should be.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>if_else(
+  condition,
+  true,
+  false,
+  missing = NULL,
+  ...,
+  ptype = NULL,
+  size = deprecated()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>condition</code></td>
+<td>
+<p>A logical vector</p>
+</td></tr>
+<tr><td><code>true</code>, <code>false</code></td>
+<td>
+<p>Vectors to use for <code>TRUE</code> and <code>FALSE</code> values of
+<code>condition</code>.
+</p>
+<p>Both <code>true</code> and <code>false</code> will be recycled
+to the size of <code>condition</code>.
+</p>
+<p><code>true</code>, <code>false</code>, and <code>missing</code> (if used) will be cast to their common type.</p>
+</td></tr>
+<tr><td><code>missing</code></td>
+<td>
+<p>If not <code>NULL</code>, will be used as the value for <code>NA</code> values of
+<code>condition</code>. Follows the same size and type rules as <code>true</code> and <code>false</code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>These dots are for future extensions and must be empty.</p>
+</td></tr>
+<tr><td><code>ptype</code></td>
+<td>
+<p>An optional prototype declaring the desired output type. If
+supplied, this overrides the common type of <code>true</code>, <code>false</code>, and <code>missing</code>.</p>
+</td></tr>
+<tr><td><code>size</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>Output size is always taken from <code>condition</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A vector with the same size as <code>condition</code> and the same type as the common
+type of <code>true</code>, <code>false</code>, and <code>missing</code>.
+</p>
+<p>Where <code>condition</code> is <code>TRUE</code>, the matching values from <code>true</code>, where it is
+<code>FALSE</code>, the matching values from <code>false</code>, and where it is <code>NA</code>, the matching
+values from <code>missing</code>, if provided, otherwise a missing value will be used.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>vctrs::vec_if_else()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- c(-5:5, NA)
+if_else(x &lt; 0, NA, x)
+
+# Explicitly handle `NA` values in the `condition` with `missing`
+if_else(x &lt; 0, "negative", "positive", missing = "missing")
+
+# Unlike `ifelse()`, `if_else()` preserves types
+x &lt;- factor(sample(letters[1:5], 10, replace = TRUE))
+ifelse(x %in% c("a", "b", "c"), x, NA)
+if_else(x %in% c("a", "b", "c"), x, NA)
+
+# `if_else()` is often useful for creating new columns inside of `mutate()`
+starwars |&gt;
+  mutate(category = if_else(height &lt; 100, "short", "tall"), .keep = "used")
+</code></pre>

@@ -1,0 +1,162 @@
+<h2>Citing R and R Packages in Publications</h2>
+<h3>Description</h3>
+
+<p>How to cite <span class="rlang"><b>R</b></span> and <span class="rlang"><b>R</b></span> packages in publications.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>citation(package = "base", lib.loc = NULL, auto = NULL)
+
+readCitationFile(file, meta = NULL)
+citHeader(...)
+citFooter(...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>package</code></td>
+<td>
+<p>a character string with the name of a single package.
+An error occurs if more than one package name is given.</p>
+</td></tr>
+<tr><td><code>lib.loc</code></td>
+<td>
+<p>a character vector with path names of <span class="rlang"><b>R</b></span> libraries, or
+the directory containing the source for <code>package</code>, or
+<code>NULL</code>.  The default value of <code>NULL</code> corresponds to all
+libraries currently known.  If the default is used, the loaded
+packages are searched before the libraries.</p>
+</td></tr>
+<tr><td><code>auto</code></td>
+<td>
+<p>a logical indicating whether the default citation
+auto-generated from the package &lsquo;<span class="file">DESCRIPTION</span>&rsquo; metadata should
+be used or not, or <code>NULL</code> (default), indicating that a
+&lsquo;<span class="file">CITATION</span>&rsquo; file is used if it exists, or an object of class
+<code>"packageDescription"</code> with package metadata (see
+below).</p>
+</td></tr>
+<tr><td><code>file</code></td>
+<td>
+<p>a file name.</p>
+</td></tr>
+<tr><td><code>meta</code></td>
+<td>
+<p>a list of package metadata as obtained by
+<code>packageDescription</code>, or <code>NULL</code> (the default).</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>character strings (which will be <code>paste</code>d).</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The <span class="rlang"><b>R</b></span> core development team and the very active community of package
+authors have invested a lot of time and effort in creating <span class="rlang"><b>R</b></span> as it is
+today.  Please give credit where credit is due and cite <span class="rlang"><b>R</b></span> and <span class="rlang"><b>R</b></span>
+packages when you use them for data analysis.
+</p>
+<p>Use <code>citation()</code> (without arguments) for information on how to
+cite the base R system in publications.
+</p>
+<p>If <code>citation()</code> is called with <code>package</code> the name of a
+non-base package, as controlled by the <code>auto</code> argument it either
+returns the information contained in the package &lsquo;<span class="file">CITATION</span>&rsquo; file
+or auto-generates citation information from the package
+&lsquo;<span class="file">DESCRIPTION</span>&rsquo; file.  By default (<code>auto = NULL</code>), the
+&lsquo;<span class="file">CITATION</span>&rsquo; file is used if it exists, in which case it is read
+via <code>readCitationFile</code> with <code>meta</code> equal to
+<code>packageDescription(package, lib.loc)</code>.  One can force
+auto-generation via <code>auto = TRUE</code>.
+</p>
+<p>The auto-generated citation includes <abbr>URL</abbr>s for packages
+installed from the standard repositories CRAN and Bioconductor and
+from development platforms such as GitHub, GitLab, or
+R-Forge.  In case of CRAN and Bioconductor, <abbr>DOI</abbr>s are
+included as well.
+</p>
+<p>Packages can use an &lsquo;<span class="samp">Authors@R</span>&rsquo; field in their
+&lsquo;<span class="file">DESCRIPTION</span>&rsquo; to provide (<span class="rlang"><b>R</b></span> code giving) a
+<code>person</code> object with a refined, machine-readable
+description of the package &ldquo;authors&rdquo; (in particular specifying
+their precise roles).  Only those with an author role will be
+included in the auto-generated citation.
+</p>
+<p>If the object returned by <code>citation()</code> contains only one reference,
+the associated print method shows both a text version and a BibTeX
+entry for it. If a package has more than one reference then only the
+text versions are shown. This threshold is controlled by
+<code>options("citation.bibtex.max")</code>.
+The BibTeX versions can also be obtained using
+function <code>toBibtex()</code> (see the examples below).
+</p>
+<p>The &lsquo;<span class="file">CITATION</span>&rsquo; file of an R package should be placed in the
+&lsquo;<span class="file">inst</span>&rsquo; subdirectory of the package source.  The file is an R
+source file and may contain arbitrary R commands including
+conditionals and computations.  Function <code>readCitationFile()</code> is
+used by <code>citation()</code> to extract the information in
+&lsquo;<span class="file">CITATION</span>&rsquo; files.  The file is <code>source()</code>ed by the R
+parser in a temporary environment and all resulting bibliographic
+objects (specifically, inheriting from <code>"bibentry"</code>) are
+collected.
+These are typically produced by one or more <code>bibentry()</code>
+calls, optionally preceded by a <code>citHeader()</code> and followed
+by a <code>citFooter()</code> call.
+One can include an auto-generated package citation in the
+&lsquo;<span class="file">CITATION</span>&rsquo; file via <code>citation(auto = meta)</code>.
+</p>
+<p><code>readCitationFile</code> makes use of the <code>Encoding</code> element (if
+any) of <code>meta</code> to determine the encoding of the file.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An object of class <code>"citation"</code>, inheriting from class
+<code>"bibentry"</code>; see there, notably for the
+<code>print</code> and <code>format</code> methods.
+</p>
+<p><code>citHeader</code> and <code>citFooter</code> return an empty
+<code>"bibentry"</code> storing &ldquo;outer&rdquo; header/footer text
+for the package citation.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>bibentry</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## the basic R reference
+citation()
+
+## extract the BibTeX entry from the return value
+x &lt;- citation()
+toBibtex(x)
+
+## references for a package
+citation("lattice")
+citation("lattice", auto = TRUE)  # request the Manual-type reference
+citation("foreign")
+
+## a CITATION file with more than one bibentry:
+file.show(system.file("CITATION", package="mgcv"))
+cm &lt;- citation("mgcv")
+cm # header, text references, plus "reminder" about getting BibTeX
+print(cm, bibtex = TRUE) # each showing its bibtex code
+
+## a CITATION file including citation(auto = meta)
+file.show(system.file("CITATION", package="nlme"))
+citation("nlme")
+
+</code></pre>

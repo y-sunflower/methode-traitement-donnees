@@ -1,0 +1,59 @@
+<h2>Give Search Path for R Objects</h2>
+<h3>Description</h3>
+
+<p>Gives a list of <code>attach</code>ed <em>packages</em>
+(see <code>library</code>), and <span class="rlang"><b>R</b></span> objects, usually
+<code>data.frames</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>search()
+searchpaths()
+</code></pre>
+
+
+<h3>Value</h3>
+
+<p>A character vector, starting with <code>".GlobalEnv"</code>, and
+ending with <code>"package:base"</code> which is <span class="rlang"><b>R</b></span>'s <span class="pkg">base</span> package
+required always.
+</p>
+<p><code>searchpaths</code> gives a similar character vector, with the
+entries for packages being the path to the directory from which the
+namespace was loaded.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.  (<code>search</code>.)
+</p>
+<span></span><p>Chambers JM (1998).
+<em>Programming with Data</em>.
+Springer, New York.
+ISBN 978-0-387-98503-9.  (<code>searchpaths</code>.)
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>.packages</code> to list just the packages on the search path,
+and <code>path.package</code> for the associated directories.
+</p>
+<p><code>loadedNamespaces</code> to list loaded namespaces.
+</p>
+<p><code>attach</code> and <code>detach</code> to change the
+search path, <code>objects</code> to find <span class="rlang"><b>R</b></span> objects in there.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>search()
+searchpaths()
+</code></pre>

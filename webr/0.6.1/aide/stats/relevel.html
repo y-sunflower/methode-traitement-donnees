@@ -1,0 +1,59 @@
+<h2>Reorder Levels of Factor</h2>
+<h3>Description</h3>
+
+<p>The levels of a factor are re-ordered so that the level specified by
+<code>ref</code> is first and the others are moved down. This is useful
+for <code>contr.treatment</code> contrasts which take the first level as
+the reference.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>relevel(x, ref, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an unordered factor.</p>
+</td></tr>
+<tr><td><code>ref</code></td>
+<td>
+<p>the reference level, typically a string.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>additional arguments for future methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This, as <code>reorder()</code>, is a special case of simply calling
+<code>factor(x, levels = levels(x)[....])</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A factor of the same length as <code>x</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>factor</code>, <code>contr.treatment</code>,
+<code>levels</code>, <code>reorder</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>warpbreaks$tension &lt;- relevel(warpbreaks$tension, ref = "M")
+summary(lm(breaks ~ wool + tension, data = warpbreaks))
+</code></pre>

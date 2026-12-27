@@ -1,0 +1,43 @@
+<h2>Is x a date-time object?</h2>
+<h3>Description</h3>
+
+<p>An instant is a specific moment in time. Most common date-time
+objects (e.g, POSIXct, POSIXlt, and Date objects) are instants.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is.instant(x)
+
+is.timepoint(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>an R object</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>TRUE if x is a POSIXct, POSIXlt, or Date object, FALSE otherwise.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>is.timespan()</code>, <code>is.POSIXt()</code>, <code>is.Date()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>is.instant(as.Date("2009-08-03")) # TRUE
+is.timepoint(5) # FALSE
+</code></pre>

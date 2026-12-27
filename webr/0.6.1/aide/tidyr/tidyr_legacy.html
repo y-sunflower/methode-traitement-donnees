@@ -1,0 +1,51 @@
+<h2>Legacy name repair</h2>
+<h3>Description</h3>
+
+<p>Ensures all column names are unique using the approach found in
+tidyr 0.8.3 and earlier. Only use this function if you want to preserve
+the naming strategy, otherwise you're better off adopting the new
+tidyverse standard with <code>name_repair = "universal"</code>
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>tidyr_legacy(nms, prefix = "V", sep = "")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>nms</code></td>
+<td>
+<p>Character vector of names</p>
+</td></tr>
+<tr><td><code>prefix</code></td>
+<td>
+<p>prefix Prefix to use for unnamed column</p>
+</td></tr>
+<tr><td><code>sep</code></td>
+<td>
+<p>Separator to use between name and unique suffix</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>df &lt;- tibble(x = 1:2, y = list(tibble(x = 3:5), tibble(x = 4:7)))
+
+# Doesn't work because it would produce a data frame with two
+# columns called x
+## Not run: 
+unnest(df, y)
+
+## End(Not run)
+
+# The new tidyverse standard:
+unnest(df, y, names_repair = "universal")
+
+# The old tidyr approach
+unnest(df, y, names_repair = tidyr_legacy)
+</code></pre>

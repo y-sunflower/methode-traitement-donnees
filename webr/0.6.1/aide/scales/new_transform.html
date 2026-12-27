@@ -1,0 +1,102 @@
+<h2>Create a new transformation object</h2>
+<h3>Description</h3>
+
+<p>A transformation encapsulates a transformation and its inverse, as well
+as the information needed to create pleasing breaks and labels. The <code>breaks()</code>
+function is applied on the un-transformed range of the data, and the
+<code>format()</code> function takes the output of the <code>breaks()</code> function and returns
+well-formatted labels. Transformations may also include the derivatives of the
+transformation and its inverse, but are not required to.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>new_transform(
+  name,
+  transform,
+  inverse,
+  d_transform = NULL,
+  d_inverse = NULL,
+  breaks = extended_breaks(),
+  minor_breaks = regular_minor_breaks(),
+  format = format_format(),
+  domain = c(-Inf, Inf)
+)
+
+trans_new(
+  name,
+  transform,
+  inverse,
+  d_transform = NULL,
+  d_inverse = NULL,
+  breaks = extended_breaks(),
+  minor_breaks = regular_minor_breaks(),
+  format = format_format(),
+  domain = c(-Inf, Inf)
+)
+
+is.transform(x)
+
+is.trans(x)
+
+as.transform(x, arg = deparse(substitute(x)))
+
+as.trans(x, arg = deparse(substitute(x)))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>name</code></td>
+<td>
+<p>transformation name</p>
+</td></tr>
+<tr><td><code>transform</code></td>
+<td>
+<p>function, or name of function, that performs the
+transformation</p>
+</td></tr>
+<tr><td><code>inverse</code></td>
+<td>
+<p>function, or name of function, that performs the
+inverse of the transformation</p>
+</td></tr>
+<tr><td><code>d_transform</code></td>
+<td>
+<p>Optional function, or name of function, that gives the
+derivative of the transformation. May be <code>NULL</code>.</p>
+</td></tr>
+<tr><td><code>d_inverse</code></td>
+<td>
+<p>Optional function, or name of function, that gives the
+derivative of the inverse of the transformation. May be <code>NULL</code>.</p>
+</td></tr>
+<tr><td><code>breaks</code></td>
+<td>
+<p>default breaks function for this transformation. The breaks
+function is applied to the un-transformed data.</p>
+</td></tr>
+<tr><td><code>minor_breaks</code></td>
+<td>
+<p>default minor breaks function for this transformation.</p>
+</td></tr>
+<tr><td><code>format</code></td>
+<td>
+<p>default format for this transformation. The format is applied
+to breaks generated on the un-transformed data.</p>
+</td></tr>
+<tr><td><code>domain</code></td>
+<td>
+<p>the allowed range of the data to be transformed. The function
+in the <code>transform</code> argument is expected to be able to transform the <code>domain</code>
+argument.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>transform_asinh</code>, <code>transform_asn</code>, <code>transform_atanh</code>, <code>transform_boxcox</code>, <code>transform_compose</code>, <code>transform_date</code>, <code>transform_exp</code>, <code>transform_hms</code>, <code>transform_identity</code>, <code>transform_log</code>, <code>transform_log10</code>, <code>transform_log1p</code>, <code>transform_log2</code>, <code>transform_logit</code>, <code>transform_modulus</code>, <code>transform_probability</code>, <code>transform_probit</code>, <code>transform_pseudo_log</code>, <code>transform_reciprocal</code>, <code>transform_reverse</code>, <code>transform_sqrt</code>, <code>transform_time</code>, <code>transform_timespan</code>, <code>transform_yj</code>
+</p>

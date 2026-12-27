@@ -1,0 +1,59 @@
+<h2>Operators on the Date Class</h2>
+<h3>Description</h3>
+
+<p>Operators for the <code>"Date"</code> class.
+</p>
+<p>There is an <code>Ops</code> method and specific
+methods for <code>+</code> and <code>-</code> for the <code>Date</code> class.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>date + x
+x + date
+date - x
+date1 lop date2
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>date</code></td>
+<td>
+<p>an object of class <code>"Date"</code>.</p>
+</td></tr>
+<tr><td><code>date1</code>, <code>date2</code></td>
+<td>
+<p>date objects or character vectors.  (Character
+vectors are converted by <code>as.Date</code>.)</p>
+</td></tr>
+<tr><td><code>x</code></td>
+<td>
+<p>a numeric vector (in days) <em>or</em> an object of class
+<code>"difftime"</code>, rounded to the nearest whole day.</p>
+</td></tr>
+<tr><td><code>lop</code></td>
+<td>
+<p>one of <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>
+or <code>&gt;=</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>x</code> does not need to be integer if specified as a numeric vector,
+but see the comments about fractional days in the help for
+<code>Dates</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+(z &lt;- Sys.Date())
+z + 10
+z &lt; c("2009-06-01", "2010-01-01", "2015-01-01")
+</code></pre>

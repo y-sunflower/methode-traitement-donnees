@@ -1,0 +1,86 @@
+<h2>Print Matrices, Old-style</h2>
+<h3>Description</h3>
+
+<p>An earlier method for printing matrices, provided for S compatibility.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>prmatrix(x, rowlab =, collab =,
+         quote = TRUE, right = FALSE, na.print = NULL, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>numeric or character matrix.</p>
+</td></tr>
+<tr><td><code>rowlab</code>, <code>collab</code></td>
+<td>
+<p>(optional) character vectors giving row or column
+names respectively.  By default, these are taken from
+<code>dimnames(x)</code>.</p>
+</td></tr>
+<tr><td><code>quote</code></td>
+<td>
+<p>logical; if <code>TRUE</code> and <code>x</code> is of mode
+<code>"character"</code>, <em>quotes</em> (&lsquo;<span class="samp">"</span>&rsquo;) are used.</p>
+</td></tr> 
+<tr><td><code>right</code></td>
+<td>
+<p> if <code>TRUE</code> and <code>x</code> is of mode
+<code>"character"</code>, the output columns are <em>right</em>-justified.</p>
+</td></tr>
+<tr><td><code>na.print</code></td>
+<td>
+<p>how <code>NA</code>s are printed.  If this is non-null, its
+value is used to represent <code>NA</code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>arguments for <code>print</code> methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>prmatrix</code> is an earlier form of <code>print.matrix</code>, and
+is very similar to the S function of the same name.
+</p>
+
+
+<h3>Value</h3>
+
+<p>Invisibly returns its argument, <code>x</code>.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>print.default</code>, and other <code>print</code> methods.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>prmatrix(m6 &lt;- diag(6), rowlab = rep("", 6), collab = rep("", 6))
+
+chm &lt;- matrix(scan(system.file("help", "AnIndex", package = "splines"),
+                   what = ""), , 2, byrow = TRUE)
+chm  # uses print.matrix()
+prmatrix(chm, collab = paste("Column", 1:3), right = TRUE, quote = FALSE)
+</code></pre>

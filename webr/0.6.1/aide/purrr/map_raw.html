@@ -1,0 +1,23 @@
+<h2>Functions that return raw vectors</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>These functions were deprecated in purrr 1.0.0 because they are of limited
+use and you can now use <code>map_vec()</code> instead. They are variants of <code>map()</code>,
+<code>map2()</code>, <code>imap()</code>, <code>pmap()</code>, and <code>flatten()</code> that return raw vectors.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>map_raw(.x, .f, ...)
+
+map2_raw(.x, .y, .f, ...)
+
+imap_raw(.x, .f, ...)
+
+pmap_raw(.l, .f, ...)
+
+flatten_raw(.x)
+</code></pre>

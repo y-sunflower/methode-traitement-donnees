@@ -1,0 +1,37 @@
+<h2>Select variables</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p><code>vars()</code> is superseded because it is only needed for the scoped verbs (i.e.
+<code>mutate_at()</code>, <code>summarise_at()</code>, and friends), which have been been
+superseded in favour of <code>across()</code>. See <code>vignette("colwise")</code> for details.
+</p>
+<p>This helper is intended to provide tidy-select semantics for scoped verbs
+like <code>mutate_at()</code> and <code>summarise_at()</code>. Note that anywhere you can supply
+<code>vars()</code> specification, you can also supply a numeric vector of column
+positions or a character vector of column names.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>vars(...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Variables to operate on.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>all_vars()</code> and <code>any_vars()</code> for other quoting
+functions that you can use with scoped verbs.
+</p>

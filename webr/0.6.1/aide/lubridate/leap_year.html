@@ -1,0 +1,40 @@
+<h2>Is a year a leap year?</h2>
+<h3>Description</h3>
+
+<p>If x is a recognized date-time object, leap_year will return whether x occurs during
+a leap year. If x is a number, it is interpreted as a year in the Gregorian calendar
+and <code>leap_year</code> returns <code>TRUE</code> if it is a leap year.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>leap_year(date)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>date</code></td>
+<td>
+<p>a date-time object or a year</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>TRUE if x is a leap year, FALSE otherwise
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- as.Date("2009-08-02")
+leap_year(x) # FALSE
+leap_year(2009) # FALSE
+leap_year(2008) # TRUE
+leap_year(1900) # FALSE
+leap_year(2000) # TRUE
+</code></pre>

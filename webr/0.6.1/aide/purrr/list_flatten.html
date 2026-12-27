@@ -1,0 +1,103 @@
+<h2>Flatten a list</h2>
+<h3>Description</h3>
+
+<p>Flattening a list removes a single layer of internal hierarchy,
+i.e. it inlines elements that are lists leaving non-lists alone.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>list_flatten(
+  x,
+  ...,
+  is_node = NULL,
+  name_spec = "{outer}_{inner}",
+  name_repair = c("minimal", "unique", "check_unique", "universal")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A list.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>These dots are for future extensions and must be empty.</p>
+</td></tr>
+<tr><td><code>is_node</code></td>
+<td>
+<p>A predicate function that determines whether an element is
+a node (by returning <code>TRUE</code>) or a leaf (by returning <code>FALSE</code>). The
+default value, <code>NULL</code>, treats simple lists as nodes and everything else
+(including richer objects like data frames and linear models) as leaves,
+using <code>vctrs::obj_is_list()</code>. To recurse into all objects built on lists
+use <code>is.list()</code>.</p>
+</td></tr>
+<tr><td><code>name_spec</code></td>
+<td>
+<p>If both inner and outer names are present, control
+how they are combined. Should be a glue specification that uses
+variables <code>inner</code> and <code>outer</code>.</p>
+</td></tr>
+<tr><td><code>name_repair</code></td>
+<td>
+<p>One of <code>"minimal"</code>, <code>"unique"</code>, <code>"universal"</code>, or
+<code>"check_unique"</code>. See <code>vctrs::vec_as_names()</code> for the meaning of these
+options.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list of the same type as <code>x</code>. The list might be shorter
+if <code>x</code> contains empty lists, the same length if it contains lists
+of length 1 or no sub-lists, or longer if it contains lists of
+length &gt; 1.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- list(1, list(2, 3), list(4, list(5)))
+x |&gt; list_flatten() |&gt; str()
+x |&gt; list_flatten() |&gt; list_flatten() |&gt; str()
+
+# Flat lists are left as is
+list(1, 2, 3, 4, 5) |&gt; list_flatten() |&gt; str()
+
+# Empty lists will disappear
+list(1, list(), 2, list(3)) |&gt; list_flatten() |&gt; str()
+
+# Another way to see this is that it reduces the depth of the list
+x &lt;- list(
+  list(),
+  list(list())
+)
+x |&gt; pluck_depth()
+x |&gt; list_flatten() |&gt; pluck_depth()
+
+# Use name_spec to control how inner and outer names are combined
+x &lt;- list(x = list(a = 1, b = 2), y = list(c = 1, d = 2))
+x |&gt; list_flatten() |&gt; names()
+x |&gt; list_flatten(name_spec = "{outer}") |&gt; names()
+x |&gt; list_flatten(name_spec = "{inner}") |&gt; names()
+
+# Set `is_node = is.list` to also flatten richer objects built on lists like
+# data frames and linear models
+df &lt;- data.frame(x = 1:3, y = 4:6)
+x &lt;- list(
+  a_string = "something",
+  a_list = list(1:3, "else"),
+  a_df = df
+)
+x |&gt; list_flatten(is_node = is.list)
+
+# Note that objects that are already "flat" retain their classes
+list_flatten(df, is_node = is.list)
+</code></pre>

@@ -1,0 +1,27 @@
+<h2>Determine whether progress bars should be shown</h2>
+<h3>Description</h3>
+
+<p>By default, readr shows progress bars. However, progress reporting is
+suppressed if any of the following conditions hold:
+</p>
+
+<ul>
+<li><p> The bar is explicitly disabled by setting
+<code>options(readr.show_progress = FALSE)</code>.
+</p>
+</li>
+<li><p> The code is run in a non-interactive session, as determined by
+<code>rlang::is_interactive()</code>.
+</p>
+</li>
+<li><p> The code is run in an RStudio notebook chunk, as determined by
+<code>getOption("rstudio.notebook.executing")</code>.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>show_progress()
+</code></pre>

@@ -1,0 +1,44 @@
+<h2>Merge a parent element into a child element</h2>
+<h3>Description</h3>
+
+<p>This is a generic and element classes must provide an implementation of this
+method
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>merge_element(new, old, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>new</code></td>
+<td>
+<p>The child element in the theme hierarchy</p>
+</td></tr>
+<tr><td><code>old</code></td>
+<td>
+<p>The parent element in the theme hierarchy</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A modified version of <code>new</code> updated with the properties of
+<code>old</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>new &lt;- element_text(colour = "red")
+old &lt;- element_text(colour = "blue", size = 10)
+
+# Adopt size but ignore colour
+merge_element(new, old)
+
+</code></pre>

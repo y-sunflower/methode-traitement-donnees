@@ -1,0 +1,51 @@
+<h2>System Date and Time</h2>
+<h3>Description</h3>
+
+<p>Returns a character string of the current system date and time.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>date()</code></pre>
+
+
+<h3>Value</h3>
+
+<p>The string has the form <code>"Fri Aug 20 11:11:00 1999"</code>, i.e.,
+length 24, since it relies on POSIX's <code>ctime</code> ensuring the above
+fixed format.  Timezone and Daylight Saving Time are taken account of,
+but <em>not</em> indicated in the result.
+</p>
+<p>The day and month abbreviations are always in English, irrespective
+of locale.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>Sys.Date</code> and <code>Sys.time</code>; <code>Date</code>
+and
+<code>DateTimeClasses</code> for objects representing date and time.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+(d &lt;- date())
+nchar(d) == 24
+
+## something similar in the current locale
+##   depending on ctime; e.g. %e could be %d:
+format(Sys.time(), "%a %b %e %H:%M:%S %Y")
+</code></pre>

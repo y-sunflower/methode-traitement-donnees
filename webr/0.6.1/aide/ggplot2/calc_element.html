@@ -1,0 +1,57 @@
+<h2>Calculate the element properties, by inheriting properties from its parents</h2>
+<h3>Description</h3>
+
+<p>Calculate the element properties, by inheriting properties from its parents
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>calc_element(
+  element,
+  theme,
+  verbose = FALSE,
+  skip_blank = FALSE,
+  call = caller_env()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>element</code></td>
+<td>
+<p>The name of the theme element to calculate</p>
+</td></tr>
+<tr><td><code>theme</code></td>
+<td>
+<p>A theme object (like <code>theme_grey()</code>)</p>
+</td></tr>
+<tr><td><code>verbose</code></td>
+<td>
+<p>If TRUE, print out which elements this one inherits from</p>
+</td></tr>
+<tr><td><code>skip_blank</code></td>
+<td>
+<p>If TRUE, elements of type <code>element_blank</code> in the
+inheritance hierarchy will be ignored.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>t &lt;- theme_grey()
+calc_element('text', t)
+
+# Compare the "raw" element definition to the element with calculated inheritance
+t$axis.text.x
+calc_element('axis.text.x', t, verbose = TRUE)
+
+# This reports that axis.text.x inherits from axis.text,
+# which inherits from text. You can view each of them with:
+t$axis.text.x
+t$axis.text
+t$text
+</code></pre>

@@ -1,0 +1,39 @@
+<h2>Translating shape strings</h2>
+<h3>Description</h3>
+
+<p><code>translate_shape_string()</code> is a helper function for translating point shapes
+given as a character vector into integers that are interpreted by the
+grid system.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>translate_shape_string(shape_string)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>shape_string</code></td>
+<td>
+<p>A character vector giving point shapes. Non-character
+input will be returned.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An integer vector with translated shapes.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>translate_shape_string(c("circle", "square", "triangle"))
+
+# Strings with 1 or less characters are interpreted as symbols
+translate_shape_string(c("a", "b", "?"))
+</code></pre>

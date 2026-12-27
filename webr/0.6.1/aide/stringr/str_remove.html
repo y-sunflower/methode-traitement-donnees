@@ -1,0 +1,59 @@
+<h2>Remove matched patterns</h2>
+<h3>Description</h3>
+
+<p>Remove matches, i.e. replace them with <code>""</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_remove(string, pattern)
+
+str_remove_all(string, pattern)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>pattern</code></td>
+<td>
+<p>Pattern to look for.
+</p>
+<p>The default interpretation is a regular expression, as described in
+<code>vignette("regular-expressions")</code>. Use <code>regex()</code> for finer control of the
+matching behaviour.
+</p>
+<p>Match a fixed string (i.e. by comparing only bytes), using
+<code>fixed()</code>. This is fast, but approximate. Generally,
+for matching human text, you'll want <code>coll()</code> which
+respects character matching rules for the specified locale.
+</p>
+<p>You can not match boundaries, including <code>""</code>, with this function.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector the same length as <code>string</code>/<code>pattern</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>str_replace()</code> for the underlying implementation.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fruits &lt;- c("one apple", "two pears", "three bananas")
+str_remove(fruits, "[aeiou]")
+str_remove_all(fruits, "[aeiou]")
+</code></pre>

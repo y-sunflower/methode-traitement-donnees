@@ -1,0 +1,64 @@
+<h2>Remove duplicated strings</h2>
+<h3>Description</h3>
+
+<p><code>str_unique()</code> removes duplicated values, with optional control over
+how duplication is measured.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_unique(string, locale = "en", ignore_case = FALSE, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>locale</code></td>
+<td>
+<p>Locale to use for comparisons. See
+<code>stringi::stri_locale_list()</code> for all possible options.
+Defaults to &quot;en&quot; (English) to ensure that default behaviour is
+consistent across platforms.</p>
+</td></tr>
+<tr><td><code>ignore_case</code></td>
+<td>
+<p>Ignore case when comparing strings?</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Other options used to control collation. Passed on to
+<code>stringi::stri_opts_collator()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector, usually shorter than <code>string</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>unique()</code>, <code>stringi::stri_unique()</code> which this function wraps.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>str_unique(c("a", "b", "c", "b", "a"))
+
+str_unique(c("a", "b", "c", "B", "A"))
+str_unique(c("a", "b", "c", "B", "A"), ignore_case = TRUE)
+
+# Use ... to pass additional arguments to stri_unique()
+str_unique(c("motley", "mötley", "pinguino", "pingüino"))
+str_unique(c("motley", "mötley", "pinguino", "pingüino"), strength = 1)
+</code></pre>

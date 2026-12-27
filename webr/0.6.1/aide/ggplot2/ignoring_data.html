@@ -1,0 +1,45 @@
+<h2>Ignoring and exposing data</h2>
+<h3>Description</h3>
+
+<p>The <code>.ignore_data()</code> function is used to hide <code style="white-space: pre;">&lt;AsIs&gt;</code> columns during
+scale interactions in <code>ggplot_build()</code>. The <code>.expose_data()</code> function is
+used to restore hidden columns.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>.ignore_data(data)
+
+.expose_data(data)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>data</code></td>
+<td>
+<p>A list of <code style="white-space: pre;">&lt;data.frame&gt;</code>s.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A modified list of <code style="white-space: pre;">&lt;data.frame&gt;s</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>data &lt;- list(
+  data.frame(x = 1:3, y = I(1:3)),
+  data.frame(w = I(1:3), z = 1:3)
+)
+
+ignored &lt;- .ignore_data(data)
+str(ignored)
+
+.expose_data(ignored)
+</code></pre>

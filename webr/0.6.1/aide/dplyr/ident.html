@@ -1,0 +1,37 @@
+<h2>Flag a character vector as SQL identifiers</h2>
+<h3>Description</h3>
+
+<p><code>ident()</code> takes strings and turns them as database identifiers (e.g. table
+or column names) quoting them using the identifer rules for your database.
+<code>ident_q()</code> does the same, but assumes the names have already been
+quoted, preventing them from being quoted again.
+</p>
+<p>These are generally for internal use only; if you need to supply an
+table name that is qualified with schema or catalog, or has already been
+quoted for some other reason, use <code>I()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ident(...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>A character vector, or name-value pairs.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Identifiers are escaped with "
+
+ident("x")
+
+</code></pre>

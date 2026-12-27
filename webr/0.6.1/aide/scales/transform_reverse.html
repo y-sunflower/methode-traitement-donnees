@@ -1,0 +1,21 @@
+<h2>Reverse transformation</h2>
+<h3>Description</h3>
+
+<p>reversing transformation works by multiplying the input with -1. This means
+that reverse transformation cannot easily be composed with transformations
+that require positive input unless the reversing is done as a final step.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>transform_reverse()
+
+reverse_trans()
+</code></pre>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>plot(transform_reverse(), xlim = c(-1, 1))
+</code></pre>

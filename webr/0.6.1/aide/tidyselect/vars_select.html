@@ -1,0 +1,59 @@
+<h2>Select or rename variables</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#questioning" target="_blank" rel="noreferrer"><strong>[Questioning]</strong></a>
+</p>
+<p>Please use <code>eval_select()</code> and <code>eval_rename()</code> instead. See
+<code>vignette("tidyselect")</code> to get started.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>vars_select(
+  .vars,
+  ...,
+  .include = character(),
+  .exclude = character(),
+  .strict = TRUE
+)
+
+vars_rename(.vars, ..., .strict = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.vars</code></td>
+<td>
+<p>A character vector of existing column names.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Selection inputs. See the help for selection helpers.</p>
+</td></tr>
+<tr><td><code>.include</code>, <code>.exclude</code></td>
+<td>
+<p>Character vector of column names to always
+include/exclude.</p>
+</td></tr>
+<tr><td><code>.strict</code></td>
+<td>
+<p>If <code>TRUE</code>, will throw an error if you attempt to select or
+rename a variable that doesn't exist.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named character vector. Values are existing column names,
+names are new names.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>vars_pull()</code>
+</p>

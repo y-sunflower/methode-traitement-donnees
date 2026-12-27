@@ -1,0 +1,173 @@
+<h2>Map/modify elements at given depth</h2>
+<h3>Description</h3>
+
+<p><code>map_depth()</code> calls <code>map(.y, .f)</code> on all <code>.y</code> at the specified <code>.depth</code> in
+<code>.x</code>. <code>modify_depth()</code> calls <code>modify(.y, .f)</code> on <code>.y</code> at the specified
+<code>.depth</code> in <code>.x</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>map_depth(.x, .depth, .f, ..., .ragged = .depth &lt; 0, .is_node = NULL)
+
+modify_depth(.x, .depth, .f, ..., .ragged = .depth &lt; 0, .is_node = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code></td>
+<td>
+<p>A list or atomic vector.</p>
+</td></tr>
+<tr><td><code>.depth</code></td>
+<td>
+<p>Level of <code>.x</code> to map on. Use a negative value to
+count up from the lowest level of the list.
+</p>
+
+<ul>
+<li> <p><code>map_depth(x, 0, fun)</code> is equivalent to <code>fun(x)</code>.
+</p>
+</li>
+<li> <p><code>map_depth(x, 1, fun)</code> is equivalent to <code>x &lt;- map(x, fun)</code>
+</p>
+</li>
+<li> <p><code>map_depth(x, 2, fun)</code> is equivalent to <code style="white-space: pre;">x &lt;- map(x, \(y) map(y, fun))</code>
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>.f</code></td>
+<td>
+<p>A function, specified in one of the following ways:
+</p>
+
+<ul>
+<li><p> A named function, e.g. <code>mean</code>.
+</p>
+</li>
+<li><p> An anonymous function, e.g. <code style="white-space: pre;">\(x) x + 1</code> or <code>function(x) x + 1</code>.
+</p>
+</li>
+<li><p> A formula, e.g. <code>~ .x + 1</code>. Use <code>.x</code> to refer to the first
+argument. No longer recommended.
+</p>
+</li>
+<li><p> A string, integer, or list, e.g. <code>"idx"</code>, <code>1</code>, or <code>list("idx", 1)</code> which
+are shorthand for <code style="white-space: pre;">\(x) pluck(x, "idx")</code>, <code style="white-space: pre;">\(x) pluck(x, 1)</code>, and
+<code style="white-space: pre;">\(x) pluck(x, "idx", 1)</code> respectively. Optionally supply <code>.default</code> to
+set a default value if the indexed element is <code>NULL</code> or does not exist.
+</p>
+</li></ul>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" target="_blank" rel="noreferrer"><strong>[Experimental]</strong></a>
+</p>
+<p>Wrap a function with <code>in_parallel()</code> to declare that it should be performed
+in parallel. See <code>in_parallel()</code> for more details.
+Use of <code>...</code> is not permitted in this context.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Additional arguments passed on to the mapped function.
+</p>
+<p>We now generally recommend against using <code>...</code> to pass additional
+(constant) arguments to <code>.f</code>. Instead use a shorthand anonymous function:
+</p>
+<div class="sourceCode R"><pre># Instead of
+x |&gt; map(f, 1, 2, collapse = ",")
+# do:
+x |&gt; map(\(x) f(x, 1, 2, collapse = ","))
+</pre></div>
+<p>This makes it easier to understand which arguments belong to which
+function and will tend to yield better error messages.</p>
+</td></tr>
+<tr><td><code>.ragged</code></td>
+<td>
+<p>If <code>TRUE</code>, will apply to leaves, even if they're not
+at depth <code>.depth</code>. If <code>FALSE</code>, will throw an error if there are
+no elements at depth <code>.depth</code>.</p>
+</td></tr>
+<tr><td><code>.is_node</code></td>
+<td>
+<p>A predicate function that determines whether an element is
+a node (by returning <code>TRUE</code>) or a leaf (by returning <code>FALSE</code>). The
+default value, <code>NULL</code>, treats simple lists as nodes and everything else
+(including richer objects like data frames and linear models) as leaves,
+using <code>vctrs::obj_is_list()</code>. To recurse into all objects built on lists
+use <code>is.list()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>modify_tree()</code> for a recursive version of <code>modify_depth()</code> that
+allows you to apply a function to every leaf or every node.
+</p>
+<p>Other map variants: 
+<code>imap()</code>,
+<code>lmap()</code>,
+<code>map()</code>,
+<code>map2()</code>,
+<code>map_if()</code>,
+<code>modify()</code>,
+<code>pmap()</code>
+</p>
+<p>Other modify variants: 
+<code>modify()</code>,
+<code>modify_tree()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># map_depth() -------------------------------------------------
+# Use `map_depth()` to recursively traverse nested vectors and map
+# a function at a certain depth:
+x &lt;- list(a = list(foo = 1:2, bar = 3:4), b = list(baz = 5:6))
+x |&gt; str()
+x |&gt; map_depth(2, \(y) paste(y, collapse = "/")) |&gt; str()
+
+# Equivalent to:
+x |&gt; map(\(y) map(y, \(z) paste(z, collapse = "/"))) |&gt; str()
+
+# When ragged is TRUE, `.f()` will also be passed leaves at depth &lt; `.depth`
+x &lt;- list(1, list(1, list(1, list(1, 1))))
+x |&gt; str()
+x |&gt; map_depth(4, \(x) length(unlist(x)), .ragged = TRUE) |&gt; str()
+x |&gt; map_depth(3, \(x) length(unlist(x)), .ragged = TRUE) |&gt; str()
+x |&gt; map_depth(2, \(x) length(unlist(x)), .ragged = TRUE) |&gt; str()
+x |&gt; map_depth(1, \(x) length(unlist(x)), .ragged = TRUE) |&gt; str()
+x |&gt; map_depth(0, \(x) length(unlist(x)), .ragged = TRUE) |&gt; str()
+
+# modify_depth() -------------------------------------------------
+l1 &lt;- list(
+  obj1 = list(
+    prop1 = list(param1 = 1:2, param2 = 3:4),
+    prop2 = list(param1 = 5:6, param2 = 7:8)
+  ),
+  obj2 = list(
+    prop1 = list(param1 = 9:10, param2 = 11:12),
+    prop2 = list(param1 = 12:14, param2 = 15:17)
+  )
+)
+
+# In the above list, "obj" is level 1, "prop" is level 2 and "param"
+# is level 3. To apply sum() on all params, we map it at depth 3:
+l1 |&gt; modify_depth(3, sum) |&gt; str()
+
+# modify() lets us pluck the elements prop1/param2 in obj1 and obj2:
+l1 |&gt; modify(c("prop1", "param2")) |&gt; str()
+
+# But what if we want to pluck all param2 elements? Then we need to
+# act at a lower level:
+l1 |&gt; modify_depth(2, "param2") |&gt; str()
+
+# modify_depth() can be with other purrr functions to make them operate at
+# a lower level. Here we ask pmap() to map paste() simultaneously over all
+# elements of the objects at the second level. paste() is effectively
+# mapped at level 3.
+l1 |&gt; modify_depth(2, \(x) pmap(x, paste, sep = " / ")) |&gt; str()
+</code></pre>

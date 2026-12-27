@@ -1,0 +1,135 @@
+<h2>Find Objects by (Partial) Name</h2>
+<h3>Description</h3>
+
+<p><code>apropos()</code> returns a character vector giving the names of
+objects in the search list matching (as a regular expression)
+<code>what</code>.
+</p>
+<p><code>find()</code> returns where objects of a given name can be found.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>apropos(what, where = FALSE, ignore.case = TRUE,
+        dot_internals = FALSE, mode = "any")
+
+find(what, mode = "any", numeric = FALSE, simple.words = TRUE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>what</code></td>
+<td>
+<p>a character string.  For <code>find</code> with
+<code>simple.words = TRUE</code>, the name of an object; otherwise
+a regular expression to match object names against.</p>
+</td></tr>
+<tr><td><code>where</code>, <code>numeric</code></td>
+<td>
+<p>logical indicating whether positions in the
+search list should also be returned.</p>
+</td></tr>
+<tr><td><code>ignore.case</code></td>
+<td>
+<p>logical indicating if the search should be
+case-insensitive, <code>TRUE</code> by default.</p>
+</td></tr>
+<tr><td><code>dot_internals</code></td>
+<td>
+<p>logical indicating if the search result should show
+<span class="pkg">base</span> internal objects, <code>FALSE</code> by default.</p>
+</td></tr>
+<tr><td><code>mode</code></td>
+<td>
+<p>a character string; if not <code>"any"</code>, only objects whose
+<code>mode</code> equals <code>mode</code> are searched.</p>
+</td></tr>
+<tr><td><code>simple.words</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, the <code>what</code> argument is
+only searched as a whole word.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>mode != "any"</code> only those objects which are of mode <code>mode</code>
+are considered.
+</p>
+<p><code>find</code> is a different user interface for a similar task to
+<code>apropos</code>. By default (<code>simple.words == TRUE</code>),
+only whole names are matched. Unlike <code>apropos</code>, matching is
+always case-sensitive.
+</p>
+<p>Unlike the default behaviour of <code>ls</code>, names which
+begin with a &lsquo;<span class="samp">.</span>&rsquo; are included, but base &lsquo;internal&rsquo; objects
+are included only when <code>dot_internals</code> is true.
+</p>
+
+
+<h3>Value</h3>
+
+<p>For <code>apropos</code>, a character vector sorted by name.  For
+<code>where = TRUE</code> this has names giving the (numerical) positions on
+the search path.
+</p>
+<p>For <code>find</code>, either a character vector of environment names or
+(for <code>numeric = TRUE</code>) a numerical vector of positions on the
+search path with names the names of the corresponding environments.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Originally, Kurt Hornik and Martin Maechler (May 1997).</p>
+
+
+<h3>See Also</h3>
+
+<p><code>glob2rx</code> to convert wildcard patterns to regular expressions.
+</p>
+<p><code>objects</code> for listing objects from one place,
+<code>help.search</code> for searching the help system,
+<code>search</code> for the search path.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(stats)
+
+## Not run: apropos("lm")
+apropos("GLM")                      # several
+apropos("GLM", ignore.case = FALSE) # not one
+apropos("lq")
+
+cor &lt;- 1:pi
+find("cor")                         #&gt; ".GlobalEnv"   "package:stats"
+find("cor", numeric = TRUE)                     # numbers with these names
+find("cor", numeric = TRUE, mode = "function")  # only the second one
+rm(cor)
+
+## Not run: apropos(".", mode = "list")  # includes many datasets
+
+# extraction/replacement methods (need a DOUBLE backslash '\\')
+apropos("\\[")
+
+# everything % not diff-able
+length(apropos("."))
+
+# those starting with 'pr'
+apropos("^pr")
+
+# the 1-letter things
+apropos("^.$")
+# the 1-2-letter things
+apropos("^..?$")
+# the 2-to-4 letter things
+apropos("^.{2,4}$")
+# frequencies of 8-and-more letter things
+table(nchar(apropos("^.{8,}$")))
+</code></pre>

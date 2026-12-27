@@ -1,0 +1,64 @@
+<h2>Create a data frame of map data</h2>
+<h3>Description</h3>
+
+<p>Easily turn data from the <span class="pkg">maps</span> package into a data frame suitable
+for plotting with ggplot2.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>map_data(map, region = ".", exact = FALSE, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>map</code></td>
+<td>
+<p>name of map provided by the <span class="pkg">maps</span> package. These
+include <code>&quot;county&quot;</code>, <code>&quot;france&quot;</code>,
+<code>&quot;italy&quot;</code>, <code>&quot;nz&quot;</code>,
+<code>&quot;state&quot;</code>, <code>&quot;usa&quot;</code>,
+<code>&quot;world&quot;</code>, or <code>&quot;world2&quot;</code>.</p>
+</td></tr>
+<tr><td><code>region</code></td>
+<td>
+<p>name(s) of subregion(s) to include. Defaults to <code>.</code> which
+includes all subregions. See documentation for <code>maps::map()</code>
+for more details.</p>
+</td></tr>
+<tr><td><code>exact</code></td>
+<td>
+<p>should the <code>region</code> be treated as a regular expression
+(<code>FALSE</code>) or as a fixed string (<code>TRUE</code>).</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>all other arguments passed on to <code>maps::map()</code></p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (require("maps")) {
+states &lt;- map_data("state")
+arrests &lt;- USArrests
+names(arrests) &lt;- tolower(names(arrests))
+arrests$region &lt;- tolower(rownames(USArrests))
+
+choro &lt;- merge(states, arrests, sort = FALSE, by = "region")
+choro &lt;- choro[order(choro$order), ]
+ggplot(choro, aes(long, lat)) +
+  geom_polygon(aes(group = group, fill = assault)) +
+  coord_map("albers",  lat0 = 45.5, lat1 = 29.5)
+}
+
+if (require("maps")) {
+ggplot(choro, aes(long, lat)) +
+  geom_polygon(aes(group = group, fill = assault / murder)) +
+  coord_map("albers",  lat0 = 45.5, lat1 = 29.5)
+}
+</code></pre>

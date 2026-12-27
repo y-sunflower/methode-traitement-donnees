@@ -1,0 +1,67 @@
+<h2>A selection of summary functions from Hmisc</h2>
+<h3>Description</h3>
+
+<p>These are wrappers around functions from <span class="pkg">Hmisc</span> designed to make them
+easier to use with <code>stat_summary()</code>. See the Hmisc documentation
+for more details:
+</p>
+
+<ul>
+<li> <p><code>Hmisc::smean.cl.boot()</code>
+</p>
+</li>
+<li> <p><code>Hmisc::smean.cl.normal()</code>
+</p>
+</li>
+<li> <p><code>Hmisc::smean.sdl()</code>
+</p>
+</li>
+<li> <p><code>Hmisc::smedian.hilow()</code>
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>mean_cl_boot(x, ...)
+
+mean_cl_normal(x, ...)
+
+mean_sdl(x, ...)
+
+median_hilow(x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>a numeric vector</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>other arguments passed on to the respective Hmisc function.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame with columns <code>y</code>, <code>ymin</code>, and <code>ymax</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("Hmisc", quietly = TRUE)) {
+set.seed(1)
+x &lt;- rnorm(100)
+mean_cl_boot(x)
+mean_cl_normal(x)
+mean_sdl(x)
+median_hilow(x)
+}
+</code></pre>

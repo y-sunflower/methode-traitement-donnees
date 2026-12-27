@@ -1,0 +1,77 @@
+<h2>Pad a string to minimum width</h2>
+<h3>Description</h3>
+
+<p>Pad a string to a fixed width, so that
+<code>str_length(str_pad(x, n))</code> is always greater than or equal to <code>n</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>str_pad(
+  string,
+  width,
+  side = c("left", "right", "both"),
+  pad = " ",
+  use_width = TRUE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>string</code></td>
+<td>
+<p>Input vector. Either a character vector, or something
+coercible to one.</p>
+</td></tr>
+<tr><td><code>width</code></td>
+<td>
+<p>Minimum width of padded strings.</p>
+</td></tr>
+<tr><td><code>side</code></td>
+<td>
+<p>Side on which padding character is added (left, right or both).</p>
+</td></tr>
+<tr><td><code>pad</code></td>
+<td>
+<p>Single padding character (default is a space).</p>
+</td></tr>
+<tr><td><code>use_width</code></td>
+<td>
+<p>If <code>FALSE</code>, use the length of the string instead of the
+width; see <code>str_width()</code>/<code>str_length()</code> for the difference.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A character vector the same length as <code>stringr</code>/<code>width</code>/<code>pad</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>str_trim()</code> to remove whitespace;
+<code>str_trunc()</code> to decrease the maximum width of a string.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>rbind(
+  str_pad("hadley", 30, "left"),
+  str_pad("hadley", 30, "right"),
+  str_pad("hadley", 30, "both")
+)
+
+# All arguments are vectorised except side
+str_pad(c("a", "abc", "abcdef"), 10)
+str_pad("a", c(5, 10, 20))
+str_pad("a", 10, pad = c("-", "_", " "))
+
+# Longer strings are returned unchanged
+str_pad("hadley", 3)
+</code></pre>

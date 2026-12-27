@@ -1,0 +1,102 @@
+<h2>Random Wishart Distributed Matrices</h2>
+<h3>Description</h3>
+
+<p>Generate <code>n</code> random matrices, distributed according to the
+Wishart distribution with parameters <code>Sigma</code> and <code>df</code>,
+<code class="reqn">W_p(\Sigma, m),\ m=\code{df},\ \Sigma=\code{Sigma}</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>rWishart(n, df, Sigma)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>n</code></td>
+<td>
+<p>integer sample size.</p>
+</td></tr>
+<tr><td><code>df</code></td>
+<td>
+<p>numeric parameter, &ldquo;degrees of freedom&rdquo;.</p>
+</td></tr>
+<tr><td><code>Sigma</code></td>
+<td>
+<p>positive definite (<code class="reqn">p\times p</code>) &ldquo;scale&rdquo;
+matrix, the matrix parameter of the distribution.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code class="reqn">X_1,\dots, X_m, \ X_i\in\mathbf{R}^p</code> is
+a sample of <code class="reqn">m</code> independent multivariate Gaussians with mean (vector) 0, and
+covariance matrix <code class="reqn">\Sigma</code>, the distribution of
+<code class="reqn">M = X'X</code> is <code class="reqn">W_p(\Sigma, m)</code>.
+</p>
+<p>Consequently, the expectation of <code class="reqn">M</code> is
+</p>
+<p style="text-align: center;"><code class="reqn">E[M] = m\times\Sigma.</code>
+</p>
+
+<p>Further, if <code>Sigma</code> is scalar (<code class="reqn">p = 1</code>), the Wishart
+distribution is a scaled chi-squared (<code class="reqn">\chi^2</code>)
+distribution with <code>df</code> degrees of freedom,
+<code class="reqn">W_1(\sigma^2, m) = \sigma^2 \chi^2_m</code>.
+</p>
+<p>The component wise variance is
+</p>
+<p style="text-align: center;"><code class="reqn">\mathrm{Var}(M_{ij}) = m(\Sigma_{ij}^2 + \Sigma_{ii} \Sigma_{jj}).</code>
+</p>
+
+
+
+<h3>Value</h3>
+
+<p>a numeric <code>array</code>, say <code>R</code>, of dimension
+<code class="reqn">p \times p \times n</code>, where each <code>R[,,i]</code> is a
+positive definite matrix, a realization of the Wishart distribution
+<code class="reqn">W_p(\Sigma, m),\ \ m=\code{df},\ \Sigma=\code{Sigma}</code>.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Douglas Bates</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Mardia KV, Kent JT, Bibby JM (1979).
+<em>Multivariate Analysis</em>.
+Academic Press, London.
+ISBN 9780124712508.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>cov</code>, <code>rnorm</code>, <code>rchisq</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Artificial
+S &lt;- toeplitz((10:1)/10)
+set.seed(11)
+R &lt;- rWishart(1000, 20, S)
+dim(R)  #  10 10  1000
+mR &lt;- apply(R, 1:2, mean)  # ~= E[ Wish(S, 20) ] = 20 * S
+stopifnot(all.equal(mR, 20*S, tolerance = .009))
+
+## See Details, the variance is
+Va &lt;- 20*(S^2 + tcrossprod(diag(S)))
+vR &lt;- apply(R, 1:2, var)
+stopifnot(all.equal(vR, Va, tolerance = 1/16))
+</code></pre>

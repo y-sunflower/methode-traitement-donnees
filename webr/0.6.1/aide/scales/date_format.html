@@ -1,0 +1,42 @@
+<h2>Superseded interface to <code>label_date()</code>/<code>label_time()</code></h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded" target="_blank" rel="noreferrer"><strong>[Superseded]</strong></a>
+</p>
+<p>These functions are kept for backward compatibility; you should switch
+to <code>label_date()</code>/<code>label_time()</code> for new code.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>date_format(format = "%Y-%m-%d", tz = "UTC", locale = NULL)
+
+time_format(format = "%H:%M:%S", tz = "UTC", locale = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>format</code></td>
+<td>
+<p>For <code>label_date()</code> and <code>label_time()</code> a date/time format
+string using standard POSIX specification.  See <code>strptime()</code> for details.
+</p>
+<p>For <code>label_date_short()</code> a character vector of length 4 giving the format
+components to use for year, month, day, and hour respectively.</p>
+</td></tr>
+<tr><td><code>tz</code></td>
+<td>
+<p>a time zone name, see <code>timezones()</code>. Defaults
+to UTC</p>
+</td></tr>
+<tr><td><code>locale</code></td>
+<td>
+<p>Locale to use when for day and month names. The default
+uses the current locale. Setting this argument requires stringi, and you
+can see a complete list of supported locales with
+<code>stringi::stri_locale_list()</code>.</p>
+</td></tr>
+</table>

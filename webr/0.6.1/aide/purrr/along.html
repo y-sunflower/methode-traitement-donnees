@@ -1,0 +1,42 @@
+<h2>Create a list of given length</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p>This function was deprecated in purrr 1.0.0 since it's not related to the
+core purpose of purrr.
+</p>
+<p>It can be useful to create an empty list that you plan to fill later. This is
+similar to the idea of <code>seq_along()</code>, which creates a vector of the same
+length as its input.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>list_along(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A vector.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list of the same length as <code>x</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- 1:5
+seq_along(x)
+list_along(x)
+</code></pre>

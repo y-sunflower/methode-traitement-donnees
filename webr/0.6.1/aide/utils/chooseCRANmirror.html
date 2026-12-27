@@ -1,0 +1,77 @@
+<h2>Select a CRAN Mirror</h2>
+<h3>Description</h3>
+
+<p>Interact with the user to choose a CRAN mirror.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>chooseCRANmirror(graphics = getOption("menu.graphics"), ind = NULL,
+                 local.only = FALSE)
+
+getCRANmirrors(all = FALSE, local.only = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>graphics</code></td>
+<td>
+<p>Logical.  If true, use a graphical list: on Windows or
+the macOS GUI use a list box, and on a Unix-alike  use a Tk widget if
+package <span class="pkg">tcltk</span> and an X server are available.  Otherwise use a
+text <code>menu</code>.</p>
+</td></tr>
+<tr><td><code>ind</code></td>
+<td>
+<p>Optional numeric value giving which entry to select.</p>
+</td></tr>
+<tr><td><code>all</code></td>
+<td>
+<p>Logical, get all known mirrors or only the ones flagged as OK.</p>
+</td></tr>
+<tr><td><code>local.only</code></td>
+<td>
+<p>Logical, try to get most recent list from the CRAN
+master or use file on local disk only.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>A list of mirrors is stored in file
+&lsquo;<span class="file"><var>R_HOME</var>/doc/CRAN_mirrors.csv</span>&rsquo;, but first an on-line
+list of current mirrors is consulted, and the file copy used only if
+the on-line list is inaccessible.
+</p>
+<p><code>chooseCRANmirror</code> is called by a Windows GUI menu item and by
+<code>contrib.url</code> if it finds the initial dummy value of
+<code>options("repos")</code>.
+</p>
+<p><abbr>HTTPS</abbr> mirrors with mirroring over <code>ssh</code> will be offered in
+preference to other mirrors (which are listed in a sub-menu).
+</p>
+<p><code>ind</code> chooses a row in the list of current mirrors, by number. It
+is best used with <code>local.only = TRUE</code> and row numbers in
+&lsquo;<span class="file"><var>R_HOME</var>/doc/CRAN_mirrors.csv</span>&rsquo;.
+</p>
+
+
+<h3>Value</h3>
+
+<p>None for <code>chooseCRANmirror()</code>, this function is invoked for its
+side effect of updating <code>options("repos")</code>.
+</p>
+<p><code>getCRANmirrors()</code> returns a data frame with mirror information.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>setRepositories</code>, <code>findCRANmirror</code>,
+<code>chooseBioCmirror</code>,
+<code>contrib.url</code>.
+</p>

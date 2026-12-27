@@ -1,0 +1,175 @@
+<h2>Distribution of the Wilcoxon Rank Sum Statistic</h2>
+<h3>Description</h3>
+
+<p>Density, distribution function, quantile function and random
+generation for the distribution of the Wilcoxon rank sum statistic
+obtained from samples with size <code>m</code> and <code>n</code>, respectively.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>dwilcox(x, m, n, log = FALSE)
+pwilcox(q, m, n, lower.tail = TRUE, log.p = FALSE)
+qwilcox(p, m, n, lower.tail = TRUE, log.p = FALSE)
+rwilcox(nn, m, n)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code>, <code>q</code></td>
+<td>
+<p>vector of quantiles.</p>
+</td></tr>
+<tr><td><code>p</code></td>
+<td>
+<p>vector of probabilities.</p>
+</td></tr>
+<tr><td><code>nn</code></td>
+<td>
+<p>number of observations. If <code>length(nn) &gt; 1</code>, the length
+is taken to be the number required.</p>
+</td></tr>
+<tr><td><code>m</code>, <code>n</code></td>
+<td>
+<p>numbers of observations in the first and second sample,
+respectively.  Can be vectors of positive integers.</p>
+</td></tr>
+<tr><td><code>log</code>, <code>log.p</code></td>
+<td>
+<p>logical; if <code>TRUE</code>, probabilities
+are given as logarithms.</p>
+</td></tr>
+<tr><td><code>lower.tail</code></td>
+<td>
+<p>logical; if <code>TRUE</code> (default), probabilities are
+<code class="reqn">P[X \le x]</code>, otherwise, <code class="reqn">P[X &gt; x]</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>This distribution is obtained as follows.  Let <code>x</code> and <code>y</code>
+be two random, independent samples of size <code>m</code> and <code>n</code>.
+Then the Wilcoxon rank sum statistic is the number of all pairs
+<code>(x[i], y[j])</code> for which <code>y[j]</code> is not greater than
+<code>x[i]</code>.  This statistic takes values between <code>0</code> and
+<code>m * n</code>, and its mean and variance are <code>m * n / 2</code> and
+<code>m * n * (m + n + 1) / 12</code>, respectively.
+</p>
+<p>If any of the first three arguments are vectors, the recycling rule is
+used to do the calculations for all combinations of the three up to
+the length of the longest vector.
+</p>
+
+
+<h3>Value</h3>
+
+<p><code>dwilcox</code> gives the density,
+<code>pwilcox</code> is the cumulative distribution function,
+<code>qwilcox</code> is the quantile function, and
+<code>rwilcox</code> generates random deviates.
+</p>
+<p>The length of the result is determined by <code>nn</code> for
+<code>rwilcox</code>, and is the maximum of the lengths of the
+numerical arguments for the other functions.
+</p>
+<p>The numerical arguments other than <code>nn</code> are recycled to the
+length of the result.  Only the first elements of the logical
+arguments are used.
+</p>
+
+
+<h3>Note</h3>
+
+<p>S-PLUS used a different (but equivalent) definition of the Wilcoxon
+statistic: see <code>wilcox.test</code> for details.
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Kurt Hornik</p>
+
+
+<h3>Source</h3>
+
+<p>The d, p and q functions are calculated based on
+<code>cwilcox(k, m, n)</code>,
+the number of choices with statistic <code>k</code> from samples of size
+<code>m</code> and <code>n</code>.
+Since <span class="rlang"><b>R</b></span> 4.6.0, <code>cwilcox</code> is calculated using an implementation
+of the formula from Löffler (1983) provided by
+Andreas Löffler, Aidan Lakshman, and Ivan Krylov
+(<a href="https://bugs.R-project.org/show_bug.cgi?id=18655" target="_blank" rel="noreferrer">PR#18655</a>), substantially reducing the memory complexity of the
+older implementation based on the recursions in
+Mann and Whitney (1947).
+Then <code>dwilcox</code> normalizes,
+<code>pwilcox</code> sums appropriate normalized values of <code>cwilcox</code>,
+and <code>qwilcox</code> is based on inversion.
+</p>
+<p><code>rwilcox</code> generates a random permutation of ranks and evaluates
+the statistic.  Note that it is based on the same C code as <code>sample()</code>,
+and hence is determined by <code>.Random.seed</code>, notably from
+<code>RNGkind(sample.kind = ..)</code> which changed with <span class="rlang"><b>R</b></span> version 3.6.0.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Löffler A (1983).
+&ldquo;Über eine Partition der natürlichen Zahlen und ihre Anwendung beim U-Test.&rdquo;
+<em>Wissenschaftliche Zeitschrift der Martin-Luther-Universität Halle-Wittenberg</em>, <b>XXXII</b>(5), 87&ndash;89.
+<a href="https://de.wikipedia.org/wiki/Datei:MannWhitney_151102.pdf" target="_blank" rel="noreferrer">https://de.wikipedia.org/wiki/Datei:MannWhitney_151102.pdf</a>.
+</p><p>
+<span></span>Mann HB, Whitney DR (1947).
+&ldquo;On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other.&rdquo;
+<em>The Annals of Mathematical Statistics</em>, <b>18</b>(1), 50&ndash;60.
+<a href="https://doi.org/10.1214/aoms/1177730491" target="_blank" rel="noreferrer">doi:10.1214/aoms/1177730491</a>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>wilcox.test</code> to calculate the statistic from data, find p
+values and so on.
+</p>
+<p>Distributions for standard distributions, including
+<code>dsignrank</code> for the distribution of the
+<em>one-sample</em> Wilcoxon signed rank statistic.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(graphics)
+
+x &lt;- -1:(4*6 + 1)
+fx &lt;- dwilcox(x, 4, 6)
+Fx &lt;- pwilcox(x, 4, 6)
+
+layout(rbind(1,2), widths = 1, heights = c(3,2))
+plot(x, fx, type = "h", col = "violet",
+     main =  "Probabilities (density) of Wilcoxon-Statist.(n=6, m=4)")
+plot(x, Fx, type = "s", col = "blue",
+     main =  "Distribution of Wilcoxon-Statist.(n=6, m=4)")
+abline(h = 0:1, col = "gray20", lty = 2)
+layout(1) # set back
+
+N &lt;- 200
+hist(U &lt;- rwilcox(N, m = 4,n = 6), breaks = 0:25 - 1/2,
+     border = "red", col = "pink", sub = paste("N =",N))
+mtext("N * f(x),  f() = true \"density\"", side = 3, col = "blue")
+ lines(x, N*fx, type = "h", col = "blue", lwd = 2)
+points(x, N*fx, cex = 2)
+
+## Better is a Quantile-Quantile Plot
+qqplot(U, qw &lt;- qwilcox((1:N - 1/2)/N, m = 4, n = 6),
+       main = paste("Q-Q-Plot of empirical and theoretical quantiles",
+                     "Wilcoxon Statistic,  (m=4, n=6)", sep = "\n"))
+n &lt;- as.numeric(names(print(tU &lt;- table(U))))
+text(n+.2, n+.5, labels = tU, col = "red")
+</code></pre>

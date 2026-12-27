@@ -1,0 +1,41 @@
+<h2>Update a list with formulas</h2>
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" target="_blank" rel="noreferrer"><strong>[Deprecated]</strong></a>
+</p>
+<p><code>update_list()</code> was deprecated in purrr 1.0.0, because we no longer believe
+that functions that use NSE are a good fit for purrr.
+</p>
+<p><code>update_list()</code> handles formulas and quosures that can refer to
+values existing within the input list. This function is deprecated
+because we no longer believe that functions that use tidy evaluation are
+a good fit for purrr.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>update_list(.x, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code></td>
+<td>
+<p>List to modify.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>New values of a list. Use <code>zap()</code> to remove values.
+</p>
+<p>These values should be either all named or all unnamed. When
+inputs are all named, they are matched to <code>.x</code> by name. When they
+are all unnamed, they are matched by position.
+</p>
+<p>Dynamic dots are supported. In particular, if your
+replacement values are stored in a list, you can splice that in with
+<code style="white-space: pre;">!!!</code>.</p>
+</td></tr>
+</table>

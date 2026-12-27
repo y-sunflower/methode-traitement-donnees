@@ -1,0 +1,54 @@
+<h2>Find Appropriate Paths in CRAN-like Repositories</h2>
+<h3>Description</h3>
+
+<p><code>contrib.url</code> adds the appropriate type-specific path within a
+repository to each URL in <code>repos</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>contrib.url(repos, type = getOption("pkgType"))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>repos</code></td>
+<td>
+<p>character vector, the base URL(s) of the repositories
+to use.
+</p>
+</td></tr>
+<tr><td><code>type</code></td>
+<td>
+<p>character string, indicating which type of packages: see
+<code>install.packages</code>.
+</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>type = "both"</code> this will use the source repository.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A character vector of the same length as <code>repos</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>setRepositories</code> to set <code>options("repos")</code>,
+the most common value used for argument <code>repos</code>.
+</p>
+<p><code>available.packages</code>, <code>download.packages</code>,
+<code>install.packages</code>.
+</p>
+<p>Section <a href="https://cloud.R-project.org/doc/manuals/R-admin.html#Setting-up-a-package-repository" target="_blank" rel="noreferrer">&ldquo;Setting up a package repository&rdquo;</a> in <cite>R Installation and Administration</cite>.
+</p>

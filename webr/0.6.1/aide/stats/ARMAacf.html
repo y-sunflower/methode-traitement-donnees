@@ -1,0 +1,88 @@
+<h2>Compute Theoretical ACF for an ARMA Process</h2>
+<h3>Description</h3>
+
+<p>Compute the theoretical autocorrelation function or partial
+autocorrelation function for an ARMA process.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ARMAacf(ar = numeric(), ma = numeric(), lag.max = r, pacf = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>ar</code></td>
+<td>
+<p>numeric vector of AR coefficients</p>
+</td></tr>
+<tr><td><code>ma</code></td>
+<td>
+<p>numeric vector of MA coefficients</p>
+</td></tr>
+<tr><td><code>lag.max</code></td>
+<td>
+<p>integer.  Maximum lag required.  Defaults to
+<code>max(p, q+1)</code>, where <code>p, q</code> are the numbers of AR and MA
+terms respectively.</p>
+</td></tr>
+<tr><td><code>pacf</code></td>
+<td>
+<p>logical.  Should the partial autocorrelations be returned?</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The methods used follow
+Brockwell and Davis (1991, section 3.3).  Their
+equations (3.3.8) are solved for the autocovariances at lags
+<code class="reqn">0, \dots, \max(p, q+1)</code>,
+and the remaining autocorrelations are given by a recursive filter.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A vector of (partial) autocorrelations, named by the lags.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Brockwell PJ, Davis RA (1991).
+<em>Time Series: Theory and Methods</em>,  series Springer Series in Statistics, Second edition.
+Springer, New York.
+ISBN 9780387974293.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>arima</code>, <code>ARMAtoMA</code>,
+<code>acf2AR</code> for inverting part of <code>ARMAacf</code>; further
+<code>filter</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>ARMAacf(c(1.0, -0.25), 1.0, lag.max = 10)
+
+## Example from Brockwell &amp; Davis (1991, pp.92-4)
+## answer: 2^(-n) * (32/3 + 8 * n) /(32/3)
+n &lt;- 1:10
+a.n &lt;- 2^(-n) * (32/3 + 8 * n) /(32/3)
+(A.n &lt;- ARMAacf(c(1.0, -0.25), 1.0, lag.max = 10))
+stopifnot(all.equal(unname(A.n), c(1, a.n)))
+
+ARMAacf(c(1.0, -0.25), 1.0, lag.max = 10, pacf = TRUE)
+zapsmall(ARMAacf(c(1.0, -0.25), lag.max = 10, pacf = TRUE))
+
+## Cov-Matrix of length-7 sub-sample of AR(1) example:
+toeplitz(ARMAacf(0.8, lag.max = 7))
+</code></pre>

@@ -1,0 +1,47 @@
+<h2>Remove <code>names</code> or <code>dimnames</code></h2>
+<h3>Description</h3>
+
+<p>Remove the <code>names</code> or <code>dimnames</code> attribute of
+an <span class="rlang"><b>R</b></span> object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>unname(obj, force = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>obj</code></td>
+<td>
+<p>an <span class="rlang"><b>R</b></span> object.</p>
+</td></tr>
+<tr><td><code>force</code></td>
+<td>
+<p>logical; if true, the <code>dimnames</code> (names and row
+names) are removed even from <code>data.frame</code>s.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Object as <code>obj</code> but without <code>names</code> or
+<code>dimnames</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>require(graphics); require(stats)
+
+## Answering a question on R-help (14 Oct 1999):
+col3 &lt;- 750+ 100*rt(1500, df = 3)
+breaks &lt;- factor(cut(col3, breaks = 360+5*(0:155)))
+z &lt;- table(breaks)
+z[1:5] # The names are larger than the data ...
+barplot(unname(z), axes = FALSE)
+</code></pre>

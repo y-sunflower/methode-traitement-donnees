@@ -1,0 +1,66 @@
+<h2>Create a Power Link Object</h2>
+<h3>Description</h3>
+
+<p>Creates a link object based on the link function
+<code class="reqn">\eta = \mu ^ \lambda</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>power(lambda = 1)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>lambda</code></td>
+<td>
+<p>a real number.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>lambda</code> is non-positive, it is taken as zero, and the log
+link is obtained.  The default <code>lambda = 1</code> gives the identity
+link.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A list with components <code>linkfun</code>, <code>linkinv</code>,
+<code>mu.eta</code>, and <code>valideta</code>.
+See <code>make.link</code> for information on their meaning.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Chambers JM, Hastie TJ (1992).
+<em>Statistical Models in S</em>.
+Chapman &amp; Hall, London.
+ISBN 9780412830402.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>make.link</code>,
+<code>family</code>
+</p>
+<p>To raise a number to a power, see <code>Arithmetic</code>.
+</p>
+<p>To calculate the power of a test, see various functions in the
+<span class="pkg">stats</span> package, e.g., <code>power.t.test</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>power()
+quasi(link = power(1/3))[c("linkfun", "linkinv")]
+</code></pre>

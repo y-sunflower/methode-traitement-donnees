@@ -1,0 +1,78 @@
+<h2>Extract tick information from guides</h2>
+<h3>Description</h3>
+
+<p><code>get_guide_data()</code> builds a plot and extracts information from guide keys. This
+information typically contains positions, values and/or labels, depending
+on which aesthetic is queried or guide is used.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_guide_data(plot = get_last_plot(), aesthetic, panel = 1L)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>plot</code></td>
+<td>
+<p>A <code>ggplot</code> or <code>ggplot_build</code> object.</p>
+</td></tr>
+<tr><td><code>aesthetic</code></td>
+<td>
+<p>A string that describes a single aesthetic for which to
+extract guide information. For example: <code>"colour"</code>, <code>"size"</code>, <code>"x"</code> or
+<code>"y.sec"</code>.</p>
+</td></tr>
+<tr><td><code>panel</code></td>
+<td>
+<p>An integer giving a panel number for which to return position guide
+information.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>One of the following:
+</p>
+
+<ul>
+<li><p> A <code>data.frame</code> representing the guide key, when the guide is unique for
+the aesthetic.
+</p>
+</li>
+<li><p> A <code>list</code> when the coord does not support position axes or multiple guides
+match the aesthetic.
+</p>
+</li>
+<li> <p><code>NULL</code> when no guide key could be found.
+</p>
+</li></ul>
+
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mtcars) +
+  aes(mpg, disp, colour = drat, size = drat) +
+  geom_point() +
+  facet_wrap(vars(cyl), scales = "free_x")
+
+# Guide information for legends
+get_guide_data(p, "size")
+
+# Note that legend guides can be merged
+merged &lt;- p + guides(colour = "legend")
+get_guide_data(merged, "size")
+
+# Guide information for positions
+get_guide_data(p, "x", panel = 2)
+
+# Coord polar doesn't support proper guides, so we get a list
+polar &lt;- p + coord_polar()
+get_guide_data(polar, "theta", panel = 2)
+</code></pre>

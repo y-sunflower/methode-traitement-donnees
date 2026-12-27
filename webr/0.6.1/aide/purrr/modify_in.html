@@ -1,0 +1,83 @@
+<h2>Modify a pluck location</h2>
+<h3>Description</h3>
+
+
+<ul>
+<li> <p><code>assign_in()</code> takes a data structure and a pluck location,
+assigns a value there, and returns the modified data structure.
+</p>
+</li>
+<li> <p><code>modify_in()</code> applies a function to a pluck location, assigns the
+result back to that location with <code>assign_in()</code>, and returns the
+modified data structure.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>modify_in(.x, .where, .f, ...)
+
+assign_in(x, where, value)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.x</code>, <code>x</code></td>
+<td>
+<p>A vector or environment</p>
+</td></tr>
+<tr><td><code>.where</code>, <code>where</code></td>
+<td>
+<p>A pluck location, as a numeric vector of
+positions, a character vector of names, or a list combining both.
+The location must exist in the data structure.</p>
+</td></tr>
+<tr><td><code>.f</code></td>
+<td>
+<p>A function to apply at the pluck location given by <code>.where</code>.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>Arguments passed to <code>.f</code>.</p>
+</td></tr>
+<tr><td><code>value</code></td>
+<td>
+<p>A value to replace in <code>.x</code> at the pluck location.
+Use <code>zap()</code> to instead remove the element.</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>pluck()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Recall that pluck() returns a component of a data structure that
+# might be arbitrarily deep
+x &lt;- list(list(bar = 1, foo = 2))
+pluck(x, 1, "foo")
+
+# Use assign_in() to modify the pluck location:
+str(assign_in(x, list(1, "foo"), 100))
+# Or zap to remove it
+str(assign_in(x, list(1, "foo"), zap()))
+
+# Like pluck(), this works even when the element (or its parents) don't exist
+pluck(x, 1, "baz")
+str(assign_in(x, list(2, "baz"), 100))
+
+# modify_in() applies a function to that location and update the
+# element in place:
+modify_in(x, list(1, "foo"), \(x) x * 200)
+
+# Additional arguments are passed to the function in the ordinary way:
+modify_in(x, list(1, "foo"), `+`, 100)
+</code></pre>

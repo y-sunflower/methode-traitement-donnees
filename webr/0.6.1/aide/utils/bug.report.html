@@ -1,0 +1,87 @@
+<h2>Send a Bug Report</h2>
+<h3>Description</h3>
+
+<p>Invokes an editor or email program to write a bug report or opens a
+web page for bug submission.  Some standard information on the current
+version and configuration of <span class="rlang"><b>R</b></span> are generated automatically.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>bug.report(subject = "", address, file = "R.bug.report",
+           package = NULL, lib.loc = NULL, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>subject</code></td>
+<td>
+<p>the subject of the email (if one is composed).</p>
+</td></tr>
+<tr><td><code>address</code></td>
+<td>
+<p>the recipient's email address, which is by default
+inferred from the <code>packageDescription</code>
+(see &lsquo;Details&rsquo;).</p>
+</td></tr>
+<tr><td><code>file</code></td>
+<td>
+<p>filename to use (if needed) for setting up the email.</p>
+</td></tr>
+<tr><td><code>package</code></td>
+<td>
+<p>an optional character string naming a single package which is
+the subject of the bug report.</p>
+</td></tr>
+<tr><td><code>lib.loc</code></td>
+<td>
+<p>a character vector describing the location of <span class="rlang"><b>R</b></span>
+library trees in which to search for the package, or <code>NULL</code>.
+The default value of <code>NULL</code> corresponds to all libraries
+currently known.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>additional named arguments such as <code>method</code> and
+<code>ccaddress</code> to pass to <code>create.post</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>If <code>package</code> is <code>NULL</code> or a base package, this opens the <span class="rlang"><b>R</b></span>
+bug tracker at <a href="https://bugs.R-project.org/" target="_blank" rel="noreferrer">https://bugs.R-project.org/</a>.
+</p>
+<p>If <code>package</code> is specified, it is assumed that the bug report is
+about that package, and parts of its &lsquo;<span class="file">DESCRIPTION</span>&rsquo; file are added
+to the standard information.  If the package has a non-empty
+<code>BugReports</code> field in the &lsquo;<span class="file">DESCRIPTION</span>&rsquo; file specifying the
+URL of a webpage, that URL will be opened using
+<code>browseURL</code>, otherwise an email directed to the package
+maintainer will be generated using <code>create.post</code>.  If
+there is any other form of <code>BugReports</code> field or a <code>Contact</code>
+field, this is examined as it may provide a preferred email address.
+</p>
+
+
+<h3>Value</h3>
+
+<p>Nothing useful.</p>
+
+
+<h3>See Also</h3>
+
+<p><code>help.request</code> which you possibly should try
+<em>before</em> <code>bug.report</code>.
+</p>
+<p><code>create.post</code>, which handles emailing reports.
+</p>
+<p><code>sessionInfo()</code> from which you may add to the bug report.
+</p>
+<p>Chapter <a href="https://cloud.R-project.org/doc/manuals/R-FAQ.html#R-Bugs" target="_blank" rel="noreferrer">&ldquo;R Bugs&rdquo;</a> in <cite>R FAQ</cite> for more information on when and how to
+report a bug in <span class="rlang"><b>R</b></span>.
+</p>

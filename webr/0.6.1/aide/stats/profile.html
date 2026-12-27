@@ -1,0 +1,46 @@
+<h2>Generic Function for Profiling Models</h2>
+<h3>Description</h3>
+
+<p>Investigates the behavior of the objective function near the solution
+represented by <code>fitted</code>.
+</p>
+<p>See documentation on method functions for further details.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>profile(fitted, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>fitted</code></td>
+<td>
+<p>the original fitted model object.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>additional parameters. See documentation on individual
+methods.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with an element for each parameter being profiled.  See the
+individual methods for further details.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>profile.nls</code>, <code>profile.glm</code> ...
+</p>
+<p><code>plot.profile</code>.
+</p>
+<p>For profiling R code, see <code>Rprof</code>.
+</p>

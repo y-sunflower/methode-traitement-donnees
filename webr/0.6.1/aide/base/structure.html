@@ -1,0 +1,68 @@
+<h2>Attribute Specification</h2>
+<h3>Description</h3>
+
+<p><code>structure</code> returns the given object with further
+attributes set.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>structure(.Data, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.Data</code></td>
+<td>
+<p>an object which will have
+various attributes attached to it.  From <span class="rlang"><b>R</b></span> 4.6.0, this must not be
+<code>NULL</code> (previously deprecated for years), nor any
+<code>symbol</code> or <code>primitive</code> function.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>attributes, specified in <code>tag = value</code>
+form, which will be attached to data.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Adding a  class <code>"factor"</code> will ensure that numeric codes are
+given integer storage mode.
+</p>
+<p>For historical reasons (these names are used when deparsing),
+attributes <code>".Dim"</code>, <code>".Dimnames"</code>, <code>".Names"</code>,
+<code>".Tsp"</code> and <code>".Label"</code> are renamed to <code>"dim"</code>,
+<code>"dimnames"</code>, <code>"names"</code>, <code>"tsp"</code> and <code>"levels"</code>.
+</p>
+<p>It is possible to give the same tag more than once, in which case the
+last value assigned wins.  As with other ways of assigning attributes,
+using <code>tag = NULL</code> removes attribute <code>tag</code> from <code>.Data</code> if
+it is present.
+</p>
+
+
+<h3>References</h3>
+
+<span></span><p>Becker RA, Chambers JM, Wilks AR (1988).
+<em>The New S Language</em>.
+Chapman and Hall/CRC, London.
+ISBN 053409192X.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>attributes</code>, <code>attr</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>structure(1:6, dim = 2:3)
+</code></pre>

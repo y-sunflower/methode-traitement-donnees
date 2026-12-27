@@ -1,0 +1,118 @@
+<h2>Create column specification</h2>
+<h3>Description</h3>
+
+<p><code>cols()</code> includes all columns in the input data, guessing the column types
+as the default. <code>cols_only()</code> includes only the columns you explicitly
+specify, skipping the rest. In general you can substitute <code>list()</code> for
+<code>cols()</code> without changing the behavior.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>cols(..., .default = col_guess())
+
+cols_only(...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>...</code></td>
+<td>
+<p>Either column objects created by <code style="white-space: pre;">col_*()</code>, or their abbreviated
+character names (as described in the <code>col_types</code> argument of
+<code>read_delim()</code>). If you're only overriding a few columns, it's
+best to refer to columns by name. If not named, the column types must match
+the column names exactly.</p>
+</td></tr>
+<tr><td><code>.default</code></td>
+<td>
+<p>Any named columns not explicitly overridden in <code>...</code>
+will be read with this column type.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The available specifications are: (with string abbreviations in brackets)
+</p>
+
+<ul>
+<li> <p><code>col_logical()</code> [l], containing only <code>T</code>, <code>F</code>, <code>TRUE</code> or <code>FALSE</code>.
+</p>
+</li>
+<li> <p><code>col_integer()</code> [i], integers.
+</p>
+</li>
+<li> <p><code>col_double()</code> [d], doubles.
+</p>
+</li>
+<li> <p><code>col_character()</code> [c], everything else.
+</p>
+</li>
+<li> <p><code>col_factor(levels, ordered)</code> [f], a fixed set of values.
+</p>
+</li>
+<li> <p><code>col_date(format = "")</code> [D]: with the locale's <code>date_format</code>.
+</p>
+</li>
+<li> <p><code>col_time(format = "")</code> [t]: with the locale's <code>time_format</code>.
+</p>
+</li>
+<li> <p><code>col_datetime(format = "")</code> [T]: ISO8601 date times
+</p>
+</li>
+<li> <p><code>col_number()</code> [n], numbers containing the <code>grouping_mark</code>
+</p>
+</li>
+<li> <p><code>col_skip()</code> [_, -], don't import this column.
+</p>
+</li>
+<li> <p><code>col_guess()</code> [?], parse using the &quot;best&quot; type based on the input.
+</p>
+</li></ul>
+
+
+
+<h3>See Also</h3>
+
+<p>Other parsers: 
+<code>col_skip()</code>,
+<code>cols_condense()</code>,
+<code>parse_datetime()</code>,
+<code>parse_factor()</code>,
+<code>parse_guess()</code>,
+<code>parse_logical()</code>,
+<code>parse_number()</code>,
+<code>parse_vector()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>cols(a = col_integer())
+cols_only(a = col_integer())
+
+# You can also use the standard abbreviations
+cols(a = "i")
+cols(a = "i", b = "d", c = "_")
+
+# You can also use multiple sets of column definitions by combining
+# them like so:
+
+t1 &lt;- cols(
+  column_one = col_integer(),
+  column_two = col_number()
+)
+
+t2 &lt;- cols(
+  column_three = col_character()
+)
+
+t3 &lt;- t1
+t3$cols &lt;- c(t1$cols, t2$cols)
+t3
+</code></pre>

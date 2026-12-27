@@ -1,0 +1,50 @@
+<h2>Collapse factor levels into manually defined groups</h2>
+<h3>Description</h3>
+
+<p>Collapse factor levels into manually defined groups
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>fct_collapse(.f, ..., other_level = NULL, group_other = "DEPRECATED")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.f</code></td>
+<td>
+<p>A factor (or character vector).</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>dynamic-dots</code>&gt; A series of named character vectors. The levels in
+each vector will be replaced with the name.</p>
+</td></tr>
+<tr><td><code>other_level</code></td>
+<td>
+<p>Value of level used for &quot;other&quot; values. Always
+placed at end of levels.</p>
+</td></tr>
+<tr><td><code>group_other</code></td>
+<td>
+<p>Deprecated. Replace all levels not named in <code>...</code> with &quot;Other&quot;?</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fct_count(gss_cat$partyid)
+
+partyid2 &lt;- fct_collapse(gss_cat$partyid,
+  missing = c("No answer", "Don't know"),
+  other = "Other party",
+  rep = c("Strong republican", "Not str republican"),
+  ind = c("Ind,near rep", "Independent", "Ind,near dem"),
+  dem = c("Not str democrat", "Strong democrat")
+)
+fct_count(partyid2)
+</code></pre>

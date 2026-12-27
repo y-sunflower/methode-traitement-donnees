@@ -1,0 +1,196 @@
+<h2>Summarise each group down to one row</h2>
+<h3>Description</h3>
+
+<p><code>summarise()</code> creates a new data frame. It returns one row for each
+combination of grouping variables; if there are no grouping variables, the
+output will have a single row summarising all observations in the input. It
+will contain one column for each grouping variable and one column for each of
+the summary statistics that you have specified.
+</p>
+<p><code>summarise()</code> and <code>summarize()</code> are synonyms.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>summarise(.data, ..., .by = NULL, .groups = NULL)
+
+summarize(.data, ..., .by = NULL, .groups = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>.data</code></td>
+<td>
+<p>A data frame, data frame extension (e.g. a tibble), or a
+lazy data frame (e.g. from dbplyr or dtplyr). See <em>Methods</em>, below, for
+more details.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>data-masking</code>&gt; Name-value pairs of
+summary functions. The name will be the name of the variable in the result.
+</p>
+<p>The value can be:
+</p>
+
+<ul>
+<li><p> A vector of length 1, e.g. <code>min(x)</code>, <code>n()</code>, or <code>sum(is.na(y))</code>.
+</p>
+</li>
+<li><p> A data frame with 1 row, to add multiple columns from a single expression.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>.by</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Optionally, a selection of columns to
+group by for just this operation, functioning as an alternative to <code>group_by()</code>. For
+details and examples, see ?dplyr_by.</p>
+</td></tr>
+<tr><td><code>.groups</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" target="_blank" rel="noreferrer"><strong>[Experimental]</strong></a> Grouping structure of the
+result.
+</p>
+
+<ul>
+<li> <p><code>"drop_last"</code>: drops the last level of grouping. This was the
+only supported option before version 1.0.0.
+</p>
+</li>
+<li> <p><code>"drop"</code>: All levels of grouping are dropped.
+</p>
+</li>
+<li> <p><code>"keep"</code>: Same grouping structure as <code>.data</code>.
+</p>
+</li>
+<li> <p><code>"rowwise"</code>: Each row is its own group.
+</p>
+</li></ul>
+
+<p>When <code>.groups</code> is not specified, it is set to <code>"drop_last"</code> for a grouped
+data frame, and <code>"keep"</code> for a rowwise data frame. In addition, a message
+informs you of how the result will be grouped unless the result is
+ungrouped, the option <code>"dplyr.summarise.inform"</code> is set to <code>FALSE</code>, or when
+<code>summarise()</code> is called from a function in a package.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An object <em>usually</em> of the same type as <code>.data</code>.
+</p>
+
+<ul>
+<li><p> The rows come from the underlying <code>group_keys()</code>.
+</p>
+</li>
+<li><p> The columns are a combination of the grouping keys and the summary
+expressions that you provide.
+</p>
+</li>
+<li><p> The grouping structure is controlled by the <code style="white-space: pre;">.groups=</code> argument, the
+output may be another grouped_df, a tibble or a rowwise data frame.
+</p>
+</li>
+<li><p> Data frame attributes are <strong>not</strong> preserved, because <code>summarise()</code>
+fundamentally creates a new data frame.
+</p>
+</li></ul>
+
+
+
+<h3>Useful functions</h3>
+
+
+<ul>
+<li><p> Center: <code>mean()</code>, <code>median()</code>
+</p>
+</li>
+<li><p> Spread: <code>sd()</code>, <code>IQR()</code>, <code>mad()</code>
+</p>
+</li>
+<li><p> Range: <code>min()</code>, <code>max()</code>,
+</p>
+</li>
+<li><p> Position: <code>first()</code>, <code>last()</code>, <code>nth()</code>,
+</p>
+</li>
+<li><p> Count: <code>n()</code>, <code>n_distinct()</code>
+</p>
+</li>
+<li><p> Logical: <code>any()</code>, <code>all()</code>
+</p>
+</li></ul>
+
+
+
+<h3>Backend variations</h3>
+
+<p>The data frame backend supports creating a variable and using it in the
+same summary. This means that previously created summary variables can be
+further transformed or combined within the summary, as in <code>mutate()</code>.
+However, it also means that summary variables with the same names as previous
+variables overwrite them, making those variables unavailable to later summary
+variables.
+</p>
+<p>This behaviour may not be supported in other backends. To avoid unexpected
+results, consider using new names for your summary variables, especially when
+creating multiple summaries.
+</p>
+
+
+<h3>Methods</h3>
+
+<p>This function is a <strong>generic</strong>, which means that packages can provide
+implementations (methods) for other classes. See the documentation of
+individual methods for extra arguments and differences in behaviour.
+</p>
+
+
+
+<h3>See Also</h3>
+
+<p>Other single table verbs: 
+<code>arrange()</code>,
+<code>filter()</code>,
+<code>mutate()</code>,
+<code>reframe()</code>,
+<code>rename()</code>,
+<code>select()</code>,
+<code>slice()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A summary applied to ungrouped tbl returns a single row
+mtcars |&gt;
+  summarise(mean = mean(disp), n = n())
+
+# Usually, you'll want to group first
+mtcars |&gt;
+  group_by(cyl) |&gt;
+  summarise(mean = mean(disp), n = n())
+
+# Each summary call removes one grouping level (since that group
+# is now just a single row)
+mtcars |&gt;
+  group_by(cyl, vs) |&gt;
+  summarise(cyl_n = n()) |&gt;
+  group_vars()
+
+# BEWARE: reusing variables may lead to unexpected results
+mtcars |&gt;
+  group_by(cyl) |&gt;
+  summarise(disp = mean(disp), sd = sd(disp))
+
+# Refer to column names stored as strings with the `.data` pronoun:
+var &lt;- "mass"
+summarise(starwars, avg = mean(.data[[var]], na.rm = TRUE))
+# Learn more in ?rlang::args_data_masking
+</code></pre>

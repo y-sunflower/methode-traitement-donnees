@@ -1,0 +1,371 @@
+<h2>Recode and replace values</h2>
+<h3>Description</h3>
+
+<p><code>recode_values()</code> and <code>replace_values()</code> provide two ways to map old values
+to new values. They work by matching values against <code>x</code> and using the first
+match to determine the corresponding value in the output vector. You can also
+think of these functions as a way to use a lookup table to recode a vector.
+</p>
+
+<ul>
+<li><p> Use <code>recode_values()</code> when creating an entirely new vector.
+</p>
+</li>
+<li><p> Use <code>replace_values()</code> when partially updating an existing vector.
+</p>
+</li></ul>
+
+<p>If you are just replacing a few values within an existing vector, then
+<code>replace_values()</code> is always a better choice because it is type stable and
+better expresses intent.
+</p>
+<p>A major difference between the two functions is what happens when no cases
+match:
+</p>
+
+<ul>
+<li> <p><code>recode_values()</code> falls through to a <code>default</code>.
+</p>
+</li>
+<li> <p><code>replace_values()</code> retains the original values from <code>x</code>.
+</p>
+</li></ul>
+
+<p>These functions have two mutually exclusive ways to use them:
+</p>
+
+<ul>
+<li><p> A formula-based approach, i.e. <code>recode_values(x, from1 ~ to1, from2 ~ to2)</code>, similar to <code>case_when()</code>, which is useful when you have a small
+number of cases.
+</p>
+</li>
+<li><p> A vector-based approach, i.e. <code>recode_values(x, from = from, to = to)</code>,
+which is useful when you have a pre-built lookup table (which may come
+from an external source, like a CSV file).
+</p>
+</li></ul>
+
+<p>See <code>vignette("recoding-replacing")</code> for more examples.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>recode_values(
+  x,
+  ...,
+  from = NULL,
+  to = NULL,
+  default = NULL,
+  unmatched = "default",
+  ptype = NULL
+)
+
+replace_values(x, ..., from = NULL, to = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>x</code></td>
+<td>
+<p>A vector.</p>
+</td></tr>
+<tr><td><code>...</code></td>
+<td>
+<p>&lt;<code>dynamic-dots</code>&gt; A sequence of two-sided
+formulas. The left hand side (LHS) determines which values match this case.
+The right hand side (RHS) provides the replacement value.
+</p>
+
+<ul>
+<li><p> The LHS inputs can be any size, but will be
+cast to the type of <code>x</code>.
+</p>
+</li>
+<li><p> The RHS inputs will be recycled to the
+same size as <code>x</code>. For <code>recode_values()</code> they will be
+cast to their common type, and for
+<code>replace_values()</code> they will be cast to the
+type of <code>x</code>.
+</p>
+</li></ul>
+
+<p><code>NULL</code> inputs are ignored.
+</p>
+<p>Mutually exclusive with <code>from</code> and <code>to</code>.</p>
+</td></tr>
+<tr><td><code>from</code></td>
+<td>
+<p>Values to look up in <code>x</code> and map to values in <code>to</code>.
+</p>
+<p>Typically this is a single vector of any size that is
+cast to the type of <code>x</code>. For more advanced
+usage, this can be a list of vectors of any size each of which are
+cast to the type of <code>x</code>.
+</p>
+<p>Mutually exclusive with <code>...</code>.</p>
+</td></tr>
+<tr><td><code>to</code></td>
+<td>
+<p>Values that <code>from</code> map to.
+</p>
+<p>Typically this is a single vector that is
+recycled to the size of <code>from</code>. For more
+advanced usage, this can be a list of vectors each of which are
+recycled to the size of <code>x</code>.
+</p>
+<p>Mutually exclusive with <code>...</code>.</p>
+</td></tr>
+<tr><td><code>default</code></td>
+<td>
+<p>Default value to use when there is a value present in <code>x</code>
+that is unmatched by a value in <code>from</code>.
+</p>
+<p>By default, a missing value is used as the default value.
+</p>
+<p>If supplied, will be recycled to the size of
+<code>x</code>.
+</p>
+<p>Can only be set when <code>unmatched = "default"</code>.</p>
+</td></tr>
+<tr><td><code>unmatched</code></td>
+<td>
+<p>Handling of unmatched locations.
+</p>
+<p>One of:
+</p>
+
+<ul>
+<li> <p><code>"default"</code> to use <code>default</code> in unmatched locations.
+</p>
+</li>
+<li> <p><code>"error"</code> to error when there are unmatched locations.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code>ptype</code></td>
+<td>
+<p>An optional override for the output type, which is usually
+computed as the common type of <code>to</code> and <code>default</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A vector the same size as <code>x</code>.
+</p>
+
+<ul>
+<li><p> For <code>recode_values()</code>, the type of the output is computed as the common
+type of <code>to</code> and <code>default</code>, unless overridden by <code>ptype</code>. The names of the
+output come from the names of <code>to</code> and <code>default</code>.
+</p>
+</li>
+<li><p> For <code>replace_values()</code>, the type of the output will have the same type
+as <code>x</code>. The names of the output will be the same as the names of <code>x</code>.
+</p>
+</li></ul>
+
+
+
+<h3>See Also</h3>
+
+<p><code>case_when()</code>, <code>vctrs::vec_recode_values()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- c("NC", "NYC", "CA", NA, "NYC", "Unknown")
+
+# `recode_values()` is useful for fully recoding from one set of values to
+# another, creating an entirely new vector in the process. Note that any
+# unmatched values result in `NA`, or a `default` value.
+recode_values(
+  x,
+  "NC" ~ "North Carolina",
+  "NYC" ~ "New York",
+  "CA" ~ "California"
+)
+
+recode_values(
+  x,
+  "NC" ~ "North Carolina",
+  "NYC" ~ "New York",
+  "CA" ~ "California",
+  default = "&lt;not recorded&gt;"
+)
+
+# `replace_values()` is useful for updating an existing vector, tweaking a
+# few values along the way
+replace_values(x, "NYC" ~ "NY")
+
+# `replace_values()` is particularly nice for replacing `NA`s with values...
+replace_values(x, NA ~ "Unknown (NA)")
+# ...or values with `NA`s
+replace_values(x, "Unknown" ~ NA)
+
+# Multiple values can be grouped within a single left-hand side to normalize
+# all problematic values at once
+replace_values(x, c(NA, "Unknown") ~ "&lt;not recorded&gt;")
+
+# ---------------------------------------------------------------------------
+# Lookup tables
+
+# `recode_values()` works with more than just character vectors. Imagine you
+# have this series of Likert Scale scores, which is a scoring system that is
+# ordered from 1-5.
+data &lt;- tibble(
+  score = c(1, 2, 3, 4, 5, 2, 3, 1, 4)
+)
+
+# To recode each `score` to its corresponding Likert Score label, you may
+# initially be inclined to reach for `case_when()`
+data |&gt;
+  mutate(
+    score = case_when(
+      score == 1 ~ "Strongly disagree",
+      score == 2 ~ "Disagree",
+      score == 3 ~ "Neutral",
+      score == 4 ~ "Agree",
+      score == 5 ~ "Strongly agree"
+    )
+  )
+
+# While this works, it can be written more efficiently using
+# `recode_values()`
+data |&gt;
+  mutate(
+    score = score |&gt;
+      recode_values(
+        1 ~ "Strongly disagree",
+        2 ~ "Disagree",
+        3 ~ "Neutral",
+        4 ~ "Agree",
+        5 ~ "Strongly agree"
+      )
+  )
+
+# `recode_values()` actually has two mutually exclusive APIs. The formula API
+# used above, which is like `case_when()`, and a lookup style API that uses
+# `from` and `to` arguments. The lookup API is even better suited for this
+# problem, because we can move the mapping outside of the `mutate()` call
+# into a standalone lookup table. You could even imagine reading this
+# `likert` lookup table in from a separate CSV file.
+likert &lt;- tribble(
+  ~from, ~to,
+  1, "Strongly disagree",
+  2, "Disagree",
+  3, "Neutral",
+  4, "Agree",
+  5, "Strongly agree"
+)
+
+data |&gt;
+  mutate(score = recode_values(score, from = likert$from, to = likert$to))
+
+# You can utilize the same lookup table across multiple columns by using
+# `across()`
+data_months &lt;- tibble(
+  score_january = c(1, 2, 3, 4, 5, 2, 3, 1, 4),
+  score_february = c(4, 2, 1, 2, 1, 5, 2, 4, 4)
+)
+
+data_months |&gt;
+  mutate(across(
+    starts_with("score"),
+    ~ recode_values(.x, from = likert$from, to = likert$to)
+  ))
+
+# The `unmatched` argument allows you to assert that you believe that you've
+# recoded all of the cases and will error if you've missed one, adding an
+# extra layer of safety
+data_with_zero &lt;- add_row(data, score = 0)
+
+try({
+  recode_values(
+    data_with_zero$score,
+    from = likert$from,
+    to = likert$to,
+    unmatched = "error"
+  )
+})
+
+# Note that missing values are considered unmatched. If you expect missing
+# values, you'll need to handle them explicitly in your lookup table.
+data_with_missing &lt;- add_row(data, score = NA)
+
+try({
+  recode_values(
+    data_with_missing$score,
+    from = likert$from,
+    to = likert$to,
+    unmatched = "error"
+  )
+})
+
+likert &lt;- add_row(likert, from = NA, to = NA)
+
+recode_values(
+  data_with_missing$score,
+  from = likert$from,
+  to = likert$to,
+  unmatched = "error"
+)
+
+# ------------------------------------------------------------------------------
+# Lists of vectors
+
+# In some cases, your mapping may collapse multiple groups together into a
+# single value. For example, here we'd like to standardize the school names.
+schools &lt;- c(
+  "UNC",
+  "Chapel Hill",
+  NA,
+  "Duke",
+  "Duke University",
+  "UNC",
+  "NC State",
+  "ECU",
+  "East Carolina"
+)
+
+# This `tribble()` is more complex than it may appear, it actually
+# creates a list column!
+standardized &lt;- tribble(
+  ~from,                        ~to,
+  c("UNC", "Chapel Hill"),      "UNC",
+  c("Duke", "Duke University"), "Duke",
+  c("NC State"),                "NC State",
+  c("ECU", "East Carolina"),    "ECU",
+  NA,                           NA
+)
+
+standardized
+standardized$from
+
+# `recode_values()` treats a list `from` value as a list of vectors, where
+# any match within one of the vectors is mapped to its corresponding `to`
+# value
+recode_values(
+  schools,
+  from = standardized$from,
+  to = standardized$to,
+  unmatched = "error"
+)
+
+# This formula based approach is equivalent, but the lookup based approach is
+# nicer because the lookup table can be defined separately
+recode_values(
+  schools,
+  c("UNC", "Chapel Hill") ~ "UNC",
+  c("Duke", "Duke University") ~ "Duke",
+  c("NC State") ~ "NC State",
+  c("ECU", "East Carolina") ~ "ECU",
+  NA ~ NA,
+  unmatched = "error"
+)
+</code></pre>

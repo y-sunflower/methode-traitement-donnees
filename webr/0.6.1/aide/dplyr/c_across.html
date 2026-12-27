@@ -1,0 +1,52 @@
+<h2>Combine values from multiple columns</h2>
+<h3>Description</h3>
+
+<p><code>c_across()</code> is designed to work with <code>rowwise()</code> to make it easy to
+perform row-wise aggregations. It has two differences from <code>c()</code>:
+</p>
+
+<ul>
+<li><p> It uses tidy select semantics so you can easily select multiple variables.
+See <code>vignette("rowwise")</code> for more details.
+</p>
+</li>
+<li><p> It uses <code>vctrs::vec_c()</code> in order to give safer outputs.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>c_across(cols)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code>cols</code></td>
+<td>
+<p>&lt;<code>tidy-select</code>&gt; Columns to transform.
+You can't select grouping columns because they are already automatically
+handled by the verb (i.e. <code>summarise()</code> or <code>mutate()</code>).</p>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p><code>across()</code> for a function that returns a tibble.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>df &lt;- tibble(id = 1:4, w = runif(4), x = runif(4), y = runif(4), z = runif(4))
+df |&gt;
+  rowwise() |&gt;
+  mutate(
+    sum = sum(c_across(w:z)),
+    sd = sd(c_across(w:z))
+  )
+</code></pre>
