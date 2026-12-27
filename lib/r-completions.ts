@@ -1,4 +1,8 @@
 const functions = {
+  "c": "R · Rassembler plusieurs valeurs",
+  "max": "R · Trouver la plus grande valeur",
+  "mean": "R · Calculer la moyenne",
+  "median": "R · Calculer la médiane",
   "read_csv": "readr · Importer un fichier CSV",
   "glimpse": "dplyr · Examiner les dimensions et types",
   "select": "dplyr · Choisir les colonnes",

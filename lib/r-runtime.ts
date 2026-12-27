@@ -1,23 +1,23 @@
-import type { REnvironment, RFunction, WebR } from "webr";
+import type { RFunction, WebR } from "webr";
 import { asset } from "./course";
 import { datasetIds, datasets } from "./datasets";
+import { gunzip, indexTar } from "./tar";
 import manifest from "@/package.json";
 
-type Session = {
-  runtime: WebR;
-  environments: Map<string, REnvironment>;
-};
-
-type Phase = "chargement" | "execution" | "pret";
-type RuntimeState = { phase: Phase; owner: string } | null;
+type RuntimeState =
+  | { phase: "chargement" | "pret" }
+  | { phase: "execution"; owner: string }
+  | { phase: "erreur"; message: string };
 export type OutputLine = { type: string; text: string };
 export type Execution = { lines: OutputLine[]; plots: string[] };
 
 const runtimePath = `webr/${manifest.dependencies.webr}`;
+const loading: RuntimeState = { phase: "chargement" };
 const listeners = new Set<() => void>();
-let state: RuntimeState = null;
-let session: Session | undefined;
-let active: { cancel: () => void; controller: AbortController } | undefined;
+let state: RuntimeState = loading;
+let session: WebR | undefined;
+let startup: Promise<void> | undefined;
+let active: AbortController | undefined;
 
 export const runtimeState = {
   subscribe(listener: () => void) {
@@ -25,7 +25,7 @@ export const runtimeState = {
     return () => { listeners.delete(listener); };
   },
   snapshot: () => state,
-  serverSnapshot: () => null,
+  serverSnapshot: () => loading,
 };
 
 function publish(next: RuntimeState) {
@@ -39,45 +39,53 @@ async function getBytes(path: string, signal: AbortSignal) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-async function loadSession(signal: AbortSignal) {
-  if (session) return session;
+async function loadSession() {
   const { WebR } = await import("webr");
-  signal.throwIfAborted();
   const runtime = new WebR({
     baseUrl: new URL(asset(`${runtimePath}/`), window.location.origin).href,
     interactive: false,
     downloadTimeout: 25000,
   });
-  const current: Session = { runtime, environments: new Map() };
-  const close = () => runtime.close();
-  signal.addEventListener("abort", close, { once: true });
+  const controller = new AbortController();
   try {
     const [library] = await Promise.all([
-      getBytes(`${runtimePath}/tidyverse.tar.gz`, signal),
+      getBytes(`${runtimePath}/tidyverse.tar.gz`, controller.signal).then(gunzip),
       runtime.init(),
     ]);
-    await runtime.FS.writeFile("/tmp/tidyverse.tar.gz", library);
+    await runtime.FS.mkdir("/course-library");
+    await runtime.FS.mount("WORKERFS", { packages: [{ metadata: indexTar(library), blob: new Blob([library]) }] }, "/course-library");
     await runtime.evalRVoid(`
-      dir.create("/opt/course-library", recursive = TRUE)
-      utils::untar("/tmp/tidyverse.tar.gz", exdir = "/opt/course-library", tar = "internal")
-      unlink("/tmp/tidyverse.tar.gz")
-      .libPaths(c("/opt/course-library", .libPaths()))
+      .libPaths(c("/course-library", .libPaths()))
       options(tidyverse.quiet = TRUE)
+      # Charge les packages en mémoire sans les attacher : library() reste nécessaire, mais rapide.
+      for (package in tidyverse:::core) loadNamespace(package)
     `);
-    const files = [...datasetIds.map((id) => datasets[id].file), "preparer.R"];
-    await Promise.all(files.map(async (file) => {
-      await runtime.FS.writeFile(`/home/web_user/${file}`, await getBytes(`donnees/${file}`, signal));
+    await Promise.all(datasetIds.map(async (id) => {
+      const { file } = datasets[id];
+      await runtime.FS.writeFile(`/home/web_user/${file}`, await getBytes(`donnees/${file}`, controller.signal));
     }));
-    await runtime.evalRVoid('source("/home/web_user/preparer.R", encoding = "UTF-8")');
-    signal.throwIfAborted();
-    session = current;
-    return current;
+    return runtime;
   } catch (error) {
-    if (!signal.aborted) runtime.close();
+    controller.abort();
+    runtime.close();
     throw error;
-  } finally {
-    signal.removeEventListener("abort", close);
   }
+}
+
+export function prepareR() {
+  if (session) return Promise.resolve();
+  if (startup) return startup;
+  startup = loadSession().then(
+    (runtime) => {
+      session = runtime;
+      publish({ phase: "pret" });
+    },
+    (error: unknown) => {
+      publish({ phase: "erreur", message: error instanceof Error ? error.message : "R n’a pas pu démarrer." });
+    },
+  ).finally(() => { startup = undefined; });
+  publish(loading);
+  return startup;
 }
 
 function plotUrl(bitmap: ImageBitmap) {
@@ -94,64 +102,57 @@ function plotUrl(bitmap: ImageBitmap) {
   }
 }
 
+async function evaluate(runtime: WebR, code: string, signal: AbortSignal): Promise<Execution> {
+  const shelter = await new runtime.Shelter();
+  try {
+    const result = await shelter.captureR(code, {
+      withAutoprint: true,
+      throwJsException: false,
+      captureGraphics: { width: 800, height: 500, pointsize: 14, bg: "white", capture: true },
+    });
+    signal.throwIfAborted();
+    const lines: OutputLine[] = [];
+    let conditionMessage: RFunction | undefined;
+    for (const { type, data } of result.output) {
+      if (typeof data === "string") {
+        lines.push({ type, text: data });
+      } else {
+        conditionMessage ??= await shelter.evalR("base::conditionMessage") as RFunction;
+        const message = await conditionMessage(data) as { values: (string | null)[] };
+        lines.push({ type, text: message.values[0] ?? "Condition signalée par R." });
+      }
+    }
+    return { lines, plots: result.images.map(plotUrl) };
+  } finally {
+    if (!signal.aborted) await shelter.purge();
+  }
+}
+
 export async function executeR(owner: string, code: string): Promise<Execution> {
+  if (!session) throw new Error("R est en cours de chargement.");
   if (active) throw new Error("Une exécution R est déjà en cours.");
+  const runtime = session;
   const controller = new AbortController();
   const cancellation = new Promise<never>((_, reject) => {
     controller.signal.addEventListener("abort", () => reject(controller.signal.reason), { once: true });
   });
-  const operation = { controller, cancel: () => controller.abort(new Error("Exécution arrêtée. La session R a été redémarrée.")) };
-  active = operation;
-  publish({ phase: session ? "execution" : "chargement", owner });
+  active = controller;
+  publish({ phase: "execution", owner });
   try {
-    return await Promise.race([cancellation, (async () => {
-      const current = await loadSession(controller.signal);
-      controller.signal.throwIfAborted();
-      publish({ phase: "execution", owner });
-      const { runtime, environments } = current;
-      let env = environments.get(owner);
-      if (!env) {
-        env = await runtime.evalR("new.env(parent = globalenv())") as REnvironment;
-        environments.set(owner, env);
-      }
-      const shelter = await new runtime.Shelter();
-      try {
-        const result = await shelter.captureR(code, {
-          env,
-          withAutoprint: true,
-          throwJsException: false,
-          captureGraphics: { width: 800, height: 500, pointsize: 14, bg: "white", capture: true },
-        });
-        controller.signal.throwIfAborted();
-        const lines: OutputLine[] = [];
-        let conditionMessage: RFunction | undefined;
-        for (const { type, data } of result.output) {
-          if (typeof data === "string") {
-            lines.push({ type, text: data });
-          } else {
-            conditionMessage ??= await shelter.evalR("base::conditionMessage") as RFunction;
-            const message = await conditionMessage(data) as { values: (string | null)[] };
-            lines.push({ type, text: message.values[0] ?? "Condition signalée par R." });
-          }
-        }
-        return { lines, plots: result.images.map(plotUrl) };
-      } finally {
-        if (!controller.signal.aborted) await shelter.purge();
-      }
-    })()]);
+    return await Promise.race([cancellation, evaluate(runtime, code, controller.signal)]);
   } finally {
-    if (active === operation) {
+    if (active === controller) {
       active = undefined;
-      publish(session ? { phase: "pret", owner: "" } : null);
+      publish({ phase: "pret" });
     }
   }
 }
 
-export function stopR(owner: string) {
-  if (state?.owner !== owner || !active) return;
-  active.cancel();
-  session?.runtime.close();
+export function stopR() {
+  if (!active) return;
+  active.abort(new Error("Exécution arrêtée. La session R a été réinitialisée."));
+  session?.close();
   session = undefined;
   active = undefined;
-  publish(null);
+  void prepareR();
 }

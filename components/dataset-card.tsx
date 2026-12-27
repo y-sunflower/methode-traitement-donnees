@@ -3,15 +3,14 @@ import { asset } from "@/lib/course";
 import { datasets, type DatasetId } from "@/lib/datasets";
 import { DataTable } from "./data-table";
 
-export function DatasetCard({ id, compact = false }: { id: DatasetId; compact?: boolean }) {
+export function DatasetCard({ id }: { id: DatasetId }) {
   const data = datasets[id];
-  const Heading = compact ? "h4" : "h2";
   return (
-    <div className="dataset-card" id={compact ? undefined : id}>
+    <div className="dataset-card" id={id}>
       <div className="dataset-heading">
         <div>
           <p className="dataset-study"><Database size={15} aria-hidden="true" />{data.study}</p>
-          <Heading>{data.title}</Heading>
+          <h2>{data.title}</h2>
           <p>{data.description}</p>
         </div>
         <a className="button button-small" href={asset(`donnees/${data.file}`)} download><Download size={15} /> CSV</a>
