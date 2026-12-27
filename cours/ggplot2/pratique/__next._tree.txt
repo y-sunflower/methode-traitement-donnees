@@ -1,0 +1,7 @@
+:HL["/methode-traitement-donnees/_next/static/chunks/0mj32n_1j8ghs.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"lesson","t":"d","k":"pratique","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":{"n":"module","t":"d","k":"ggplot2","s":[]},"h":393312,"c":"$Q3"}]]
+1:[["children",{"s":"cours","h":262240,"c":"$Q2"}]]
+0:{"b":"qm8iLgycQpxKan3jPF7ir","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

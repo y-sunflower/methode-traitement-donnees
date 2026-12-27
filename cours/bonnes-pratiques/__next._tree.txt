@@ -1,6 +1,6 @@
-:HL["/methode-traitement-donnees/_next/static/chunks/2g0p0go19uwh7.css","style"]
+:HL["/methode-traitement-donnees/_next/static/chunks/0mj32n_1j8ghs.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"module","t":"d","k":"bonnes-pratiques","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"cours","h":262240,"c":"$Q2"}]]
-0:{"b":"Gb3Zvh130gvVuHmbSzn6O","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"qm8iLgycQpxKan3jPF7ir","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
