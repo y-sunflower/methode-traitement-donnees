@@ -1,0 +1,9 @@
+/node_modules/
+/.next/
+/out/
+/public/webr/
+/next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+/tools/air-wasm/pkg/
+/tools/air-wasm/target/
