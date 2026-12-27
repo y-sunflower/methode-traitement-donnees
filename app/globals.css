@@ -138,12 +138,34 @@ h1, h2, h3, h4 { line-height: 1.2; }
 .editor-loading, .code-editor { min-height: 138px; }
 .editor-loading { color: var(--quiet); font-size: 12px; padding: 14px; }
 .code-editor .cm-editor { min-height: 138px; font-size: 13px; }
-.code-editor .cm-scroller { min-height: 138px; max-height: 410px; overflow: auto; font-family: var(--mono); }
+.code-editor .cm-scroller { min-height: 138px; max-height: min(680px, 80dvh); overflow: auto; font-family: var(--mono); }
 .code-editor .cm-content { line-height: 1.55; padding: 11px 0; }
 .code-editor .cm-gutters { background: #f6f9f6; color: #65756e; border-color: var(--line); padding-right: 4px; }
 .code-editor .cm-activeLine, .code-editor .cm-activeLineGutter { background: #edf5ef; }
 .code-editor .cm-tooltip-autocomplete > ul > li { padding: 4px 7px; }
 .code-editor .cm-focused { outline-offset: -2px; }
+.code-editor .cm-tooltip:has(.r-help) { border: 1px solid #cddbd2; border-radius: 9px; background: white; box-shadow: 0 10px 30px #19362f2b; overflow: hidden; }
+.r-help { display: flex; flex-direction: column; width: min(560px, calc(100vw - 32px)); max-height: min(380px, 55dvh); color: var(--ink); font-size: 13px; line-height: 1.55; }
+.r-help-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: #f6f9f6; border-bottom: 1px solid var(--line); }
+.r-help-name { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--green-dark); }
+.r-help-package { padding: 1px 7px; border-radius: 4px; background: var(--sage); color: var(--green); font-size: 11px; font-weight: 800; }
+.r-help-page { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px 14px 16px; }
+.r-help-page:focus-visible { outline-offset: -2px; }
+.r-help-summary { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--green); background: var(--sage); color: var(--green-dark); font-weight: 700; }
+.r-help-body h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.35; letter-spacing: 0; }
+.r-help-body h3 { margin: 18px 0 5px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--green-dark); font-size: 13px; letter-spacing: 0; }
+.r-help-body h2 + h3 { margin-top: 8px; }
+.r-help-body h4 { margin: 12px 0 4px; font-size: 12.5px; }
+.r-help-body p { margin: 0 0 7px; }
+.r-help-body ul, .r-help-body ol { margin: 0 0 8px; padding-left: 20px; }
+.r-help-body a { color: var(--green); text-decoration: underline; }
+.r-help-body code { padding: 1px 4px; border-radius: 3px; background: #f0f4f1; font-family: var(--mono); font-size: 12px; }
+.r-help-body pre { margin: 0 0 8px; padding: 9px 11px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #f6f9f6; font-family: var(--mono); font-size: 12px; line-height: 1.5; }
+.r-help-body pre code { padding: 0; background: none; }
+.r-help-body table { width: 100%; border-collapse: collapse; margin: 0 0 8px; }
+.r-help-body td { padding: 6px 10px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.r-help-body tr:first-child td { border-top: 0; }
+.r-help-body td > p:last-child { margin-bottom: 0; }
 .output-panel { min-width: 0; background: #fafcf9; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
 .output-toggle { display: flex; gap: 10px; padding: 0 10px; border-bottom: 1px solid var(--line); background: #fbfcfa; min-height: 34px; align-items: stretch; }
 .output-toggle button { padding: 4px 2px; color: var(--muted); border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 11.5px; font-weight: 800; display: flex; gap: 5px; align-items: center; }
@@ -151,7 +173,7 @@ h1, h2, h3, h4 { line-height: 1.2; }
 .output-toggle button:hover { color: var(--green-dark); }
 .output-count { padding: 0 4px; border-radius: 3px; background: var(--sage); color: var(--green); }
 .error-dot { width: 6px; height: 6px; background: #a6333a; border-radius: 50%; }
-.output-content { flex: 1; min-height: 104px; max-height: 430px; overflow: auto; display: flex; flex-direction: column; }
+.output-content { flex: 1; min-height: 104px; max-height: min(680px, 80dvh); overflow: auto; display: flex; flex-direction: column; }
 .output-empty { display: flex; justify-content: center; align-items: center; flex: 1; flex-direction: column; gap: 7px; text-align: center; padding: 14px; color: var(--quiet); font-size: 12px; }
 .output-empty > svg { color: #50937e; }
 .spinner { animation: spin 1s linear infinite; }

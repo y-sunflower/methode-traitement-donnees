@@ -23,7 +23,10 @@ export const modules = [
       { id: "comparer", title: "Comparer des groupes" },
       { id: "evolutions", title: "Visualiser des mesures répétées" },
       { id: "finitions", title: "Régler les axes, titres et légendes" },
-      { id: "pratique", title: "Construire deux figures pour une même question" },
+      {
+        id: "pratique",
+        title: "Construire deux figures pour une même question",
+      },
     ],
   },
   {
@@ -34,7 +37,7 @@ export const modules = [
       { id: "diagnostic", title: "Repérer les axes trompeurs" },
       { id: "secteurs", title: "Lire les secteurs et les pourcentages" },
       { id: "choisir", title: "Choisir selon la question" },
-      { id: "incertitude", title: "Montrer les effectifs et l’incertitude" },
+      { id: "incertitude", title: "Montrer les effectifs et l'incertitude" },
       { id: "revision", title: "Réviser un graphique" },
     ],
   },

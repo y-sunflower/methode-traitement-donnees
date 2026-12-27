@@ -1,11 +1,11 @@
 import { datasets, type DatasetId } from "@/lib/datasets";
 
-/** Code R visible au début des éditeurs : chaque exemple charge lui-même ce qu’il utilise. */
+/** Code R visible au début des éditeurs : chaque exemple charge lui-même ce qu'il utilise. */
 export const tidyverse = "library(tidyverse)";
 
 export const lire = (id: DatasetId, nom: string = id) => `${tidyverse}
 
-${nom} <- read_csv("${datasets[id].file}", show_col_types = FALSE)`;
+${nom} <- read_csv("${datasets[id].file}")`;
 
 export const contributeurs = `${lire("cooperation")}
 contributeurs <- filter(cooperation, role == "Contribution")`;
