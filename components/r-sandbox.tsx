@@ -2,6 +2,7 @@
 
 import {
   ChartNoAxesCombined,
+  Copy,
   Download,
   ListIndentIncrease,
   LoaderCircle,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { codeForRStudio } from "@/lib/r-copy";
 import {
   executeR,
   prepareR,
@@ -41,6 +43,7 @@ export function RSandbox({
   const [result, setResult] = useState<Execution | null>(null);
   const [tab, setTab] = useState<"console" | "plots">("console");
   const [failure, setFailure] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const [showSolution, setShowSolution] = useState(false);
   const [ready, setReady] = useState(false);
   const [zoomed, setZoomed] = useState<number | null>(null);
@@ -68,10 +71,22 @@ export function RSandbox({
 
   function update(value: string) {
     setCode(value);
+    setCopyStatus("");
     try {
       window.localStorage.setItem(key, value);
     } catch {
       /* Temporary editing still works. */
+    }
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(
+        codeForRStudio(code, window.location.origin),
+      );
+      setCopyStatus("Code copié");
+    } catch {
+      setCopyStatus("Impossible de copier le code.");
     }
   }
 
@@ -101,6 +116,9 @@ export function RSandbox({
   return (
     <div className="sandbox">
       <div className="sandbox-top">
+        <span className="sandbox-copy-status" role="status">
+          {copyStatus}
+        </span>
         <div className="sandbox-actions">
           <button
             type="button"
@@ -122,6 +140,15 @@ export function RSandbox({
           >
             <ListIndentIncrease size={15} />
             <span>Formater</span>
+          </button>
+          <button
+            type="button"
+            className="button button-small"
+            title="Copier le code pour RStudio"
+            disabled={!ready || !code.trim()}
+            onClick={() => void copy()}
+          >
+            <Copy size={15} aria-hidden="true" /> Copier
           </button>
           {running ? (
             <button

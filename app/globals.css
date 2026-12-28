@@ -133,8 +133,10 @@ h1, h2, h3, h4 { line-height: 1.2; }
 .dataset-dictionary dd { margin: 0; }
 
 .sandbox { overflow: hidden; border: 1px solid #dbe6de; border-radius: 9px; background: white; }
-.sandbox-top { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 10px; background: #f6f9f6; border-bottom: 1px solid var(--line); }
-.sandbox-actions { display: flex; gap: 6px; }
+.sandbox-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #f6f9f6; border-bottom: 1px solid var(--line); }
+.sandbox-copy-status { color: var(--muted); font-size: 12px; }
+.sandbox-copy-status:empty { position: absolute; }
+.sandbox-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; }
 .sandbox-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .87fr); }
 .editor-panel { background: white; min-width: 0; }
 .editor-loading, .code-editor { min-height: 138px; }

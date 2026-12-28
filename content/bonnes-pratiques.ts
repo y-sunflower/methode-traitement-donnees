@@ -40,6 +40,29 @@ export const theorieDataviz: Record<string, Lesson> = {
         "La première graduation est à 155 000. En coupant le bas des barres, le graphique grossit l’écart visuel. Les interpellations augmentent d’environ 16 % de 2011 à 2013, alors que la dernière barre paraît plusieurs fois plus haute que la première.",
       ),
       figures(
+        "Les prélèvements obligatoires en France de 2007 à 2013",
+        "En mars 2015, le Front national diffuse ce graphique dans un tract pour les élections départementales. Les montants sont exprimés en milliards d’euros. [Graphique du tract reproduit par Les Décodeurs](https://www.lemonde.fr/les-decodeurs/article/2018/05/22/sept-conseils-pour-ne-pas-se-faire-avoir-par-les-representations-graphiques_5302680_4355770.html).",
+        [
+          {
+            url: "https://img.lemde.fr/2018/05/21/0/0/534/558/664/0/75/0/159afb1_13905-1pfijh7.ho5k.jpg",
+            alt: "Courbe des prélèvements obligatoires avec cinq montants indiqués, de 818,3 milliards d’euros en 2007 à 945,6 en 2013.",
+          },
+        ],
+        "La hausse d’environ 16 % occupe presque toute la hauteur du graphique, sans graduation verticale pour donner un repère. La courbe relie aussi directement 2008 à 2011 et masque la baisse de 2009, où le montant est descendu à 795,8 milliards d’euros. Une courbe peut commencer au-dessus de zéro si son échelle reste lisible.",
+      ),
+      figures(
+        "La cote de popularité de Jean-Luc Mélenchon en 2017",
+        "Le journal de 20 heures de France 2 du 25 novembre 2017 présente l’évolution des opinions favorables à Jean-Luc Mélenchon entre mai et novembre. [Baromètre Ipsos–Le Point](https://www.ipsos.com/sites/default/files/ct/news/documents/2017-11/Rapport%20Barometre%20politique%20Ipsos%20Le%20Point_Novembre%202017_0.pdf#page=8) · [Capture d’antenne archivée par Alain Michel](https://web.archive.org/web/20210606005130/https://alain-michel.canoprof.fr/eleve/culture-numerique/2.Fake-news-et-manipulations-des-images-02/res/graphique03.jpg).",
+        [
+          {
+            file: "france-2-popularite-melenchon-2017.jpg",
+            alt: "Graphique diffusé par France 2. Mai 36 %, juin 32 %, juillet 34 %, septembre 31 %, octobre 30 %, novembre 28 %.",
+            topFrame: { width: 577, height: 298 },
+          },
+        ],
+        "La cote passe de 36 % en mai à 28 % en novembre, soit une baisse de 8 points. Cette baisse occupe une grande partie de la hauteur du tracé. Sans axe vertical gradué, la pente donne l’impression d’une chute beaucoup plus forte. Une échelle indiquée permettrait de juger l’ampleur de la baisse.",
+      ),
+      figures(
         "Les homicides par arme à feu en Floride",
         "En février 2014, Reuters publie une série sur les homicides par arme à feu en Floride à partir des chiffres du Florida Department of Law Enforcement. Une annotation situe l'adoption de la loi « Stand Your Ground » en 2005. [Graphique de Reuters repris par Pacific Standard](https://psmag.com/news/mislead-charts-stand-ground-laws-gun-deaths-79726/).",
         [

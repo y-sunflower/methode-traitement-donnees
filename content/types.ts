@@ -13,6 +13,7 @@ export type Illustration = ({ file: string } | { url: string; embed?: true }) & 
   alt: string;
   caption?: string;
   source?: string;
+  topFrame?: { width: number; height: number };
 };
 
 export type LessonBlock =

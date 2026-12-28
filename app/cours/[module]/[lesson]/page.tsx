@@ -92,13 +92,26 @@ export default async function LessonPage({ params }: Props) {
                   className={`case-images${block.images.length > 1 ? " case-pair" : ""}`}
                 >
                   {block.images.map((illustration) => {
-                    const { alt, caption, source } = illustration;
+                    const { alt, caption, source, topFrame } = illustration;
                     const src = "file" in illustration
                       ? asset(`illustrations/${illustration.file}`)
                       : illustration.url;
                     const image = "embed" in illustration && illustration.embed
                       ? <iframe src={src} title={alt} loading="lazy" />
-                      : <img src={src} alt={alt} loading="lazy" />;
+                      : (
+                        <img
+                          src={src}
+                          alt={alt}
+                          loading="lazy"
+                          style={topFrame && {
+                            width: `min(100%, ${topFrame.width}px)`,
+                            aspectRatio: `${topFrame.width} / ${topFrame.height}`,
+                            maxHeight: "none",
+                            objectFit: "cover",
+                            objectPosition: "top",
+                          }}
+                        />
+                      );
                     return (
                       <figure key={src}>
                         {source ? <a href={source}>{image}</a> : image}
