@@ -1,0 +1,6 @@
+:HL["/methode-traitement-donnees/_next/static/chunks/1p75ye3fzvm4w.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"module","t":"d","k":"theorie-dataviz","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"cours","h":262240,"c":"$Q2"}]]
+0:{"b":"fVeDynTqeUhlg-eoGLkAW","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
