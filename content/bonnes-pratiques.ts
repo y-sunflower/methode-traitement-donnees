@@ -1,15 +1,9 @@
-import { lire, tidyverse } from "./code";
+import { lire } from "./code";
 import { data, exercise, figures, prose, question, type Lesson } from "./types";
 
-const reference =
-  "https://y-sunflower.github.io/classroom/data_analytics_and_AI/presenting_data_and_ethical_issues/data_visualization/";
-
-export const bonnesPratiques: Record<string, Lesson> = {
+export const theorieDataviz: Record<string, Lesson> = {
   pourquoi: {
     blocks: [
-      prose(
-        `Comparez les figures avant d'ouvrir les analyses. Pour chaque série d'Anscombe, dites si vous utiliseriez une droite pour résumer la relation et justifiez votre décision. [Figures et exercice d'origine](${reference}).`,
-      ),
       figures(
         "Le quartet d'Anscombe",
         "Le statisticien Francis Anscombe a construit ces quatre petits jeux de données en 1973 pour montrer l'intérêt de tracer ses données avant de les analyser. Chaque panneau montre un jeu de données et sa droite de régression.",
@@ -19,174 +13,202 @@ export const bonnesPratiques: Record<string, Lesson> = {
             alt: "Quatre nuages avec des droites d'ajustement semblables. Le premier est dispersé autour d'une droite, le deuxième suit une courbe, le troisième contient un point éloigné et le quatrième concentre ses points sur une verticale.",
           },
         ],
-        "Les quatre séries ont des moyennes, des variances, des corrélations et des droites de régression proches. Les nuages révèlent une relation courbe, un point atypique ou un point de fort levier que les résumés seuls laissent passer.",
       ),
       figures(
         "Le Datasaurus Dozen",
-        "Alberto Cairo a dessiné le dinosaure, puis Justin Matejka et George Fitzmaurice en ont tiré douze autres nuages en 2017, en déplaçant ses points petit à petit. Chaque panneau représente un de ces jeux de données fictifs.",
+        "Alberto Cairo a dessiné le dinosaure, puis Justin Matejka et George Fitzmaurice en ont tiré douze autres nuages en 2017, en déplaçant ses points petit à petit.",
         [
           {
             file: "datasaurus.png",
             alt: "Treize nuages de points, dont un dinosaure, des cercles, des lignes et une étoile.",
           },
         ],
-        "Des moyennes, écarts-types et corrélations presque identiques peuvent correspondre à des formes très différentes. Choisissez deux panneaux et décrivez précisément ce qu'une corrélation seule ne permettrait pas de distinguer.",
       ),
     ],
   },
   diagnostic: {
     blocks: [
-      prose(
-        `Pour chaque figure, relevez d'abord les unités et les graduations. Écrivez le message suggéré par la forme, puis celui que les valeurs soutiennent. Proposez une correction. [Cas du cours de référence](${reference}).`,
-      ),
       figures(
-        "La croissance de 2011 à 2013",
-        "La chaîne américaine Fox News compare le nombre d'interpellations à la frontière sud-ouest des États-Unis, d'octobre à avril, pour 2011, 2012 et 2013. Les chiffres viennent de la police des frontières (U.S. Border Patrol).",
+        "Les interpellations à la frontière sud-ouest des États-Unis",
+        "Fox News compare le nombre d'interpellations à la frontière sud-ouest des États-Unis, d'octobre à avril, pour 2011, 2012 et 2013, d'après les chiffres de la U.S. Border Patrol. [Article de Fox News sur ces chiffres](https://www.foxnews.com/politics/stats-show-surge-in-illegal-immigrant-border-traffic-despite-napolitano-claims).",
         [
           {
             file: "bad-chart-1.webp",
-            alt: "Trois barres pour 2011 (165 244), 2012 (170 223) et 2013 (192 298). La première graduation de l'axe vertical est 155 000 et la barre de 2013 est nettement plus haute.",
+            alt: "Graphique en barres. Les valeurs affichées sont de 165 244 en 2011, 170 223 en 2012 et 192 298 en 2013.",
           },
         ],
+        "La première graduation est à 155 000. En coupant le bas des barres, le graphique grossit l’écart visuel. Les interpellations augmentent d’environ 16 % de 2011 à 2013, alors que la dernière barre paraît plusieurs fois plus haute que la première.",
       ),
       figures(
-        "Les décès par arme à feu en Floride",
-        "L'agence Reuters a publié ce graphique en février 2014, avec des données du Florida Department of Law Enforcement. Il suit le nombre d'homicides par arme à feu en Floride depuis les années 1990 et signale l'adoption, en 2005, de la loi « Stand Your Ground », qui élargit la légitime défense.",
+        "Les homicides par arme à feu en Floride",
+        "En février 2014, Reuters publie une série sur les homicides par arme à feu en Floride à partir des chiffres du Florida Department of Law Enforcement. Une annotation situe l'adoption de la loi « Stand Your Ground » en 2005. [Graphique de Reuters repris par Pacific Standard](https://psmag.com/news/mislead-charts-stand-ground-laws-gun-deaths-79726/).",
         [
           {
             file: "bad-chart-4.webp",
-            alt: "Une aire rouge avec le zéro en haut de l'axe. Les valeurs sont plus grandes vers le bas et la courbe descend fortement après 2005.",
+            alt: "Graphique en aires des homicides par arme à feu en Floride. L'année 2005 est annotée.",
           },
         ],
+        "Le zéro est placé en haut. Lorsque la courbe descend après 2005, le nombre d’homicides augmente. La proximité de cette hausse et de l’annotation sur la loi ne suffit pas à établir un lien de cause à effet.",
       ),
       figures(
         "La température moyenne mondiale",
-        "Le magazine conservateur américain National Review a publié cette courbe sur Twitter en décembre 2015, en la présentant comme le seul graphique à voir sur le changement climatique. Elle montre la température moyenne mondiale de 1880 à 2015, en degrés Fahrenheit.",
+        "National Review publie cette courbe sur Twitter en décembre 2015. Elle présente la température moyenne mondiale de 1880 à 2015, en degrés Fahrenheit. [Publication de National Review](https://x.com/NRO/status/676516015078039556).",
         [
           {
             file: "bad-chart-6.jpg",
-            alt: "Courbe de la température moyenne mondiale depuis 1880 sur un axe allant de −10 à 110 degrés Fahrenheit.",
+            alt: "Courbe annuelle de la température moyenne mondiale de 1880 à 2015, en degrés Fahrenheit.",
           },
         ],
+        "L’axe vertical couvre une plage bien plus large que les variations observées. La courbe paraît presque plate, ce qui masque la hausse sur la période. Des écarts par rapport à une moyenne de référence rendraient l’évolution plus lisible.",
       ),
       figures(
-        "L'inquiétude au fil des années",
-        "La chaîne américaine CNN montre la part d'adultes qui considèrent la criminalité violente comme un très gros problème aux États-Unis. Les chiffres viennent d'enquêtes du Pew Research Center menées entre octobre 2018 et avril 2021.",
+        "La perception de la criminalité violente",
+        "CNN présente la part d'adultes qui considèrent la criminalité violente comme un très gros problème aux États-Unis. Les données proviennent d'enquêtes menées entre 2018 et 2021. [Rapport du Pew Research Center](https://www.pewresearch.org/wp-content/uploads/sites/20/2021/04/PP_2021.04.15_biden-100-days_REPORT.pdf#page=45).",
         [
           {
             file: "bad-chart-9.jpg",
-            alt: "Quatre dates placées de gauche à droite, avril 2021 à 48 %, juin 2020 à 41 %, mars 2019 à 49 % et octobre 2018 à 52 %.",
+            alt: "Graphique des résultats de quatre sondages. Avril 2021, 48 %. Juin 2020, 41 %. Mars 2019, 49 %. Octobre 2018, 52 %.",
           },
         ],
+        "Les dates se lisent de la plus récente à la plus ancienne et sont espacées régulièrement malgré des intervalles différents. Dans l’ordre chronologique, le pourcentage passe de 52 % à 49 %, puis à 41 % avant de remonter à 48 %.",
       ),
       figures(
-        "Un sondage, deux versions",
-        "Franceinfo présente à l'antenne les intentions de vote au premier tour de la présidentielle de 2027, d'après un sondage Elabe pour La Tribune et BFMTV auprès de 1 501 personnes. La chaîne a d'abord diffusé la version A, puis l'a remplacée par la version B.",
+        "Les intentions de vote pour la présidentielle de 2027",
+        "Franceinfo présente à l'antenne les intentions de vote au premier tour de la présidentielle de 2027, d'après un sondage Elabe pour La Tribune et BFMTV auprès de 1 501 personnes.",
         [
           {
             file: "bad-chart-7-bis.jpg",
-            alt: "Première version d'un sondage électoral. Les barres et leurs étiquettes sont visibles.",
+            alt: "Graphique en barres des intentions de vote par candidature. Version A.",
             caption: "Version A",
           },
           {
             file: "bad-chart-7.jpg",
-            alt: "Deuxième version du même sondage, avec des longueurs de barres modifiées.",
+            alt: "Graphique en barres des intentions de vote par candidature. Version B.",
             caption: "Version B",
           },
         ],
-      ),
-      exercise({
-        title: "Reproduire l'effet d'un axe tronqué",
-        code: `${lire("contact")}
-
-parts <- contact |>
-  filter(item == 1) |>
-  group_by(condition) |>
-  summarise(part = mean(reponse >= 6))
-
-barres <- ggplot(parts, aes(condition, part)) +
-  geom_col(fill = "#087766") +
-  scale_y_continuous(labels = scales::label_percent()) +
-  labs(x = NULL, y = "Part de réponses à partir de 6")
-
-barres + coord_cartesian(ylim = c(0.26, 0.4))
-barres + coord_cartesian(ylim = c(0, 0.4))`,
-        prompt:
-          "Exécutez et comparez les deux graphiques. Calculez l'écart en points de pourcentage avec `parts`. Remplacez les barres par des points et expliquez dans quel cas vous choisiriez un axe resserré.",
-      }),
-    ],
-  },
-  secteurs: {
-    blocks: [
-      prose(
-        `Avant de lire les corrections, vérifiez trois choses pour chaque figure. Les parts viennent-elles du même total ? Les étiquettes décrivent-elles les parts dessinées ? La comparaison dépend-elle de l'angle de vue ? [Cas du cours de référence](${reference}).`,
+        "**Version A.** Les deux barres étiquetées 5,5 % ont des hauteurs différentes. Les barres à 6,5 % et à 12 % ont presque la même hauteur.\n\n**Version B.** Les barres à 5,5 % ont désormais la même hauteur, mais celle à 6 % reste plus courte que celles à 5,5 %. Dans les deux versions, une échelle commune partant de zéro permettrait de comparer les scores.",
       ),
       figures(
-        "La meilleure partie du sondage",
-        "Le Winnipeg Sun, un quotidien canadien, publie le résultat d'un vote organisé sur son site. La question posée était « Quelle a été la meilleure partie du Super Bowl ? ».",
+        "Un sondage sur le Super Bowl",
+        "Le Winnipeg Sun, un quotidien canadien, publie le résultat d'un vote organisé sur son site.",
         [
           {
             file: "bad-chart-2.webp",
-            alt: "Sondage dont les réponses sont non à 73 % et oui à 28 %. Le petit secteur porte l'étiquette 73 %.",
+            alt: "Diagramme circulaire du vote. Les étiquettes indiquent 73 % pour le non et 28 % pour le oui.",
           },
         ],
-        "La question demande quelle partie a été préférée alors que les réponses sont oui et non. Les parts affichées totalisent 101 %, ce qui demande de vérifier les arrondis. Enfin, 73 % est étiqueté sur un secteur qui occupe environ un quart du cercle.",
+        "Le secteur étiqueté 73 % occupe environ un quart du cercle. Les valeurs affichées totalisent 101 %, ce qui peut venir des arrondis. De plus, « oui » et « non » ne répondent pas à la question sur la meilleure partie du Super Bowl.",
       ),
       figures(
-        "Un disque en perspective",
-        "Ce diagramme répartit des réponses selon la fréquence d'une habitude, de « jamais » à « tous les jours ». Ni la question posée ni la source ne sont indiquées sur l'image.",
-        [
-          {
-            file: "bad-chart-3.webp",
-            alt: "Diagramme circulaire incliné dont des secteurs proches portent notamment les étiquettes 29 %, 42 % et 19 %.",
-          },
-        ],
-        "La perspective agrandit visuellement les secteurs à l'avant. Placez les réponses sur un axe commun pour comparer les fréquences.",
-      ),
-      figures(
-        "Trois années dans un disque",
-        "CBSN, la chaîne d'information en continu de CBS News, montre la part d'Américains qui disent avoir déjà essayé le cannabis. Les chiffres viennent de sondages de 1997, 2015 (« last year ») et 2016 (« today »).",
+        "L'expérimentation du cannabis aux États-Unis",
+        "CBSN, la chaîne d'information en continu de CBS News, montre la part d'Américains qui disent avoir déjà essayé le cannabis. Les chiffres viennent de sondages de 1997, 2015 (« last year ») et 2016 (« today »). [Résultats du sondage publiés par CBS News](https://www.cbsnews.com/miami/news/support-for-legalized-marijuana-hits-new-high/).",
         [
           {
             file: "bad-chart-5.webp",
-            alt: "Trois secteurs portent chacun une année et un pourcentage. Une marge d'erreur est indiquée.",
+            alt: "Diagramme circulaire avec trois résultats datés sur l'expérimentation du cannabis.",
           },
         ],
-        "Les trois pourcentages se rapportent à trois années et totalisent 128 %. Utilisez une courbe ou des barres ordonnées par année. Indiquez la source séparément de la marge d'erreur.",
+        "Les trois pourcentages viennent de trois sondages distincts. Ils totalisent 128 % et ne sont donc pas des parts d’un même ensemble. Des points ou des barres placés par année permettraient de comparer les résultats sur une même échelle.",
       ),
       figures(
-        "Un vote avec les couleurs inversées",
+        "Les chances électorales de Julia Gillard",
         "Le Herald Sun, un quotidien de Melbourne, publie le résultat d'un vote de ses lecteurs. Il leur demandait si Julia Gillard, alors Première ministre australienne, pouvait gagner les prochaines élections fédérales.",
         [
           {
             file: "bad-chart-8.jpg",
-            alt: "Résultats affichés de 10 % oui avec 53 votes et 90 % non avec 517 votes. Le grand secteur est de la couleur du oui.",
+            alt: "Diagramme des résultats du vote. Les étiquettes indiquent 10 % pour le oui (53 votes) et 90 % pour le non (517 votes).",
           },
         ],
-        "Le dessin inverse les parts du oui et du non. Recalculez les pourcentages avec 570 comme total et faites correspondre chaque part à son libellé.",
+        "Le grand secteur est vert, la couleur du oui, alors que 517 votes sur 570 sont des non. Les couleurs et les surfaces dessinent presque l’inverse du résultat annoncé.",
       ),
-      exercise({
-        title: "Représenter le vote",
-        code: `${tidyverse}
+      figures(
+        "L’élection présidentielle américaine de 2016",
+        "En 2019, Lara puis Donald Trump partagent une carte des résultats de la présidentielle de 2016. Karim Douïeb publie cette animation en réponse. Lancez-la avec le bouton de lecture. [Animation de Karim Douïeb](https://x.com/karim_douieb/status/1181934417650040832) · [Publication relayée par Fox News](https://www.foxnews.com/politics/trump-dares-congress-brandishing-deep-red-2016-election-map-try-to-impeach-this).",
+        [
+          {
+            url: "https://platform.twitter.com/embed/Tweet.html?id=1181934417650040832&hideThread=true",
+            embed: true,
+            alt: "Carte animée des résultats de la présidentielle américaine de 2016 par comté, en rouge et bleu.",
+          },
+        ],
+        "Dans la première carte, un grand comté peu peuplé peut occuper plus de place qu’une ville qui compte bien davantage d’habitants. Les points sont dimensionnés selon la population des comtés. Leur couleur désigne encore un seul gagnant par comté, ce qui masque les voix données aux autres candidats.",
+      ),
+      figures(
+        "Les dépenses militaires de six pays",
+        "En janvier 2023, la Réserve fédérale de Saint-Louis publie les dépenses militaires de six pays entre 1992 et 2021, à partir des données du Stockholm International Peace Research Institute. [Publication d’origine de la Réserve fédérale de Saint-Louis](https://www.stlouisfed.org/on-the-economy/2023/jan/military-expenditures-how-top-spending-nations-compare).",
+        [
+          {
+            file: "st-louis-fed-depenses-militaires.png",
+            alt: "Six courbes de dépenses militaires, pour les États-Unis, la Chine, la Russie, le Royaume-Uni, l’Inde et l’Arabie saoudite.",
+          },
+        ],
+        "Le croisement des courbes vers 2013 donne l’impression que la Chine dépasse les États-Unis. Les deux pays se lisent sur des axes différents, pourtant exprimés dans la même unité. En 2021, les dépenses des États-Unis sont d’environ 770 milliards de dollars, contre 270 pour la Chine.",
+      ),
+      figures(
+        "Le produit intérieur brut de cinq pays en 2010",
+        "La Maison-Blanche accompagne la retransmission du discours sur l’état de l’Union de Barack Obama, le 25 janvier 2011, d’un graphique comparant le produit intérieur brut de cinq pays. [Retransmission originale dans les archives de la Maison-Blanche](https://obamawhitehouse.archives.gov/photos-and-video/video/2011/01/26/2011-state-union-address-enhanced-version/index__q_page%3D13.html).",
+        [
+          {
+            file: "state-of-the-union-2011-pib.png",
+            alt: "Le PIB de cinq pays en 2010. États-Unis, 14 600 milliards de dollars. Chine, 5 700. Japon, 5 300. Allemagne, 3 300. France, 2 500.",
+          },
+        ],
+        "Les diamètres suivent les montants, mais l’œil compare surtout les surfaces. Le PIB des États-Unis vaut environ 2,6 fois celui de la Chine, alors que son disque occupe environ six fois plus de surface.",
+      ),
+      figures(
+        "L’âge au premier achat immobilier aux États-Unis",
+        "En août 2025, Visual Capitalist présente l’âge médian des personnes qui achètent leur premier logement, d’après les données de la National Association of Realtors. [Publication de Visual Capitalist](https://www.visualcapitalist.com/sp/ter01-the-rising-age-of-first-time-home-buyers/).",
+        [
+          {
+            url: "https://cdn.voronoiapp.com/public/images/d4231b59-3d71-4cad-97c1-dfd86a3dd577.jpeg",
+            alt: "Infographie qui représente chaque âge médian par une échelle, de 30 ans en 2010 à 38 ans en 2024.",
+          },
+        ],
+        "L’axe présente une rupture à 18 ans, mais les échelles dessinées continuent sous cette rupture. Entre 2010 et 2024, l’âge augmente d’environ 27 %. La dernière échelle paraît environ 50 % plus haute que la première. Des points sur un axe gradué permettraient de lire l’évolution sans assimiler la hauteur du dessin à l’âge.",
+      ),
+      figures(
+        "Les diplômes de fin de lycée aux États-Unis",
+        "En décembre 2015, la Maison-Blanche publie les taux d’obtention du diplôme de fin de lycée de 2007–2008 à 2013–2014. [Publication d’origine de la Maison-Blanche](https://x.com/ObamaWhiteHouse/status/677189256834609152) · [Graphique repris par Quartz](https://qz.com/580859/the-most-misleading-charts-of-2015-fixed).",
+        [
+          {
+            file: "maison-blanche-diplomes-2015.jpg",
+            alt: "Sept piles de livres représentant les taux d’obtention du diplôme de fin de lycée. Les taux affichés vont de 75 % à 82 %.",
+          },
+        ],
+        "La pile à 82 % est près de trois fois plus haute que celle à 75 %. La hausse est de 7 points de pourcentage. Les hauteurs ne sont donc pas proportionnelles aux taux qu’elles représentent.",
+      ),
+      figures(
+        "La trajectoire prévue de l’ouragan Dorian",
+        "Le 4 septembre 2019, la Maison-Blanche présente une carte de prévision de l’ouragan Dorian datée du 29 août. [Point presse de la Maison-Blanche](https://www.youtube.com/watch?v=ysLQSsc4qkU&t=32s) · [Bulletin du National Hurricane Center](https://www.nhc.noaa.gov/archive/2019/al05/al052019.public.021.shtml).",
+        [
+          {
+            file: "dorian-point-presse-2019.png",
+            alt: "Donald Trump présente une carte de prévision de l’ouragan Dorian à la Maison-Blanche.",
+            caption: "Point presse du 4 septembre",
+          },
+          {
+            file: "dorian-bulletin-21.png",
+            alt: "Carte de prévision du National Hurricane Center datée du 29 août 2019.",
+            caption: "Bulletin du 29 août",
+          },
+        ],
+        "Un trait noir prolonge le cône de prévision vers l’Alabama sur la carte présentée à la presse. Il reprend le contour du cône et peut passer pour une prévision officielle. Le cône du bulletin d’origine s’arrête plus à l’est.",
+      ),
+      prose(
+        `## Tester votre œil
 
-vote <- tibble(reponse = c("Oui", "Non"), voix = c(53, 517)) |>
-  mutate(part = voix / sum(voix))
-vote`,
-        prompt:
-          "Tracez deux barres qui partent de zéro et affichez les parts en pourcentages. Faites lire la figure à une autre personne et vérifiez qu'elle identifie la majorité en se fondant sur les libellés.",
-        solution: `${tidyverse}
-
-vote <- tibble(reponse = c("Oui", "Non"), voix = c(53, 517)) |>
-  mutate(part = voix / sum(voix))
-
-ggplot(vote, aes(reponse, part)) +
-  geom_col(fill = "#087766") +
-  scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
-  labs(x = NULL, y = "Part des 570 votes") +
-  theme_minimal()`,
-      }),
+- [Principes de design](https://www.matplotlib-journey.com/bonus/design-principles)
+- [Archives de FlowingData](https://flowingdata.com/category/statistics/mistaken-data/)
+- [Exemples commentés par Les Décodeurs](https://www.lemonde.fr/les-decodeurs/article/2018/05/22/sept-conseils-pour-ne-pas-se-faire-avoir-par-les-representations-graphiques_5302680_4355770.html)
+- [Graphiques d’archives de The Economist](https://medium.com/the-economist/mistakes-weve-drawn-a-few-8cdd8a42d368)
+- [Les graphiques de The Irish Times sur les JO, analysés par Datawrapper](https://www.datawrapper.de/blog/irish-times-chart-redesigned-olympics)`,
+      ),
     ],
   },
+};
+
+export const bonnesPratiques: Record<string, Lesson> = {
   choisir: {
     blocks: [
       prose(`| Question | Structure | Représentation de départ |

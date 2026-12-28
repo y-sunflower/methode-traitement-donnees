@@ -15,6 +15,14 @@ export const modules = [
     ],
   },
   {
+    id: "theorie-dataviz",
+    title: "Théorie de la visualisation",
+    sections: [
+      { id: "pourquoi", title: "Pourquoi tracer les données ?" },
+      { id: "diagnostic", title: "Analyser des graphiques publiés" },
+    ],
+  },
+  {
     id: "ggplot2",
     title: "Construire avec ggplot2",
     sections: [
@@ -31,11 +39,8 @@ export const modules = [
   },
   {
     id: "bonnes-pratiques",
-    title: "Bonnes et mauvaises pratiques",
+    title: "Choisir et réviser des graphiques",
     sections: [
-      { id: "pourquoi", title: "Pourquoi tracer les données ?" },
-      { id: "diagnostic", title: "Repérer les axes trompeurs" },
-      { id: "secteurs", title: "Lire les secteurs et les pourcentages" },
       { id: "choisir", title: "Choisir selon la question" },
       { id: "incertitude", title: "Montrer les effectifs et l'incertitude" },
       { id: "revision", title: "Réviser un graphique" },

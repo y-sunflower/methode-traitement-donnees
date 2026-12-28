@@ -9,7 +9,11 @@ export type Exercise = {
   interpretation?: string;
 };
 
-export type Illustration = { file: string; alt: string; caption?: string };
+export type Illustration = ({ file: string } | { url: string; embed?: true }) & {
+  alt: string;
+  caption?: string;
+  source?: string;
+};
 
 export type LessonBlock =
   | { kind: "text"; body: string }

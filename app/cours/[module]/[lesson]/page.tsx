@@ -91,16 +91,21 @@ export default async function LessonPage({ params }: Props) {
                 <div
                   className={`case-images${block.images.length > 1 ? " case-pair" : ""}`}
                 >
-                  {block.images.map(({ file, alt, caption }) => (
-                    <figure key={file}>
-                      <img
-                        src={asset(`illustrations/${file}`)}
-                        alt={alt}
-                        loading="lazy"
-                      />
-                      {caption && <figcaption>{caption}</figcaption>}
-                    </figure>
-                  ))}
+                  {block.images.map((illustration) => {
+                    const { alt, caption, source } = illustration;
+                    const src = "file" in illustration
+                      ? asset(`illustrations/${illustration.file}`)
+                      : illustration.url;
+                    const image = "embed" in illustration && illustration.embed
+                      ? <iframe src={src} title={alt} loading="lazy" />
+                      : <img src={src} alt={alt} loading="lazy" />;
+                    return (
+                      <figure key={src}>
+                        {source ? <a href={source}>{image}</a> : image}
+                        {caption && <figcaption>{caption}</figcaption>}
+                      </figure>
+                    );
+                  })}
                 </div>
                 {block.answer && (
                   <Reveal label="Réponse">{block.answer}</Reveal>
